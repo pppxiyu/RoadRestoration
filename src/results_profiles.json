@@ -4,11 +4,6 @@
   "default_training": "main.py and src.experiment.daily_rl, public floor(0.5*n), standard_20261108",
   "rule": "Historical Results profiles are isolated scientific configurations. Do not apply current defaults to existing checkpoints.",
   "sections": {
-    "case_background": {
-      "title": "案例背景",
-      "profiles": [],
-      "status": "plan_only"
-    },
     "behavior_effects": {
       "title": "简化环境开发方法的局限与行为机制的影响",
       "profiles": [
@@ -20,25 +15,23 @@
       "status": "recorded_results"
     },
     "full_rl_performance": {
-      "title": "完整环境和完整建模标准设置下的RL表现",
+      "title": "完整环境下RL的学习准确性与系统表现",
       "profiles": [
         "full_rl",
-        "full_baselines"
+        "full_baselines",
+        "advantage_patterns"
       ],
       "status": "recorded_results"
     },
-    "advantage_conditions": {
-      "title": "RL表现更好的条件",
-      "profiles": [],
-      "status": "plan_only"
-    },
     "decision_mechanisms": {
-      "title": "RL优势背后的决策规则与机制",
-      "profiles": [],
-      "status": "plan_only"
+      "title": "RL对人的出行行为的应对性决策",
+      "profiles": [
+        "decision_response"
+      ],
+      "status": "recorded_explanatory_results"
     },
     "robustness": {
-      "title": "RL优势的稳健性",
+      "title": "RL优势的稳健性与敏感性检查",
       "profiles": [],
       "status": "plan_only"
     }
@@ -62,7 +55,7 @@
         "objective": "0.5 * time_loss + 0.5 * flow_loss"
       },
       "source_archive": "outputs/experiments/behavior_results_archive_20261102",
-      "source_comparison": "outputs/sections/behavior_effects/support/comparison_round4_both_environments.json",
+      "source_comparison": "outputs/sections/1-behavior_effects/support/comparison_round4_both_environments.json",
       "remote": {
         "host": "torch",
         "root": "/scratch/xp2239/road_od_matched_rl_sample8_lr001_group3_20261102",
@@ -76,7 +69,8 @@
       "input_manifests": [
         "runtime/formal_manifest.json",
         "runtime/continuation_group3_manifest.json"
-      ]
+      ],
+      "output_directory": "outputs/sections/1-behavior_effects"
     },
     "behavior_ranking": {
       "section": "behavior_effects",
@@ -139,7 +133,8 @@
           "w062_rl_d03"
         ],
         "remote_inherited_files": 394
-      }
+      },
+      "output_directory": "outputs/sections/1-behavior_effects"
     },
     "behavior_congestion": {
       "section": "behavior_effects",
@@ -260,14 +255,15 @@
         }
       ],
       "kind": "congestion",
-      "template": "outputs/sections/behavior_effects/support/congestion_standalone_template.html",
+      "template": "outputs/sections/1-behavior_effects/support/congestion_standalone_template.html",
       "remote": {
         "host": "torch",
         "root": "/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/audits/animation_case_v3",
         "job": "21791566"
       },
       "orange": "max(Q_response - Q_fixed, 0) for same action/day/OD, passively labelled on response equilibrium paths; not link net-flow difference",
-      "animation_status": "Approved display saved; mechanism narrative remains revisable per Results plan"
+      "animation_status": "Approved display saved; mechanism narrative remains revisable per Results plan",
+      "output_directory": "outputs/sections/1-behavior_effects"
     },
     "behavior_latent": {
       "section": "behavior_effects",
@@ -673,56 +669,41 @@
         }
       ],
       "kind": "latent",
-      "template": "outputs/sections/behavior_effects/support/latent_standalone_template.html",
+      "template": "outputs/sections/1-behavior_effects/support/latent_standalone_template.html",
       "remote": {
         "host": "torch",
         "root": "/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/audits/animation_latent_v3",
         "job": "21794123"
       },
       "orange": "max(Q_response - Q_fixed, 0) for same action/day/OD, passively labelled on response equilibrium paths; not link net-flow difference",
-      "animation_status": "Approved display saved; mechanism narrative remains revisable per Results plan"
+      "animation_status": "Approved display saved; mechanism narrative remains revisable per Results plan",
+      "output_directory": "outputs/sections/1-behavior_effects"
     },
     "full_rl": {
       "section": "full_rl_performance",
-      "experiment": "outputs/experiments/full_rl_verification_20261106",
+      "experiment": "outputs/experiments/full_rl_ab_20261108",
       "renderer": "full",
-      "compute": "actions",
+      "compute": "adopted_actions",
       "protocol": {
-        "model_hashes": {
-          ".cache\\babaee_horizon_pure_rl\\training\\results\\model_best_validation.pt": "c8abe301113f6eb0f31976558546d2470601e64cbd3f19ec421da8baeda92ffc",
-          ".cache\\babaee_base0005_paired_two_rounds\\stage1\\fit\\weights_1000.pt": "724f957c76be29496582ef973a642239e549de84580535c0f56b56768e3262e8",
-          ".cache\\babaee_base0005_paired_two_rounds\\stage2\\fit\\weights_300.pt": "dc3ec4d2bfb72bf863f88ad55689a5b4adf2ecbb96a99f80a997a5123ce5b04e",
-          ".cache\\babaee_base0005_paired_round3\\stage3\\fit\\weights_300.pt": "7abe2e65d76087d3a8d6a84ff9ebef83b3a58cc4294f840e3fea8f6c5c97de7b",
-          ".cache\\babaee_horizon_pure_rl\\selection.json": "96c5010e097776b7b3971a33230733bb57edf513c8843e8bde9420423c47f83b",
-          ".cache\\babaee_base0005_paired_two_rounds\\stage1\\selection.json": "3706ab9df990b03d793cca4595c208c56cf4e5002878882ec45c2cd22de7738c",
-          ".cache\\babaee_base0005_paired_two_rounds\\stage2\\selection.json": "fa18079210a34b49b3de196a46d4d7ce385f2a1fa138415c89a78c05f3496f4c",
-          ".cache\\babaee_base0005_paired_round3\\stage3\\selection.json": "f44c7e6a8350d54f10b12ef325ca2c7f8f8e1eca45104a4ad32922a55a996fd5",
-          ".cache\\babaee_horizon_pure_rl\\training\\config\\training.json": "5cda0eee31f28c19c9841007ce283a6261d627d9f404831a492f2c9ca893c936",
-          "outputs\\experiments\\n11_poi_hidden6_discovery_response7d_1day_lhs50_s42_0514ff84\\data\\problem\\gravity_model.json": "b00869cded4a7f09f26dfd78e8a12f1a13c24383dae61dcb301cd3a3a7e9bfb1",
-          "outputs\\experiments\\n11_poi_hidden6_discovery_response7d_1day_lhs50_s42_0514ff84\\data\\scenarios\\test.json": "fba0023e6a36ef4d45608448f7705cc0c258449bdd9b5de2ae0d90654287765f"
-        },
-        "environment": "legacy n11 poi_hidden6 response7d",
         "test_worlds": 50,
         "decision_index": 2,
-        "selection": "Third decision of each saved final-policy test trajectory, before inspecting candidate returns",
-        "continuation": "Same frozen final round2 policy after every candidate first action",
-        "diagnostics_models": [
-          "Base RL",
-          "Round 1",
-          "Round 2 (selected)",
-          "Round 3 (rejected)"
-        ],
         "base_target_caveat": "Base horizon-improvement Q targets differ from full-recovery cost differences. Diagonal calibration applies to refinement scores.",
         "partial_observation_caveat": "Each target is one realized hidden world, not conditional expected return or a global optimum.",
         "ties": "Exclude only abs(realized loss difference)<=1e-8 from sign-accuracy denominator; preserve every pair in source data",
-        "training": false,
-        "solver_unchanged": true
+        "environment": "n11 public floor(0.5*n), response7d, dual OD16 and demand memory",
+        "selection": "Third decision of each A final-policy test trajectory",
+        "continuation": "Same frozen A round3 policy after every candidate first action",
+        "selected_round": 3,
+        "selected_update": 1000,
+        "selected_tensor_sha256": "4f00827a4a548fd1371c460a224276df385966899eb6662983f1d0ccd3a6c9e0",
+        "model_file_sha256": "08a230df63d6fab7f8e0a77f1f10fa0a5c666b1f2a7ff05c25570bcca3892437"
       },
       "current_display": {
         "rounds": [
           0,
           1,
-          2
+          2,
+          3
         ],
         "topx": [
           6,
@@ -734,20 +715,39 @@
       "training": {
         "base_learning_rate": 0.0005,
         "base_reward": "Opening-day improvement through disaster day 60 against no-further-repair",
-        "improvement_learning_rate": 0.0005,
+        "improvement_learning_rate": 0.001,
         "positions": [
           0,
+          1,
           2,
+          3,
           4,
+          5,
           6,
-          8
+          7,
+          8,
+          9
         ],
-        "selected_round": 2,
-        "selected_update": 300,
-        "status": "Historical completed model; NOT trained with the new 20261108 scheduler/all-position/patience5 standard"
+        "selected_round": 3,
+        "selected_update": 1000,
+        "status": "Current adopted A",
+        "base_worlds_per_episode": 8,
+        "base_updates_per_episode": 10,
+        "pair_weighting": "equal",
+        "scheduler": "ReduceLROnPlateau factor0.5 patience1 abs1e-12 min1e-5 across rounds",
+        "stop": "5 rounds without global best improvement"
       },
-      "pending": "Top3 internal ordering did not improve. Preserve measured values and revisit later.",
-      "remote": null
+      "remote": {
+        "host": "torch",
+        "root": "/scratch/xp2239/road_restoration/runs/full_rl_ab_20261108",
+        "diagnostics": "analysis/full_rl_performance_A",
+        "job": "22415704"
+      },
+      "adoption": "A_20261109",
+      "model_artifacts": "outputs/experiments/full_rl_ab_20261108/support/adopted_A",
+      "diagnostics": "outputs/experiments/full_rl_ab_20261108/support/diagnostics_A",
+      "historical_profile": "outputs/experiments/full_rl_ab_20261108/support/adoption/prior_results_profiles.json",
+      "output_directory": "outputs/sections/2-full_rl_performance"
     },
     "full_baselines": {
       "section": "full_rl_performance",
@@ -769,11 +769,63 @@
         "metrics": [
           "time_loss",
           "flow_loss",
-          "road damage free-flow delay",
-          "network congestion delay"
+          "system_loss"
         ]
       },
-      "recomputation": "Replay all 200 recorded schedules in the frozen environment and verify original daily losses; no retraining or policy search."
+      "recomputation": "Keep three original baselines. Replace RL with adopted full_rl daily results on matched scenarios. Replay new RL schedule for diagnostics.",
+      "rl_profile": "full_rl",
+      "output_directory": "outputs/sections/2-full_rl_performance"
+    },
+    "advantage_patterns": {
+      "section": "full_rl_performance",
+      "experiment": "outputs/experiments/graph_advantage_1000_20261109",
+      "renderer": "advantage_patterns",
+      "compute": "local_retained_patterns",
+      "protocol": {
+        "scenarios": 1000,
+        "retained_patterns": [
+          "balanced_junction",
+          "balanced_continuous_chain"
+        ],
+        "rl": "Frozen A round3/update1000",
+        "rl_sha256": "08a230df63d6fab7f8e0a77f1f10fa0a5c666b1f2a7ff05c25570bcca3892437",
+        "inference": "Exploratory conditional associations; thresholds previously searched on these cases"
+      },
+      "remote": {
+        "host": "torch",
+        "root": "/scratch/xp2239/road_restoration/sandbox/graph_advantage_expansion_20261109",
+        "jobs": [
+          "22471652"
+        ]
+      },
+      "output_directory": "outputs/sections/2-full_rl_performance"
+    },
+    "decision_response": {
+      "section": "decision_mechanisms",
+      "experiment": "outputs/experiments/decision_response_20261118",
+      "renderer": "decision_response",
+      "output_directory": "outputs/sections/3-decision_mechanisms",
+      "protocol": {
+        "scope": "Descriptive explanatory choice models of frozen agents",
+        "refit_on_render": false,
+        "scenarios": 1000,
+        "states": 9996,
+        "candidates": 52690,
+        "folds": 5,
+        "bootstrap_replicates": 300,
+        "selection": "Frozen training-fold controls and model basis"
+      },
+      "compute": "conditional_choice_refit",
+      "implementation": "src.analysis.response_choice.pipeline",
+      "remote": {
+        "host": "torch",
+        "source_manifest": "outputs/experiments/decision_response_20261118/remote_inputs.json",
+        "policy": "Local source authoritative; immutable per-run bundle; original caches read only",
+        "root": "/scratch/xp2239/road_restoration/releases/decision_response_20261118_2855aec6",
+        "frozen_data_directory": "data/experiment",
+        "archive_sha256": "2855aec62b65897e82383a5aea1a5772e9fe6a47f29a92c84b1141e160967df6",
+        "runtime_dependency": "SciPy 1.17.1 in the release dependencies directory; public environment unchanged"
+      }
     }
   }
 }

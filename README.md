@@ -22,7 +22,9 @@
 
 RL使用双向OD编码和需求记忆。基础训练从随机权重开始，学习率0.0005，奖励是道路开通后至灾后day60的单次维修长期改善。阶段改进使用64场景基础训练之外的扩展训练集合，共256个训练场景，11个验证场景和50个测试场景保持分离。
 
-阶段改进覆盖全部决策位置，每次抽取8个状态。每轮从紧邻上一轮候选继续，历史最佳模型单独保留。连续5轮没有刷新历史最佳验证损失后停止，最终只按验证结果选模。改进初始学习率0.001，ReduceLROnPlateau跨轮保留，factor为0.5、patience为1、最小学习率0.00001。每轮新建Adam，轮内中断恢复优化器、调度器和随机状态。这些新标准不表示历史4.2或4.3模型已经按它重训。
+基础训练每个episode从64个场景中抽取8个，使用同一套更新前的网络生成轨迹，再进行10次梯度更新。`base/log/episode_rewards.json`保存每个动作的原始reward、各轨迹累计reward、采样场景与随机种子及网络哈希，`base/log/training.csv`保存8条轨迹的平均累计reward和平均系统损失。验证损失来自该episode更新后的网络。完整reward记录同时进入续算检查点。
+
+阶段改进覆盖全部决策位置，每次抽取8个状态。每轮从紧邻上一轮候选继续，历史最佳模型单独保留。连续5轮没有刷新历史最佳验证损失后停止，最终只按验证结果选模。改进初始学习率0.001，ReduceLROnPlateau跨轮保留，factor为0.5、patience为1、最小学习率0.00001。每轮新建Adam，轮内中断恢复优化器、调度器和随机状态。当前完整RL采用2026年11月9日确认的A版，第3轮第1000次更新，阶段改进按全部动作对等权。4.2保留自身的历史模型与配置。
 
 ## 3 · 运行当前方法
 
@@ -34,6 +36,16 @@ python main.py --n 11 --describe
 python main.py --n 11 --solve rl_s2v_saa64_adaptive --training-behavior response7d --workers 4
 python main.py --n 11 --solve ga --workers 4
 ```
+
+完整环境的两版阶段改进对照使用同一个新训练的基础模型。当前采用A版，重新训练时先执行base，再执行a。B版保留为已完成的对照实验，不是当前Results模型。A保持全部动作对等权，B使用50%的全部动作对平均误差加50%的涉及仿真Top3动作的动作对平均误差，第三名完全并列者一并纳入。两版保留全部256个训练场景和全部动作对，分别按验证集选择模型。
+
+```powershell
+python -m src.experiment.rl_ab --phase base --workers 32
+python -m src.experiment.rl_ab --phase a --workers 32
+python -m src.experiment.rl_ab --phase b --workers 32
+```
+
+HPC运行前复制本地完整的`src/`、`data/`、`main.py`和依赖说明，核对逐文件哈希。在新的独立运行目录中执行，不混入旧HPC源码。代码版本在运行期间冻结，结果与缓存保存到该副本下的`outputs/`和`.cache/`，本地实验记录保存远端绝对路径。两个改进分支只读取已完成基础模型及其来源，不能自行重新训练基础模型。
 
 `--describe`不训练策略。`--n`支持6、11、17、23及mixed。`natural`是明确的训练环境对照，`both`分别训练两种环境。各模型在自身训练假设下验证，最终完整环境测试与训练选择分开。新实验写入`outputs/experiments`，既有源码和输入身份不同则不混用检查点。
 
@@ -48,7 +60,9 @@ python -m src.analysis.results prepare behavior_transfer --output C:/work/replay
 
 `verify`检查原文件身份并独立重算关键统计。`render`只读已保存科学结果，重画图和动画。`prepare`建立新的独立计算目录，复制对应冻结源码和输入，写明执行命令及HPC脚本，不自动训练或提交。排名与动画的大数组留在HPC，逐文件位置和SHA有记录，具体步骤见实验README。
 
-当前归位的7张PNG和2个完整HTML均保留原交付形式。4.2的简化训练模型、受控需求实验与4.3完整RL是不同的研究配置，不能合并成一个默认模型。实验代码可用于独立重算，改变科学设置后应另存新实验。
+4.2的简化训练模型、受控需求实验与4.3完整RL是不同的研究配置，不能合并成一个默认模型。实验代码可用于独立重算，改变科学设置后应另存新实验。
+
+4.3的两个保留模式位于`outputs/sections/2-full_rl_performance`。运行`python -m src.analysis.results verify advantage_patterns`可从本地冻结输入重新计算并逐场景核对，运行`python -m src.analysis.results render advantage_patterns`可重画两图。图位于小节顶层，支持数据位于`support/`。这1000个场景均已参与探索，原200场景分组不再作为独立测试集。完整来源及HPC定位见`outputs/experiments/graph_advantage_1000_20261109/README.md`。
 
 这些图已从保留数据重画并逐字节核对通过。完整仿真重算尚未全部验证，双环境评价的小样本检查中有两条完整环境轨迹出现微小数值差异，原结果保留，具体检查范围及后续复核见实验README。
 
@@ -67,3 +81,9 @@ python -m src.analysis.results prepare behavior_transfer --output C:/work/replay
 ## 6 · 版本控制范围
 
 Git仅发布源码、输入数据、源码中的Results配置及选定的根目录文件。`doc/`和`outputs/`全部保留在本地，不纳入Git，也不上传GitHub。上文指向这些目录的链接用于本地仓库。大权重、原始数组和本地历史材料保存在本地或HPC，并通过本地`outputs/experiments/index.json`和各`artifact_manifest.json`匹配。只有源码的干净克隆不包含这些文档、实验索引和结果数据。
+
+## 7 · 决策解释的复现与HPC对齐
+
+第3部分的柱状图和多箱图由`src/analysis/response_choice`维护。计算逻辑、数据口径及独立HPC复算方法见[src/analysis/response_choice/README.md](src/analysis/response_choice/README.md)。运行`python -m src.analysis.results verify decision_response`核验，运行`python -m src.analysis.results render decision_response`重画。完整统计复算使用`python -m src.analysis.response_choice.pipeline refit --output NEW_DIRECTORY`，不会重训RL。
+
+代码以本地repo为准，HPC使用逐文件SHA校验的独立冻结副本。旧运行目录和大缓存只读，改代码须新建运行目录，不双向覆盖。模型、输入和原始结果仍遵循本仓库的Git忽略规则，保存在本地outputs及登记的HPC位置。

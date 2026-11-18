@@ -110,6 +110,15 @@ def verify_full(folder):
 
 def verify(name):
     p=config.results_profile(name);folder=ROOT/p['experiment']
+    if p['renderer']=='decision_response':
+        from src.analysis.decision_response import verify as verify_response
+        return verify_response()
+    if p['renderer']=='advantage_patterns':
+        from src.analysis.advantage_patterns import verify as verify_patterns
+        return verify_patterns()
+    if p.get('adoption')=='A_20261109':
+        from src.analysis.full_rl_source import verify as verify_active
+        return verify_active()
     files=verify_files(folder,read(folder/'artifact_manifest.json')['files'])
     result=dict(profile=name,verified_files=files)
     if p['renderer']=='ranking':result['science']=verify_ranking(folder)
@@ -118,6 +127,7 @@ def verify(name):
     elif p['renderer']=='baselines':
         from src.analysis.verify_baselines import verify_baselines
         result['science']=verify_baselines(folder)
+        if p.get('rl_profile'):result['active_rl']=verify(p['rl_profile'])
     elif p['renderer']=='animation':
         import gzip,html,re
         text=(ROOT/p['template']).read_text(encoding='utf8')
@@ -132,10 +142,16 @@ def verify(name):
 
 def render(name,output=None):
     p=config.results_profile(name);verify(name)
-    output=Path(output).resolve() if output else ROOT/'outputs/sections'/p['section']
+    output=Path(output).resolve() if output else ROOT/p.get('output_directory', 'outputs/sections/'+p['section'])
     output.mkdir(parents=True,exist_ok=True)
     env=dict(os.environ,PYTHONUTF8='1',RESULTS_OUTPUT=str(output))
     kind=p['renderer']
+    if kind=='decision_response':
+        from src.analysis.decision_response import render as render_response
+        render_response(output);return
+    if kind=='advantage_patterns':
+        from src.analysis.advantage_patterns import render as render_patterns
+        render_patterns(output);return
     if kind=='animation':
         from src.analysis.render_mechanism import main
         main(p['kind'],output);return
@@ -147,9 +163,22 @@ def render(name,output=None):
 def prepare(name,destination,workers=32):
     """Prepare a NEW isolated directory. Never mutate or submit the original run."""
     p=config.results_profile(name);verify(name)
+    if p['renderer']=='decision_response':
+        from src.analysis.response_choice.pipeline import prepare as prepare_response
+        return prepare_response(destination)
     dest=Path(destination).resolve()
     if dest.exists():raise FileExistsError('Rerun directory must not exist: '+str(dest))
     folder=ROOT/p['experiment'];kind=p.get('compute');copies={}
+    if kind=='adopted_actions' or (kind=='baseline_replay' and p.get('rl_profile')):
+        if kind=='baseline_replay':p=config.results_profile(p['rl_profile'])
+        dest.mkdir(parents=True)
+        script=ROOT/'src/experiment/full_rl_diagnostics.py'
+        shutil.copy2(script,dest/script.name)
+        remote=p['remote']['root']
+        write(dest/'prepared_profile.json',dict(profile=name,definition=p,source_sha256=sha(script),
+            remote_inputs=remote,training=False,command=f'python full_rl_diagnostics.py {remote}'))
+        (dest/'README.md').write_text('Run this local-source diagnostic against the frozen HPC input root recorded in prepared_profile.json. It verifies original inputs, selected A tensor digest and saved test states. No training occurs. Outputs are in the experiment analysis/full_rl_performance_A directory. Archive existing diagnostics before a deliberate rerun.\n',encoding='utf8')
+        return dict(directory=str(dest),command=f'python full_rl_diagnostics.py {remote}',submitted=False)
     if kind in ('anchor','transfer','animation'):
         case_folder=folder
         if kind=='animation':folder=ROOT/config.results_profile(p['parent'])['experiment']

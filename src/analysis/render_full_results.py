@@ -7,14 +7,15 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parents[2]
-HERE=ROOT/'outputs/experiments/full_rl_verification_20261106'
+from src.analysis.full_rl_source import source, diagnostics
+HERE=diagnostics()
 INPUTS=HERE/'inputs'
-OUT=Path(__import__('os').environ.get('RESULTS_OUTPUT',ROOT/'outputs/sections/full_rl_performance'));OUT.mkdir(parents=True,exist_ok=True)
+OUT=Path(__import__('os').environ.get('RESULTS_OUTPUT',ROOT/'outputs/sections/2-full_rl_performance'));OUT.mkdir(parents=True,exist_ok=True)
 SUPPORT=OUT/'support';SUPPORT.mkdir(exist_ok=True)
 SRC=SUPPORT/'source_data';SRC.mkdir(exist_ok=True)
 from src.analysis.panel_alignment import require_matplotlib_panel_alignment
-BASE=INPUTS/'.cache/babaee_horizon_pure_rl'
-ROUNDS=[INPUTS/'.cache/babaee_base0005_paired_two_rounds/stage1',INPUTS/'.cache/babaee_base0005_paired_two_rounds/stage2',INPUTS/'.cache/babaee_base0005_paired_round3/stage3']
+BASE=source()/'base'
+ROUNDS=[source()/f'improvement/round_{i:03d}' for i in range(1,9)]
 SOURCES={};STATS={}
 BLUE='#4579AB';PURPLE='#7046A3';GRAY='#9EA7B1';ORANGE='#D18A42';GREEN='#328C82'
 plt.rcParams.update({'font.family':'Arial','font.size':18,'axes.titlesize':21,'axes.labelsize':19,'xtick.labelsize':16,'ytick.labelsize':16,'legend.fontsize':15,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':1,'lines.linewidth':2.6,'axes.titlepad':18,'savefig.facecolor':'white','figure.facecolor':'white'})
@@ -22,63 +23,131 @@ def record(p):SOURCES[str(p.relative_to(ROOT))]=hashlib.sha256(p.read_bytes()).h
 def js(p):return json.loads(record(p).read_text(encoding='utf8'))
 def csv(p):return pd.read_csv(record(p))
 def tidy(ax):ax.grid(axis='y',color='#E3E6EB',lw=.8);ax.set_axisbelow(True)
-def export(fig,name):
+def export(fig,name,dpi=300):
     fig.canvas.draw()
     if len(fig.axes)>1:require_matplotlib_panel_alignment(fig,json_out=SUPPORT/f'{name}.alignment.json',strict=True)
-    fig.savefig(OUT/f'{name}.png',dpi=300,bbox_inches='tight',pad_inches=.16)
+    fig.savefig(OUT/f'{name}.png',dpi=dpi,bbox_inches='tight',pad_inches=.16)
     plt.close(fig)
 def training():
-    d=csv(BASE/'training/log/training.csv');sel=js(BASE/'selection.json');validation=d.dropna(subset=['validation_objective'])
-    assert d.episode.tolist()==list(range(401));assert int(sel['selected_episode'])==150
+    d=csv(BASE/'log/training.csv');validation=d.dropna(subset=['validation_objective'])
+    rewards=js(BASE/'log/episode_rewards.json')
+    assert len(d)==len(rewards)==426
+    np.testing.assert_allclose(d.training_reward,[np.mean([w['cumulative_reward'] for w in row['worlds']]) for row in rewards],rtol=0,atol=1e-10)
+    d['reward_trailing20']=d.training_reward.rolling(20,min_periods=1).mean()
+    d['loss_trailing20']=d.training_objective.rolling(20,min_periods=1).mean()
     d.to_csv(SRC/'training_log.csv',index=False)
-    y=[sel['validation_objective']]+[js(p/'selection.json')['validation_objective'] for p in ROUNDS]
-    assert np.argmin(y)==2
-    pd.DataFrame({'round':range(4),'validation_loss':y,'best_so_far':np.minimum.accumulate(y)}).to_csv(SRC/'outer_rounds.csv',index=False)
-    fig,axes=plt.subplots(1,3,figsize=(22.5,6.3));fig.subplots_adjust(left=.055,right=.985,bottom=.2,top=.84,wspace=.32)
-    a=axes[0]
-    a.plot(d.episode,d.training_objective,color=BLUE,alpha=.23,lw=1,label='Recorded episodes')
-    a.plot(d.episode,d.training_objective.rolling(20,min_periods=1).mean(),color=BLUE,label='20-episode moving mean')
-    a.set(title='Base reinforcement learning',xlabel='Training episode',ylabel='Mean training system loss',xlim=(0,400));a.legend(frameon=False)
-    a=axes[1]
-    a.plot(validation.episode,validation.validation_objective,'o-',color=BLUE,ms=5,label='Validation checkpoints')
-    a.plot(validation.episode,np.minimum.accumulate(validation.validation_objective),'--',color='#303A45',lw=1.7,label='Best so far')
-    a.scatter([sel['selected_episode']],[sel['validation_objective']],marker='D',s=85,facecolor='white',edgecolor=PURPLE,lw=2,zorder=6,label='Selected base model')
-    a.set(title='Base-policy validation',xlabel='Training episode',ylabel='Mean validation system loss',xlim=(0,400));a.legend(frameon=False)
-    a=axes[2]
-    a.plot(range(4),y,'o-',color=PURPLE,ms=7,label='Round candidate')
-    a.plot(range(4),np.minimum.accumulate(y),'--',color='#303A45',lw=1.7,label='Best so far')
-    a.scatter([2],[y[2]],marker='D',s=100,facecolor='white',edgecolor=PURPLE,lw=2,zorder=6,label='Final selected model')
-    a.set(title='Iterative policy improvement',xlabel='Improvement round',ylabel='Mean validation system loss',xticks=range(4),xticklabels=['0\nBase','1','2\nSelected','3\nRejected']);a.legend(frameon=False,loc='upper right')
-    for a in axes:tidy(a)
-    export(fig,'01_training_process')
-    STATS['training']=dict(episodes=401,validation_worlds=11,validation_checkpoints=len(validation),episodes_without_validation=int(d.validation_objective.isna().sum()),seed_count=1,training_metric='Recorded batch-average physical system loss, NOT cumulative horizon reward',smoothing='Trailing 20-episode mean, min_periods=1, only training panel',selected_base_episode=150,round_losses=y,selected_round=2,base_to_final_reduction_percent=100*(y[0]-y[2])/y[0],round4='Preserved historical extra round excluded under recorded retrospective first-nonimprovement stopping rule')
+    rounds=[js(p/'summary.json')['validation'] for p in ROUNDS]
+    pd.DataFrame(dict(round=range(9),validation_loss=[float(d.validation_objective.min())]+rounds)).to_csv(SRC/'outer_rounds.csv',index=False)
+    fig,ax=plt.subplots(figsize=(11,7.5));right=ax.twinx()
+    fig.subplots_adjust(left=.115,right=.885,bottom=.14,top=.87)
+    lines=ax.plot(d.episode,d.loss_trailing20,color='#006DB6',lw=2.5,label='Training loss')
+    lines+=ax.plot(validation.episode,validation.validation_objective,color='#F6AB58',marker='o',ls='--',lw=2.7,ms=6,markeredgewidth=0,label='Validation loss')
+    lines+=right.plot(d.episode,d.reward_trailing20,color='#008F72',lw=2.5,label='Training reward')
+    selection=js(BASE/'results/policy_selection.json')
+    selected_episode=int(selection['selected_episode'])
+    selected_row=validation.loc[validation.episode.eq(selected_episode)]
+    assert len(selected_row)==1
+    selected_loss=float(selected_row.validation_objective.iloc[0])
+    np.testing.assert_allclose(selected_loss,selection['validation_objective'],rtol=0,atol=1e-10)
+    ax.scatter([selected_episode],[selected_loss],marker='o',s=105,color='#C8752D',edgecolors='none',zorder=6)
+    ax.annotate('Selected model',xy=(selected_episode,selected_loss),xytext=(0,-56),textcoords='offset points',ha='center',va='top',fontsize=17,color='#252525',arrowprops=dict(arrowstyle='-',color='#252525',lw=1))
+    ax.set(xlabel='Training episode',ylabel='Mean cumulative system loss',xlim=(0,int(d.episode.max())))
+    right.set_ylabel('Mean cumulative reward',color='black')
+    for axis in (ax,right):
+        axis.tick_params(axis='both',labelsize=20,colors='black',width=1.1)
+        axis.xaxis.label.set_size(23);axis.yaxis.label.set_size(23)
+        axis.yaxis.label.set_color('black')
+        for spine in axis.spines.values():
+            spine.set_visible(True);spine.set_color('black');spine.set_linewidth(1.2)
+    ax.grid(axis='y',color='#858585',lw=1.1,linestyle=(0,(1,2.8)),alpha=1)
+    ax.set_axisbelow(True)
+    legend_lines=[lines[2],lines[0],lines[1]]
+    fig.legend(legend_lines,[l.get_label() for l in legend_lines],loc='upper center',ncol=3,frameon=False,bbox_to_anchor=(.5,.985),fontsize=18,handlelength=2.3,columnspacing=1.5)
+    export(fig,'01_training_process',dpi=600)
+    STATS['training']=dict(episodes=len(d),reward_recorded=True,worlds_per_episode=8,validation_worlds=11,selected_base_episode=selected_episode,selected_round=3,round_losses=rounds,training_timing='Pre-update policy; validation is post-update; reward is not negative system loss')
+
 def recovery():
-    ex=INPUTS/'outputs/experiments/n11_poi_hidden6_discovery_response7d_1day_lhs50_s42_0514ff84/data/methods/ga_saa10_flow_insert_seed42'
-    old=INPUTS/'.cache/results_figures_20261021'
-    paths=[('Static flow priority',old/'rule_baselines/flow/test_daily.csv',BLUE,'--'),('Dynamic accessibility / duration',old/'dynamic_rules/accessibility/test_daily.csv',ORANGE,'-.'),('GA',ex/'results/test_daily.csv',GREEN,':'),('Full-environment RL',ROUNDS[1]/'selected_test/results/test_daily.csv',PURPLE,'-')]
-    frames=[csv(p) for _,p,_,_ in paths];ids=[f'test_{i:03d}' for i in range(50)]
-    assert all(sorted(d.scenario.unique())==ids for d in frames)
-    horizon=max(int(d.day.max()) for d in frames);days=np.arange(1,horizon+1);rows=[];allraw=[]
-    fig,ax=plt.subplots(figsize=(12.8,6.5));fig.subplots_adjust(left=.10,right=.98,bottom=.16,top=.80)
-    for (name,_,color,ls),d in zip(paths,frames):
-        assert not d.duplicated(['scenario','day']).any()
-        v=d.pivot(index='day',columns='scenario',values='total_flow_fraction').reindex(index=days,columns=ids)
-        assert v.iloc[0].notna().all()
-        filled=v.ffill();assert filled.notna().all().all()
-        # Ended episodes have reached their recorded restoration criterion.
-        # Carry their last observation forward, never replace by invented 100%.
-        means=100*filled.mean(axis=1).to_numpy()
-        ax.plot(days,means,color=color,ls=ls,lw=3.4 if 'RL' in name else 2.5,label=name)
-        for j,day in enumerate(days):rows.append(dict(method=name,day=int(day),mean_realized_trip_percent=float(means[j]),observed_scenarios=int(v.loc[day].notna().sum()),total_scenarios=50))
-        raw=filled.rename_axis(index='day',columns='scenario').stack().rename('realized_trip_fraction').reset_index();raw['method']=name;allraw.append(raw)
-    ax.set(xlabel='Days after disaster',ylabel='Realized trips / normal demand (%)',xlim=(1,horizon),ylim=(0,102));tidy(ax)
-    fig.legend(*ax.get_legend_handles_labels(),loc='upper center',bbox_to_anchor=(.54,.99),ncol=2,frameon=False,fontsize=16)
-    pd.DataFrame(rows).to_csv(SRC/'recovery_means.csv',index=False);pd.concat(allraw).to_csv(SRC/'recovery_scenario_values.csv',index=False)
-    export(fig,'03_recovery_trajectory')
-    STATS['recovery']=dict(scenarios=50,horizon=horizon,metric='Actual served trips / normal total OD demand; traffic service recovery, not average bridge physical functionality',aggregation='Equal-weight mean over same 50 test scenarios',after_episode_end='Last observed restored fraction carried forward; not newly simulated',uncertainty='Mean trajectories only; no invented training-seed uncertainty')
+    from src.analysis.full_daily_data import load, matrix, curve, assert_unchanged
+    saved, daily, abc, days, sources = load()
+    SOURCES.update(sources)
+    frame = abc[abc.method == 'RL'].copy()
+    ids = saved['scenarios']
+    assert sorted(frame.scenario.unique()) == ids
+    arrays = {m: matrix(frame, m, days, ids) for m in ['A','B','C','net','demand_gap_normal']}
+    np.testing.assert_allclose(arrays['A'] + arrays['B'] - arrays['C'], arrays['net'], rtol=0, atol=1e-10)
+    # These two series are exactly the RL means removed from figure 04.
+    for metric in ['A','B']:
+        old = next(c for c in saved['curves'] if c['method']=='RL' and c['metric']==metric)
+        np.testing.assert_allclose(arrays[metric].mean(axis=1),old['mean'],rtol=0,atol=1e-10)
+    # Check the demand gap against the independently stored served-trip fraction.
+    served = matrix(daily['RL'],'total_flow_fraction',days,ids)
+    forecast = 1 - np.asarray(saved['no_road_damage_baselines']['flow_loss'])
+    np.testing.assert_allclose(arrays['demand_gap_normal'],forecast[:,None]-served,rtol=0,atol=1e-9)
+    means = pd.DataFrame({'day': days,
+        'no_road_damage_demand_percent_normal':100*forecast,
+        'actual_served_demand_percent_normal':100*served.mean(axis=1),
+        'demand_gap_percent_normal':100*arrays['demand_gap_normal'].mean(axis=1),
+        **{m:arrays[m].mean(axis=1) for m in ['A','B','C','net']}})
+    np.testing.assert_allclose(means.no_road_damage_demand_percent_normal-means.actual_served_demand_percent_normal,
+        means.demand_gap_percent_normal,rtol=0,atol=1e-7)
+    means.to_csv(SRC/'recovery_mechanism_means.csv',index=False)
+    rows=[]
+    for i,day in enumerate(days):
+        for j,scenario in enumerate(ids):
+            rows.append(dict(scenario=scenario,day=int(day),no_road_damage_demand_fraction=float(forecast[i]),
+                actual_served_demand_fraction=float(served[i,j]),**{m:float(v[i,j]) for m,v in arrays.items()}))
+    pd.DataFrame(rows).to_csv(SRC/'recovery_mechanism_scenarios.csv',index=False)
+    fig,panels=plt.subplots(2,1,figsize=(12,7.05),sharex=True,gridspec_kw={'height_ratios':[.55,1]})
+    fig.subplots_adjust(left=.13,right=.87,bottom=.10,top=.97,hspace=.12)
+    demand_ax,ax=panels;right=ax.twinx()
+    demand_ax.plot(days,means.no_road_damage_demand_percent_normal,color='#F6AB58',ls='-',lw=2.8,label='Hypothetical: no damage')
+    demand_ax.plot(days,means.actual_served_demand_percent_normal,color='#006DB6',lw=2.8,label='Actual: under restoration')
+    demand_ax.set(ylabel='Demand\n(% of normal\ndemand)',xlim=(1,int(days[-1])),
+        xticks=np.arange(1,int(days[-1])+1,20),ylim=(-1,103),yticks=np.arange(0,101,25))
+    legend_fontsize = 14
+    demand_ax.legend(loc='lower right',frameon=False,fontsize=legend_fontsize,handlelength=2.8)
+    lines=ax.plot(days,means.demand_gap_percent_normal,color='#76559A',lw=2.8,label='Unmet demand')
+    for metric,color,ls,label in [('A','#D85C45','-','Direct damage-induced delay'),
+                                ('B','#008F72','-','Additional congestion-induced delay'),
+                                ('C','#78B8C9','-','Normal congestion-induced delay')]:
+        lines+=right.plot(days,means[metric],color=color,ls=ls,lw=2.7,label=label)
+    ax.set(xlabel='Days after disaster',ylabel='Unmet demand\n(% of normal demand)',xlim=(1,int(days[-1])),xticks=np.arange(1,int(days[-1])+1,20),yticks=np.arange(0,15.1,2.5))
+    right.set_ylabel('External-OD-weighted time\n(minutes)')
+    for axis in (demand_ax,ax,right):
+        axis.tick_params(axis='both',labelsize=20,colors='black',width=1.1)
+        axis.xaxis.label.set_size(23);axis.yaxis.label.set_size(23)
+        axis.yaxis.label.set_color('black')
+        for spine in axis.spines.values():
+            spine.set_visible(True);spine.set_color('black');spine.set_linewidth(1.2)
+    ax.set_ylim(bottom=min(0,float(means.demand_gap_percent_normal.min()))-.1)
+    right.set_ylim(bottom=-.1)
+    for axis in panels:
+        axis.grid(axis='y',color='#858585',lw=1.1,linestyle=(0,(1,1.8)))
+        axis.set_axisbelow(True)
+        # Hide the outermost horizontal gridlines while retaining ticks and frames.
+        ticks = axis.get_yticks()
+        lower, upper = axis.get_ylim()
+        visible_positions = ticks[(ticks >= lower) & (ticks <= upper)]
+        for position, line in zip(ticks, axis.get_ygridlines()):
+            if position in (visible_positions[0], visible_positions[-1]):
+                line.set_visible(False)
+    ax.legend(lines,[line.get_label() for line in lines],loc='center right',bbox_to_anchor=(.98,.33),ncol=1,frameon=False,fontsize=legend_fontsize,handlelength=1.8,labelspacing=.8)
+    STATS['recovery']=dict(scenarios=50,horizon=len(days),method='Final full-environment RL, validation-selected A round 3',
+        aggregation='Equal-weight mean over the same 50 test scenarios',
+        demand_gap='100 * (external demand minus actually served demand) / normal total OD demand; not 100 minus the original recovery percentage',
+        demand_panel='No-road-damage demand recovery and actual served demand, both as percent of normal total OD. Their vertical difference equals the right-panel demand gap in percentage points.',
+        time_weighting='External demand weights on reachable OD pairs, then equal scenario weights',
+        components=dict(A='Damaged-network free-flow cost minus intact-network free-flow cost',B='Actual traffic cost minus damaged-network free-flow cost',C='Intact reference traffic cost minus intact-network free-flow cost'),
+        after_episode_end='Last observed values carried forward to day 118, not newly simulated',
+        uncertainty='Mean curves only, as requested in the reference image',
+        removed_baselines=True,adopted_A_trajectory_replayed=True)
+    assert_unchanged(sources)
+    (SUPPORT/'recovery_trajectory_audit.json').write_text(json.dumps(dict(statistics=STATS['recovery'],source_sha256=sources),indent=2),encoding='utf8')
+    export(fig,'03_recovery_trajectory',dpi=600)
+
 def actions():
     js(HERE/'action_complete.json');contract=js(HERE/'action_contract.json')
-    names=['Base RL','Round 1','Round 2 (selected)','Round 3 (rejected)'];pairs=[];state_acc=[];top_rows=[]
+    names=contract['diagnostics_models'];pairs=[];state_acc=[];top_rows=[]
     for i in range(50):
         d=js(HERE/'action_results'/f'test_{i:03d}.json');cost=np.array([b['remaining_loss'] for b in d['branches']]);qs=np.array(d['q_values'])
         a,b=np.triu_indices(len(cost),1);actual=cost[b]-cost[a];eligible=abs(actual)>1e-8
@@ -108,10 +177,10 @@ def actions():
     means=100*values.mean(axis=0);rng=np.random.default_rng(20261107)
     boot=100*values[rng.integers(0,50,(2000,50))].mean(axis=1);lo,hi=np.quantile(boot,[.025,.975],axis=0)
     top=pd.DataFrame(top_rows);top.to_csv(SRC/'topx_pair_state_accuracy.csv',index=False)
-    np.testing.assert_allclose(top[top.top_x==9].pivot(index='scenario',columns='round',values='accuracy').reindex(columns=range(4)).to_numpy(),values)
+    np.testing.assert_allclose(top[top.top_x==9].pivot(index='scenario',columns='round',values='accuracy').reindex(columns=range(len(names))).to_numpy(),values)
     top_summary=[]
     for n in [3,6,9]:
-        t=top[top.top_x==n].pivot(index='scenario',columns='round',values='accuracy').reindex(columns=range(4)).to_numpy()
+        t=top[top.top_x==n].pivot(index='scenario',columns='round',values='accuracy').reindex(columns=range(len(names))).to_numpy()
         draws=np.random.default_rng(20261107).integers(0,50,(2000,50))
         intervals=np.quantile(100*t[draws].mean(axis=1),[.025,.975],axis=0)
         for k,name in enumerate(names):
@@ -119,66 +188,77 @@ def actions():
                 total_pairs=int(top[(top.top_x==n)&(top['round']==k)].eligible_pairs.sum()),states=50,
                 bootstrap_lower=float(intervals[0,k]),bootstrap_upper=float(intervals[1,k])))
     ts=pd.DataFrame(top_summary);ts.to_csv(SRC/'topx_pair_summary.csv',index=False)
-    fig,axes=plt.subplots(1,2,figsize=(18,8.8));fig.subplots_adjust(left=.075,right=.985,bottom=.18,top=.89,wspace=.30)
-    for ax in axes:ax.set_box_aspect(1)
-    ax=axes[0]
-    for name,color in [('Base RL',BLUE),('Round 1',ORANGE),('Round 2 (selected)',PURPLE)]:
-        d=pair[pair.model==name];ax.scatter(d.actual_advantage,d.predicted_advantage,s=18,alpha=.60,color=color,edgecolors='none',label=name)
-    displayed=pair[pair['round'].isin([0,1,2])];low=-13.2;high=6.2;pad=0
-    # Shared broken interval contains no x or y observation from any displayed model.
-    break_lo,break_hi,gap=-9.6,-6.4,.35
-    def forward(v):
-        v=np.asarray(v);return np.where(v<break_lo,v,np.where(v<=break_hi,break_lo+(v-break_lo)*gap/(break_hi-break_lo),v-(break_hi-break_lo-gap)))
-    def inverse(v):
-        v=np.asarray(v);return np.where(v<break_lo,v,np.where(v<=break_lo+gap,break_lo+(v-break_lo)*(break_hi-break_lo)/gap,v+(break_hi-break_lo-gap)))
-    observations=np.r_[displayed.actual_advantage,displayed.predicted_advantage]
-    assert not ((observations>break_lo)&(observations<break_hi)).any()
-    ax.set_xscale('function',functions=(forward,inverse));ax.set_yscale('function',functions=(forward,inverse))
-    crop_counts={name:int(((d.actual_advantage<low)|(d.actual_advantage>high)|(d.predicted_advantage<low)|(d.predicted_advantage>high)).sum()) for name,d in displayed.groupby('model')}
-    (SUPPORT/'action_plot_crop.json').write_text(json.dumps(dict(limits=[low,high],outside_view_by_model=crop_counts,all_points_retained_in_csv=True,statistics_use_all_points=True),indent=2))
-    trends=[]
-    for name,color in [('Base RL',BLUE),('Round 1',ORANGE),('Round 2 (selected)',PURPLE)]:
-        d=displayed[displayed.model==name]
+    fig,axes=plt.subplots(1,2,figsize=(16,8.6));fig.subplots_adjust(left=.085,right=.985,bottom=.18,top=.89,wspace=.23)
+    for ax in axes:
+        ax.set_box_aspect(1)
+        ax.tick_params(labelsize=19,colors='black',width=1.1)
+        ax.xaxis.label.set_size(22);ax.yaxis.label.set_size(22)
+        ax.title.set_fontsize(23)
+        for spine in ax.spines.values():
+            spine.set_visible(True);spine.set_color('black');spine.set_linewidth(1.2)
+    displayed=pair[pair['round']<=3];observations=np.r_[displayed.actual_advantage,displayed.predicted_advantage]
+    low=float(observations.min());high=float(observations.max());pad=.04*(high-low);low-=pad;high+=pad
+    # Compress only an empty negative interval shared by both axes. Keep every point.
+    unique=np.unique(observations);gaps=np.diff(unique);possible=np.flatnonzero((gaps>2)&(unique[1:]<-2))
+    broken=None
+    if len(possible):
+        i=possible[np.argmax(gaps[possible])];bl,bh=float(unique[i]+.1),float(unique[i+1]-.1);gap=.35
+        def forward(v):
+            v=np.asarray(v);return np.where(v<bl,v,np.where(v<=bh,bl+(v-bl)*gap/(bh-bl),v-(bh-bl-gap)))
+        def inverse(v):
+            v=np.asarray(v);return np.where(v<bl,v,np.where(v<=bl+gap,bl+(v-bl)*(bh-bl)/gap,v+(bh-bl-gap)))
+        axes[0].set_xscale('function',functions=(forward,inverse));axes[0].set_yscale('function',functions=(forward,inverse));broken=[bl,bh]
+    ax=axes[0];trends=[]
+    for k,color in enumerate(['#006DB6','#F6AB58','#008F72','#76559A']):
+        d=pair[pair['round']==k];ax.scatter(d.actual_advantage,d.predicted_advantage,s=20,alpha=.5,color=color,edgecolors='none',label=names[k])
         slope,intercept=np.polyfit(d.actual_advantage,d.predicted_advantage,1)
-        trends.append(dict(model=name,slope=float(slope),intercept=float(intercept),points=len(d),method='Descriptive ordinary least squares on all action pairs; no independence inference'))
-        for start,end in [(break_hi,high)]:
-            xx=np.linspace(start,end,200);yy=slope*xx+intercept
-            yy=np.where((yy>break_lo)&(yy<break_hi),np.nan,yy)
-            ax.plot(xx,yy,color=color,lw=2.4,alpha=.75,zorder=5)
-    for index,(start,end) in enumerate([(low,break_lo),(break_hi,high)]):
-        ax.plot([start,end],[start,end],color='#444B55',ls='--',lw=1.5,label='y = x' if index==0 else None)
-    ax.axhline(0,color='#A8AFB7',lw=.8);ax.axvline(0,color='#A8AFB7',lw=.8)
-    ax.set(title='Action-value differences',xlabel='Simulated remaining-loss advantage',ylabel='Predicted Q-value difference',xlim=(low-pad,high+pad),ylim=(low-pad,high+pad));ax.set_aspect('equal',adjustable='box');ax.legend(frameon=False,fontsize=14,loc='upper left',markerscale=1.6)
-    ticks=[-12,-10,-6,-4,-2,0,2,4,6];ax.set_xticks(ticks);ax.set_yticks(ticks)
-    # Visible double slashes on both axes mark the same omitted empty interval.
-    frac=float((forward((break_lo+break_hi)/2)-forward(low))/(forward(high)-forward(low)))
-    for offset in [-.004,.004]:
-        ax.plot([frac+offset-.004,frac+offset+.004],[-.009,.009],transform=ax.transAxes,color='white',lw=5,clip_on=False,zorder=9)
-        ax.plot([frac+offset-.004,frac+offset+.004],[-.009,.009],transform=ax.transAxes,color='#333333',lw=1.4,clip_on=False,zorder=10)
-        ax.plot([-.009,.009],[frac+offset-.004,frac+offset+.004],transform=ax.transAxes,color='white',lw=5,clip_on=False,zorder=9)
-        ax.plot([-.009,.009],[frac+offset-.004,frac+offset+.004],transform=ax.transAxes,color='#333333',lw=1.4,clip_on=False,zorder=10)
-    ax=axes[1];ax.plot(range(3),means[:3],'o-',color=PURPLE,ms=8,label='All-pair ordering accuracy')
-    ax.fill_between(range(3),lo[:3],hi[:3],color=PURPLE,alpha=.15)
-    for n,color,marker,ls in [(6,GREEN,'s','--'),(3,BLUE,'^','-.')]:
-        rates=ts[(ts.top_x==n)&(ts['round']<3)].sort_values('round').accuracy_percent.to_numpy()
-        intervals=ts[(ts.top_x==n)&(ts['round']<3)].sort_values('round')
-        ax.fill_between(range(3),intervals.bootstrap_lower.to_numpy(),intervals.bootstrap_upper.to_numpy(),color=color,alpha=.15)
-        label=f'Pairs within top {n}'
-        ax.plot(range(3),rates,color=color,marker=marker,ls=ls,ms=8,label=label)
-    ax.fill_between([],[],[],color=GRAY,alpha=.20,label='Shading: 95% bootstrap CI')
-    ax.set(title='Action-ordering accuracy',xlabel='Improvement round',ylabel='Correctly ordered action pairs (%)',xticks=range(3),xticklabels=['0\nBase','1','2\nSelected'],ylim=(0,100));ax.legend(frameon=False,fontsize=14,loc='lower left');tidy(ax)
-    fig.canvas.draw()
-    box=axes[0].get_window_extent();p=axes[0].transData.transform([[0,0],[1,1]])
-    angle=float(np.degrees(np.arctan2(*(p[1]-p[0])[::-1])))
-    assert abs(box.width-box.height)<1e-6 and abs(angle-45)<1e-8
-    assert not any(crop_counts.values())
-    (SUPPORT/'action_plot_geometry.json').write_text(json.dumps(dict(left_width_pixels=box.width,left_height_pixels=box.height,y_equals_x_angle_degrees=angle,displayed_rounds=[0,1,2],broken_interval=[break_lo,break_hi],display_gap=gap,all_points_visible=True),indent=2),encoding='utf8')
-    (SUPPORT/'action_trend_lines.json').write_text(json.dumps(trends,indent=2),encoding='utf8')
-    export(fig,'02_action_value_verification')
-    STATS['actions']=dict(states=50,decision_index=2,unique_action_pairs=int(len(pair)/4),branches=sum(len(js(HERE/'action_results'/f'test_{i:03d}.json')['roads']) for i in range(50)),models=names,accuracy_percent=means.tolist(),bootstrap_lower=lo.tolist(),bootstrap_upper=hi.tolist(),pair_weighting='Average fraction of correctly ranked non-tied pairs within each state, then equal-weight mean over 50 states',contract=contract)
-    STATS['actions'].update(displayed_rounds=[0,1,2],topx_pair_definition='Retain each unordered pair once only if both actions are in the simulation top X. Include all cost ties within 1e-8 of cutoff, exclude pairs with abs(cost difference)<=1e-8. Same pairs for all models. Compute accuracy within state then equal-weight mean over 50 states. Top9 equals all pairs, not a hit rate. Top1 has no eligible pair and is omitted.',topx_pair_summary=top_summary,scatter_limits=[low,high],scatter_alpha=.60,trend_alpha=.75,trend_visible_x_range=[break_hi,high],outside_view_by_model=crop_counts,axis_break=[break_lo,break_hi],trend_lines=trends,confidence_bands='All three curves, same 2000 scenario bootstrap draws; pointwise 95% intervals')
+        xx=np.linspace(broken[1] if broken else low,high,300);yy=slope*xx+intercept
+        ax.plot(xx,yy,color=color,alpha=.8,lw=2.5)
+        trends.append(dict(model=names[k],slope=float(slope),intercept=float(intercept)))
+    segments=[(low,broken[0]),(broken[1],high)] if broken else [(low,high)]
+    for i,(a,b) in enumerate(segments):ax.plot([a,b],[a,b],'--',color='#444B55',lw=1.5,label='y = x' if i==0 else None)
+    ax.axhline(0,color='#858585',lw=1,linestyle=(0,(1,2.8)));ax.axvline(0,color='#858585',lw=1,linestyle=(0,(1,2.8)))
+    ax.set(xlabel='Simulated value difference\nof two alternative roads',ylabel='Predicted value difference\nof two alternative roads',xlim=(low,high),ylim=(low,high));ax.set_aspect('equal',adjustable='box');ax.legend(frameon=False,fontsize=16,loc='upper left',markerscale=1.6,handlelength=2)
+    if broken:
+        frac=float((forward((bl+bh)/2)-forward(low))/(forward(high)-forward(low)))
+        ticks=ax.get_xticks();ticks=ticks[(ticks<=bl)|(ticks>=bh)];ax.set_xticks(ticks);ax.set_yticks(ticks);ax.set_xlim(low,high);ax.set_ylim(low,high)
+        for off in [-.004,.004]:
+            for xs,ys in [([frac+off-.004,frac+off+.004],[-.009,.009]),([-.009,.009],[frac+off-.004,frac+off+.004]),([frac+off-.004,frac+off+.004],[.991,1.009]),([.991,1.009],[frac+off-.004,frac+off+.004])]:
+                ax.plot(xs,ys,transform=ax.transAxes,color='white',lw=5,clip_on=False);ax.plot(xs,ys,transform=ax.transAxes,color='#333333',lw=1.4,clip_on=False)
+    ax=axes[1]
+    for n,color,marker,ls,label in [(9,'#76559A','o','-','All action pairs'),(6,'#008F72','s','--','Pairs within top 6'),(3,'#006DB6','^','-.','Pairs within top 3')]:
+        t=ts[(ts.top_x==n)&(ts['round']<=3)].sort_values('round')
+        ax.plot(range(4),t.accuracy_percent,color=color,marker=marker,ls=ls,ms=8,markeredgewidth=0,lw=2.6,label=label)
+        ax.fill_between(range(4),t.bootstrap_lower,t.bootstrap_upper,color=color,alpha=.12,linewidth=0)
+    ax.fill_between([],[],[],color=GRAY,alpha=.2,label='95% bootstrap CI')
+    ax.set(xlabel='Improvement round',ylabel='Correctly ordered action pairs (%)',xticks=range(4),xticklabels=['0\nBase','1','2','3\nSelected'],ylim=(35,85),yticks=np.arange(40,81,10))
+    ax.grid(axis='y',color='#858585',lw=1.1,linestyle=(0,(1,2.8)));ax.set_axisbelow(True)
+    for tick,gridline in zip(ax.get_yticks(),ax.get_ygridlines()):
+        if np.isclose(tick,40):gridline.set_visible(False)
+    ax.legend(frameon=False,fontsize=14,loc='lower center',ncol=2,handlelength=2.2,columnspacing=1.1,labelspacing=.6)
+    fig.canvas.draw();bb=axes[0].get_window_extent();xy=axes[0].transData.transform([[0,0],[1,1]])
+    angle=float(np.degrees(np.arctan2(*(xy[1]-xy[0])[::-1])));assert abs(angle-45)<1e-8 and abs(bb.width-bb.height)<1e-6
+    (SUPPORT/'action_plot_geometry.json').write_text(json.dumps(dict(all_points_visible=True,broken_interval=broken,y_equals_x_angle_degrees=angle,displayed_rounds=[0,1,2,3]),indent=2))
+    (SUPPORT/'action_trend_lines.json').write_text(json.dumps(trends,indent=2))
+    export(fig,'02_action_value_verification',dpi=600)
+    STATS['actions']=dict(states=50,decision_index=2,unique_action_pairs=int(len(pair)/len(names)),models=names,accuracy_percent=means.tolist(),displayed_rounds=[0,1,2,3],contract=contract,topx_pair_summary=top_summary,pair_weighting='Both actions within simulated top X, ties within 1e-8, equal-state average, 2000 scenario bootstrap replicates')
+
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--without-actions',action='store_true');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--without-actions',action='store_true');ap.add_argument('--recovery-only',action='store_true');ap.add_argument('--training-only',action='store_true');ap.add_argument('--actions-only',action='store_true');a=ap.parse_args()
+    if a.actions_only:
+        from src.analysis.full_rl_source import verify
+        verification=verify()
+        actions()
+        for p,h in SOURCES.items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h
+        (SUPPORT/'action_plot_audit.json').write_text(json.dumps(dict(statistics=STATS['actions'],source_verification=verification,source_sha256=SOURCES,png_only=True),indent=2),encoding='utf8')
+        return
+    if a.training_only:
+        training()
+        for p,h in SOURCES.items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h
+        (SUPPORT/'training_plot_audit.json').write_text(json.dumps(dict(statistics=STATS['training'],source_sha256=SOURCES,png_only=True),indent=2),encoding='utf8')
+        return
+    if a.recovery_only:
+        recovery();return
     training();recovery()
     if not a.without_actions:actions()
     for p,h in SOURCES.items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h

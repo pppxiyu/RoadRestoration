@@ -12,7 +12,7 @@ from src.analysis import sankey_style
 REPO=Path(__file__).resolve().parents[2]
 ROOT=REPO/'outputs/experiments/demand_response_anchor_20261103'
 DATA=ROOT/'returned/result/report'
-OUT=Path(__import__('os').environ.get('RESULTS_OUTPUT',REPO/'outputs/sections/behavior_effects'))
+OUT=Path(__import__('os').environ.get('RESULTS_OUTPUT',REPO/'outputs/sections/1-behavior_effects'))
 SUPPORT=OUT/'support'
 
 def main():
@@ -34,44 +34,43 @@ def main():
             left_max=float(np.ceil(ordered[gap_index]/10)*10)
             right_min=float(np.floor(ordered[gap_index+1]/10)*10)
             right_max=float(np.ceil(ordered[-1]/10)*10)
-            fig,(ax,tail)=plt.subplots(1,2,figsize=(11.4,5.5),sharey=True,
-                gridspec_kw=dict(width_ratios=[5,1],wspace=.18))
+            fig,(tail,ax)=plt.subplots(2,1,figsize=(4.0,8.5),sharex=True,
+                gridspec_kw=dict(height_ratios=[1,6],hspace=.16))
             axes=[ax,tail]
-            limits=[(0,left_max),(right_min,right_max)]
+            limits=[(-2,left_max),(right_min,right_max)]
         else:
-            fig,ax=plt.subplots(figsize=(11.4,5.5));axes=[ax]
-            limits=[(0,max(5,float(np.ceil(positive.max()/5)*5)))]
-        fig.subplots_adjust(left=.055,right=.985,top=.98,bottom=.24)
-        jitter=np.random.default_rng(20261103).uniform(-.16,.16,len(positive))
-        blue,ink='#4477AA','#283849'
+            fig,ax=plt.subplots(figsize=(4.0,8.5));axes=[ax]
+            limits=[(-2,max(5,float(np.ceil(positive.max()/5)*5)))]
+        fig.subplots_adjust(left=.34,right=.98,top=.97,bottom=.055)
+        jitter=np.random.default_rng(20261103).uniform(-.12,.12,len(positive))
+        blue,box_blue,ink='#006DB6','#B4D3E8','#454545'
         for panel,lim in zip(axes,limits):
-            panel.scatter(positive,jitter,s=31,color=blue,alpha=.55,linewidths=0)
-            panel.set(xlim=lim,ylim=(-.78,.4))
-            panel.set_yticks([]);panel.spines['left'].set_visible(False)
-            panel.grid(axis='x',color='#E0E4E8',lw=.8);panel.set_axisbelow(True)
+            panel.scatter(jitter+.25,positive,s=30,color=blue,alpha=.55,linewidths=0,zorder=3)
+            panel.set(ylim=lim,xlim=(.06,.74))
+            panel.set_xticks([]);panel.spines['bottom'].set_visible(False)
+            panel.spines['left'].set_visible(True)
+            panel.tick_params(axis='y',labelsize=21,colors='black')
+            panel.spines['left'].set_color('black')
+            panel.spines['left'].set_linewidth(1.1)
+            panel.grid(axis='y',color='#858585',lw=1.1,linestyle=(0,(1,2.8)),alpha=1);panel.set_axisbelow(True)
         if broken:
-            ax.set_xticks(np.arange(0,left_max+1,20));tail.set_xticks([right_min,right_max])
-            for panel,x in [(ax,1),(tail,0)]:
-                panel.plot([x-.009,x+.009],[-.012,.012],transform=panel.transAxes,
+            ax.set_yticks(np.arange(0,left_max+1,20));tail.set_yticks([right_min,right_max])
+            for panel,y in [(ax,1),(tail,0)]:
+                dy=.009*(ax.get_position().height/panel.get_position().height)
+                panel.plot([-.012,.012],[y-dy,y+dy],transform=panel.transAxes,
                     color=ink,lw=1.2,clip_on=False)
-            tail.tick_params(axis='y',left=False,labelleft=False)
-        ax.boxplot([positive],positions=[-.48],orientation='horizontal',widths=.17,
+        ax.boxplot([positive],positions=[.25],orientation='vertical',widths=.28,
             showfliers=False,whis=1.5,patch_artist=True,
-            boxprops=dict(facecolor='#DAE5EF',edgecolor=ink,linewidth=1.7),
+            boxprops=dict(facecolor=box_blue,edgecolor=ink,linewidth=1.7),
             medianprops=dict(color=ink,linewidth=2.3),
             whiskerprops=dict(color=ink,linewidth=1.7),capprops=dict(color=ink,linewidth=1.7))
-        ax.set_yticks([])
+        ax.set_xticks([])
         stats=boxplot_stats(positive,whis=1.5)[0]
-        for key,anchor_y,label_y in [('whislo',-.5225,-.66),('q1',-.395,-.31),
-                ('med',-.565,-.66),('q3',-.395,-.31),('whishi',-.5225,-.66)]:
-            x=float(stats[key]);label=f'{x:.4f}%' if key=='whislo' else f'{x:.2f}%'
-            ax.annotate(label,xy=(x,anchor_y),xytext=(x,label_y),ha='center',va='center',fontsize=15,color=ink,
-                arrowprops=dict(arrowstyle='-',color=ink,lw=.8),
-                bbox=dict(facecolor='white',edgecolor='none',pad=1.5),annotation_clip=False)
-        fig.supxlabel('Increase in cumulative system loss (%)',y=.125,fontsize=20)
-        fig.legend(handles=[Line2D([],[],marker='o',linestyle='',color=blue,label='Individual decisions'),
-            Patch(facecolor='#DAE5EF',edgecolor=ink,label='Median and interquartile range')],
-            loc='lower center',bbox_to_anchor=(.5,.015),ncol=2,frameon=False,fontsize=14)
+        for key in ('whislo','q1','med','q3','whishi'):
+            value=float(stats[key]);label=f'{value:.4f}%' if key=='whislo' else f'{value:.2f}%'
+            ax.text(.44,value,label,ha='left',
+                va='center',fontsize=19,color=ink,clip_on=False)
+        fig.supylabel('Increase in cumulative system loss (%)',x=.055,fontsize=23)
         fig.savefig(OUT/'decision_cost_positive_scatter_boxplot_labeled.png',dpi=600,bbox_inches='tight',facecolor='white')
         plt.close(fig)
     audit=dict(states=len(rows),positive_states=len(positive),zero_states=int(np.sum(values==0)),
@@ -80,7 +79,7 @@ def main():
         box_statistics={k:float(stats[k]) for k in ('whislo','q1','med','q3','whishi')},
         data_sha256=hashlib.sha256((DATA/'state_results.json').read_bytes()).hexdigest(),
         sankey_sha256=hashlib.sha256((DATA/'sankey.csv').read_bytes()).hexdigest(),
-        axis_limits=limits,broken_axis=broken,maximum_positive_percent=float(positive.max()),
+        axis_limits=limits,value_axis='y',broken_axis=broken,maximum_positive_percent=float(positive.max()),
         note='Positive values only; all outliers retained; optimistic resolution within simplified near-best actions; 1.5 IQR whiskers')
     (SUPPORT/'ranking_figure_audit.json').write_text(json.dumps(audit,indent=2),encoding='utf-8')
     with (SUPPORT/'decision_cost_relative.csv').open('w',newline='',encoding='utf-8') as f:

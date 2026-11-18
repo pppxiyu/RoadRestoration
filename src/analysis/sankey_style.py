@@ -33,34 +33,41 @@ def sankey():
             height=counts[i,j]*scale
             if height:
                 flows.append((i,j,lp[i]-height,lp[i],rp[j]-height,rp[j]));lp[i]-=height;rp[j]-=height
-    fig,ax=plt.subplots(figsize=(12.4,6.8))
+    blue,orange,gray='#006DB6','#F6AB58','#B9BEC5'
+    fig,ax=plt.subplots(figsize=(13.4,7.8))
     for i,j,yl0,yl1,yr0,yr1 in sorted(flows,key=lambda f:(f[0]==0 or f[1]==0)):
-        color='#4477AA' if i==0 else '#CC8844' if j==0 else '#B9BEC5'
+        color=blue if i==0 else orange if j==0 else gray
         verts=[(.25,yl0),(.43,yl0),(.57,yr0),(.75,yr0),(.75,yr1),(.57,yr1),(.43,yl1),(.25,yl1),(.25,yl0)]
         codes=[MPath.MOVETO,MPath.CURVE4,MPath.CURVE4,MPath.CURVE4,MPath.LINETO,MPath.CURVE4,MPath.CURVE4,MPath.CURVE4,MPath.CLOSEPOLY]
-        ax.add_patch(PathPatch(MPath(verts,codes),facecolor=color,edgecolor='none',alpha=.7 if i==0 or j==0 else .35))
+        ax.add_patch(PathPatch(MPath(verts,codes),facecolor=color,edgecolor='none',alpha=.78 if i==0 or j==0 else .30))
     # Percentages use each flow's source rank as the denominator.
     for i,j,yl0,yl1,yr0,yr1 in flows:
         if i!=0 and j!=0:continue
-        t=.77 if i==0 else .23
-        blend=3*t*t-2*t*t*t
+        # Keep labels near the ribbon endpoints, away from central crossings,
+        # and just above each ribbon rather than across its centreline.
+        t=.92 if i==0 else .08
         x=(1-t)**3*.25+3*(1-t)**2*t*.43+3*(1-t)*t*t*.57+t**3*.75
-        y=(1-blend)*(yl0+yl1)/2+blend*(yr0+yr1)/2
+        blend=3*t*t-2*t**3
+        y=(1-blend)*yl1+blend*yr1+.007
+        va='bottom'
+        # The upper gaps of these ribbons contain other highlighted flows.
+        # Use the quieter lower edge instead.
+        if (i,j) in {(1,0),(0,1)}:
+            y=(1-blend)*yl0+blend*yr0-.007
+            va='top'
         ax.text(x,y,f'{100*counts[i,j]/counts[i].sum():.1f}%',
-                ha='center',va='center',fontsize=16,
-                color='#245581' if i==0 else '#925318',
-                bbox=dict(boxstyle='round,pad=.12',facecolor='white',edgecolor='none',alpha=.93),zorder=5)
+                ha='center',va=va,fontsize=16,color='#454545',zorder=5)
     for side,positions_,x in [('left',left,.225),('right',right,.75)]:
         for k,(low,high) in enumerate(positions_):
-            ax.add_patch(Rectangle((x,low),.025,high-low,facecolor='#4477AA' if k==0 else '#737C86',edgecolor='white',linewidth=.7))
+            ax.add_patch(Rectangle((x,low),.025,high-low,facecolor='#777F87',edgecolor='none'))
             label=f'Rank {k+1}' if k<5 else 'Rank 6 or below'
-            ax.text(x-.025 if side=='left' else x+.05,(low+high)/2,label,ha='right' if side=='left' else 'left',va='center',fontsize=18)
-    ax.text(.235,1.035,'Fixed demand path',ha='center',va='bottom',fontsize=20)
-    ax.text(.765,1.035,'Demand response',ha='center',va='bottom',fontsize=20)
-    ax.legend(handles=[Patch(facecolor='#4477AA',label='Initially ranked first'),
-                       Patch(facecolor='#CC8844',label='Promoted to first'),
-                       Patch(facecolor='#B9BEC5',label='Other transitions')],loc='upper center',bbox_to_anchor=(.5,-.015),ncol=3,frameon=False)
-    ax.set(xlim=(-.02,1.11),ylim=(-.02,1.09));ax.axis('off')
+            ax.text(.208 if side=='left' else .792,(low+high)/2,label,ha='right' if side=='left' else 'left',va='center',fontsize=19)
+    ax.text(.235,1.045,'Exogenous fixed\ntravel demand',ha='center',va='bottom',fontsize=19)
+    ax.text(.765,1.045,'Endogenous dynamic\ntravel demand',ha='center',va='bottom',fontsize=19)
+    ax.legend(handles=[Patch(facecolor=blue,label='Road segments\ninitially ranked first'),
+                       Patch(facecolor=orange,label='Road segments\npromoted to first'),
+                       Patch(facecolor=gray,label='Other road segment\nrank transitions')],loc='upper center',bbox_to_anchor=(.5,-.015),ncol=3,frameon=False,fontsize=16,columnspacing=1.6)
+    ax.set(xlim=(-.04,1.17),ylim=(-.02,1.17));ax.axis('off')
     fig.savefig(OUTPUT/'top5_rank_transitions_percentages.png',dpi=600,bbox_inches='tight',facecolor='white');plt.close(fig)
 
 def density():
