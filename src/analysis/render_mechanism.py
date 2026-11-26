@@ -36,6 +36,8 @@ def main(kind, output):
         result=text
     else:
         result=text[:iframe.start(1)]+html.escape(updated,quote=True)+text[iframe.end(1):]
+    from src.analysis.animation_style import apply_style,exogenous_best_comparison
+    result=exogenous_best_comparison(apply_style(result,kind))
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     target=output/f'{kind}-response.html';target.write_bytes(result.encode('utf8'))
     return target

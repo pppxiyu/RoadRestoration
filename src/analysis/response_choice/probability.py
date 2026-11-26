@@ -5,7 +5,6 @@ for key in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_
 from pathlib import Path
 import sys,json,pickle,time,hashlib
 from . import binned as B, paths
-ROOT=paths.work()/'probability_change_20261118'
 SOURCE=paths.BINNED
 import numpy as np,pandas as pd
 from scipy.special import expit,logsumexp
@@ -27,7 +26,7 @@ def init():
     # Uncentred utility derivative for changing just THIS candidate's R.
     # Do not differentiate a simultaneous shift of all candidates: shared
     # history terms would then incorrectly disappear upon state centring.
-    H=np.zeros_like(X)
+    H=np.zeros((len(d),len(m['fit']['scale'])+len(m['fit']['old_indices'])))
     H[:,:10]=np.eye(10)[ids]/m['fit']['scale'][:10]
     bf=m['reference']['fit']['base']
     offset=len(m['fit']['scale'])
@@ -39,7 +38,12 @@ def init():
         z=B.D.F.basis(d[col].to_numpy(),bf['splines'][col])[0]-bf['state_means'][col]
         H[:,offset+j]=z[:,int(basisidx)]/bf['scale'][oldidx]
 
-def effects(w):
+    if 'revision_keep' in m['fit']:
+        H=H[:,m['fit']['revision_keep']]
+        if m['fit']['linear_history']:
+            H=np.column_stack([H,(d.global_cumulative_unmet.to_numpy()-m['fit']['history_mean'])/m['fit']['history_scale']])
+
+def candidate_log_odds(w):
     u=X@w
     # Log odds against ALL other alternatives. Avoid roundoff from p == 1.
     upad=np.full((len(st),counts.max()),-np.inf)
@@ -50,7 +54,10 @@ def effects(w):
         take=rank==j
         v=upad.copy();v[:,j]=-np.inf
         other[take]=logsumexp(v,axis=1)[grp[take]]
-    logit=u-other
+    return u-other
+
+def effects(w):
+    logit=candidate_log_odds(w)
     p=expit(logit);slope=H@w
     return dict(probability=p,slope=slope,
                 change_1=100*(expit(logit+slope)-p),
@@ -66,7 +73,7 @@ def aggregate(e):
     return np.array(out)
 
 def boot(seed):
-    dest=ROOT/'bootstrap'/f'{seed}.npz'
+    dest=paths.work()/'probability_change_20261118'/'bootstrap'/f'{seed}.npz'
     if dest.exists():return seed
     weights=np.bincount(np.random.default_rng(seed).integers(1000,size=1000),minlength=1000)[sid]
     values={};diag={}
@@ -93,11 +100,12 @@ def check():
     return max(errors)
 
 def main():
+    ROOT=paths.work()/'probability_change_20261118'
     init();start=time.time();(ROOT/'bootstrap').mkdir(exist_ok=True)
     err=check()
     src=paths.EXPANDED/'inputs.csv.gz'
     save(ROOT/'protocol.json',dict(source_model=str(SOURCE/'fits/bins10_final.pkl'),
-        model='Existing 10-bin conditional softmax, including original R-by-history terms. No new selection or tuning.',
+        model=('10-bin conditional softmax, no day term, linear R-by-global-cumulative-unmet interaction; frozen remaining terms.' if 'revision_keep' in m['fit'] else 'Existing 10-bin conditional softmax, including original R-by-history terms. No new selection or tuning.'),
         contrast='Increase R of ONE candidate by 1 percentage point, hold all other inputs and alternatives fixed, recalculate its probability. Repeat independently for every candidate.',
         reference='Same 52690 candidate observations for both agents. Equal candidate weights within each bin; fixed reference distribution in all bootstrap fits.',
         sensitivity='Infinitesimal marginal effect, +0.1 percentage point rescaled per unit, and inverse-choice-set-size weighting.',

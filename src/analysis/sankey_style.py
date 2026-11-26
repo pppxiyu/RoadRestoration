@@ -62,8 +62,8 @@ def sankey():
             ax.add_patch(Rectangle((x,low),.025,high-low,facecolor='#777F87',edgecolor='none'))
             label=f'Rank {k+1}' if k<5 else 'Rank 6 or below'
             ax.text(.208 if side=='left' else .792,(low+high)/2,label,ha='right' if side=='left' else 'left',va='center',fontsize=19)
-    ax.text(.235,1.045,'Exogenous fixed\ntravel demand',ha='center',va='bottom',fontsize=19)
-    ax.text(.765,1.045,'Endogenous dynamic\ntravel demand',ha='center',va='bottom',fontsize=19)
+    ax.text(.235,1.045,'Environment with\nexogenous travel demand',ha='center',va='bottom',fontsize=19)
+    ax.text(.765,1.045,'Environment with\nendogenous travel demand',ha='center',va='bottom',fontsize=19)
     ax.legend(handles=[Patch(facecolor=blue,label='Road segments\ninitially ranked first'),
                        Patch(facecolor=orange,label='Road segments\npromoted to first'),
                        Patch(facecolor=gray,label='Other road segment\nrank transitions')],loc='upper center',bbox_to_anchor=(.5,-.015),ncol=3,frameon=False,fontsize=16,columnspacing=1.6)

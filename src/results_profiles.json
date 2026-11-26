@@ -802,7 +802,7 @@
     },
     "decision_response": {
       "section": "decision_mechanisms",
-      "experiment": "outputs/experiments/decision_response_20261118",
+      "experiment": "outputs/experiments/decision_response_linear_history_20261118_v2",
       "renderer": "decision_response",
       "output_directory": "outputs/sections/3-decision_mechanisms",
       "protocol": {
@@ -813,7 +813,8 @@
         "candidates": 52690,
         "folds": 5,
         "bootstrap_replicates": 300,
-        "selection": "Frozen training-fold controls and model basis"
+        "selection": "Frozen training-fold controls and model basis",
+        "revision": "No day term; linear R * global cumulative unmet demand; other fold selections fixed"
       },
       "compute": "conditional_choice_refit",
       "implementation": "src.analysis.response_choice.pipeline",
@@ -821,10 +822,11 @@
         "host": "torch",
         "source_manifest": "outputs/experiments/decision_response_20261118/remote_inputs.json",
         "policy": "Local source authoritative; immutable per-run bundle; original caches read only",
-        "root": "/scratch/xp2239/road_restoration/releases/decision_response_20261118_2855aec6",
         "frozen_data_directory": "data/experiment",
         "archive_sha256": "2855aec62b65897e82383a5aea1a5772e9fe6a47f29a92c84b1141e160967df6",
-        "runtime_dependency": "SciPy 1.17.1 in the release dependencies directory; public environment unchanged"
+        "runtime_dependency": "SciPy 1.17.1 in the release dependencies directory; public environment unchanged",
+        "status": "Historical source bundle only; current linear revision has not been uploaded",
+        "historical_root": "/scratch/xp2239/road_restoration/releases/decision_response_20261118_2855aec6"
       }
     }
   }

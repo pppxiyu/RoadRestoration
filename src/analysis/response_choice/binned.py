@@ -8,6 +8,14 @@ PREVIOUS=paths.SELECTED
 def save(p,x):D.save(p,x)
 def load():D.load()
 def design(d,reference,k,main,fit=None):
+    if fit is not None and 'revision_keep' in fit:
+        base=dict(fit);keep=base.pop('revision_keep');linear=base.pop('linear_history');mean=base.pop('history_mean');scale=base.pop('history_scale')
+        x,_=design(d,reference,k,main,base)
+        x=x[:,keep]
+        if linear:
+            z=(d.responsive_effect_latent_pct_14.to_numpy()*(d.global_cumulative_unmet.to_numpy()-mean))[:,None]
+            x=np.column_stack([x,A.center(z,A.starts(d))/scale])
+        return x,fit
     fresh=fit is None
     old,oldfit=D.transform(d,reference['fit']);model=reference['model']
     if fresh:

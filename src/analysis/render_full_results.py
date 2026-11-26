@@ -62,7 +62,7 @@ def training():
     ax.grid(axis='y',color='#858585',lw=1.1,linestyle=(0,(1,2.8)),alpha=1)
     ax.set_axisbelow(True)
     legend_lines=[lines[2],lines[0],lines[1]]
-    fig.legend(legend_lines,[l.get_label() for l in legend_lines],loc='upper center',ncol=3,frameon=False,bbox_to_anchor=(.5,.985),fontsize=18,handlelength=2.3,columnspacing=1.5)
+    fig.legend(legend_lines,[l.get_label() for l in legend_lines],loc='upper center',ncol=3,frameon=False,bbox_to_anchor=(.5,.985),fontsize=ax.xaxis.label.get_size(),handlelength=1.7,columnspacing=1.0,handletextpad=.6)
     export(fig,'01_training_process',dpi=600)
     STATS['training']=dict(episodes=len(d),reward_recorded=True,worlds_per_episode=8,validation_worlds=11,selected_base_episode=selected_episode,selected_round=3,round_losses=rounds,training_timing='Pre-update policy; validation is post-update; reward is not negative system loss')
 
@@ -97,22 +97,24 @@ def recovery():
             rows.append(dict(scenario=scenario,day=int(day),no_road_damage_demand_fraction=float(forecast[i]),
                 actual_served_demand_fraction=float(served[i,j]),**{m:float(v[i,j]) for m,v in arrays.items()}))
     pd.DataFrame(rows).to_csv(SRC/'recovery_mechanism_scenarios.csv',index=False)
-    fig,panels=plt.subplots(2,1,figsize=(12,7.05),sharex=True,gridspec_kw={'height_ratios':[.55,1]})
-    fig.subplots_adjust(left=.13,right=.87,bottom=.10,top=.97,hspace=.12)
+    fig,panels=plt.subplots(2,1,figsize=(14,9.15),sharex=True,gridspec_kw={'height_ratios':[.55,1]})
+    fig.subplots_adjust(left=.13,right=.87,bottom=.10,top=.90,hspace=.65)
     demand_ax,ax=panels;right=ax.twinx()
     demand_ax.plot(days,means.no_road_damage_demand_percent_normal,color='#F6AB58',ls='-',lw=2.8,label='Hypothetical: no damage')
-    demand_ax.plot(days,means.actual_served_demand_percent_normal,color='#006DB6',lw=2.8,label='Actual: under restoration')
+    demand_ax.plot(days,means.actual_served_demand_percent_normal,color='#006DB6',lw=2.8,label='Actual: under restoration by endoRL')
     demand_ax.set(ylabel='Demand\n(% of normal\ndemand)',xlim=(1,int(days[-1])),
         xticks=np.arange(1,int(days[-1])+1,20),ylim=(-1,103),yticks=np.arange(0,101,25))
-    legend_fontsize = 14
-    demand_ax.legend(loc='lower right',frameon=False,fontsize=legend_fontsize,handlelength=2.8)
+    legend_fontsize = 23
+    demand_ax.legend(loc='lower center',bbox_to_anchor=(.5,1.035),ncol=2,
+                     frameon=False,fontsize=legend_fontsize,handlelength=1.4,
+                     handletextpad=.5,columnspacing=.9,borderaxespad=0)
     lines=ax.plot(days,means.demand_gap_percent_normal,color='#76559A',lw=2.8,label='Unmet demand')
-    for metric,color,ls,label in [('A','#D85C45','-','Direct damage-induced delay'),
-                                ('B','#008F72','-','Additional congestion-induced delay'),
-                                ('C','#78B8C9','-','Normal congestion-induced delay')]:
+    for metric,color,ls,label in [('A','#D85C45','-','Direct damage-induced delay (min)'),
+                                ('B','#008F72','-','Additional congestion-induced delay (min)'),
+                                ('C','#78B8C9','-','Normal congestion-induced delay (min)')]:
         lines+=right.plot(days,means[metric],color=color,ls=ls,lw=2.7,label=label)
     ax.set(xlabel='Days after disaster',ylabel='Unmet demand\n(% of normal demand)',xlim=(1,int(days[-1])),xticks=np.arange(1,int(days[-1])+1,20),yticks=np.arange(0,15.1,2.5))
-    right.set_ylabel('External-OD-weighted time\n(minutes)')
+    right.set_ylabel('Delay time (min)')
     for axis in (demand_ax,ax,right):
         axis.tick_params(axis='both',labelsize=20,colors='black',width=1.1)
         axis.xaxis.label.set_size(23);axis.yaxis.label.set_size(23)
@@ -131,7 +133,9 @@ def recovery():
         for position, line in zip(ticks, axis.get_ygridlines()):
             if position in (visible_positions[0], visible_positions[-1]):
                 line.set_visible(False)
-    ax.legend(lines,[line.get_label() for line in lines],loc='center right',bbox_to_anchor=(.98,.33),ncol=1,frameon=False,fontsize=legend_fontsize,handlelength=1.8,labelspacing=.8)
+    ax.legend(lines,[line.get_label() for line in lines],loc='lower center',bbox_to_anchor=(.46,1.035),
+              ncol=2,frameon=False,fontsize=legend_fontsize,handlelength=1.4,
+              handletextpad=.5,columnspacing=.7,labelspacing=.4,borderaxespad=0)
     STATS['recovery']=dict(scenarios=50,horizon=len(days),method='Final full-environment RL, validation-selected A round 3',
         aggregation='Equal-weight mean over the same 50 test scenarios',
         demand_gap='100 * (external demand minus actually served demand) / normal total OD demand; not 100 minus the original recovery percentage',
@@ -188,12 +192,12 @@ def actions():
                 total_pairs=int(top[(top.top_x==n)&(top['round']==k)].eligible_pairs.sum()),states=50,
                 bootstrap_lower=float(intervals[0,k]),bootstrap_upper=float(intervals[1,k])))
     ts=pd.DataFrame(top_summary);ts.to_csv(SRC/'topx_pair_summary.csv',index=False)
-    fig,axes=plt.subplots(1,2,figsize=(16,8.6));fig.subplots_adjust(left=.085,right=.985,bottom=.18,top=.89,wspace=.23)
+    fig,axes=plt.subplots(1,2,figsize=(16,9.2));fig.subplots_adjust(left=.085,right=.985,bottom=.17,top=.88,wspace=.23)
     for ax in axes:
         ax.set_box_aspect(1)
-        ax.tick_params(labelsize=19,colors='black',width=1.1)
-        ax.xaxis.label.set_size(22);ax.yaxis.label.set_size(22)
-        ax.title.set_fontsize(23)
+        ax.tick_params(labelsize=21,colors='black',width=1.1)
+        ax.xaxis.label.set_size(24);ax.yaxis.label.set_size(24)
+        ax.title.set_fontsize(25)
         for spine in ax.spines.values():
             spine.set_visible(True);spine.set_color('black');spine.set_linewidth(1.2)
     displayed=pair[pair['round']<=3];observations=np.r_[displayed.actual_advantage,displayed.predicted_advantage]
@@ -216,9 +220,9 @@ def actions():
         ax.plot(xx,yy,color=color,alpha=.8,lw=2.5)
         trends.append(dict(model=names[k],slope=float(slope),intercept=float(intercept)))
     segments=[(low,broken[0]),(broken[1],high)] if broken else [(low,high)]
-    for i,(a,b) in enumerate(segments):ax.plot([a,b],[a,b],'--',color='#444B55',lw=1.5,label='y = x' if i==0 else None)
+    for a,b in segments:ax.plot([a,b],[a,b],'--',color='#444B55',lw=1.5)
     ax.axhline(0,color='#858585',lw=1,linestyle=(0,(1,2.8)));ax.axvline(0,color='#858585',lw=1,linestyle=(0,(1,2.8)))
-    ax.set(xlabel='Simulated value difference\nof two alternative roads',ylabel='Predicted value difference\nof two alternative roads',xlim=(low,high),ylim=(low,high));ax.set_aspect('equal',adjustable='box');ax.legend(frameon=False,fontsize=16,loc='upper left',markerscale=1.6,handlelength=2)
+    ax.set(xlabel='Simulated Q-value difference\nbetween two alternative roads',ylabel='Predicted Q-value difference\nbetween two alternative roads',xlim=(low,high),ylim=(low,high));ax.set_aspect('equal',adjustable='box')
     if broken:
         frac=float((forward((bl+bh)/2)-forward(low))/(forward(high)-forward(low)))
         ticks=ax.get_xticks();ticks=ticks[(ticks<=bl)|(ticks>=bh)];ax.set_xticks(ticks);ax.set_yticks(ticks);ax.set_xlim(low,high);ax.set_ylim(low,high)
@@ -235,7 +239,12 @@ def actions():
     ax.grid(axis='y',color='#858585',lw=1.1,linestyle=(0,(1,2.8)));ax.set_axisbelow(True)
     for tick,gridline in zip(ax.get_yticks(),ax.get_ygridlines()):
         if np.isclose(tick,40):gridline.set_visible(False)
-    ax.legend(frameon=False,fontsize=14,loc='lower center',ncol=2,handlelength=2.2,columnspacing=1.1,labelspacing=.6)
+    for panel in axes:
+        handles,labels=panel.get_legend_handles_labels()
+        box=panel.get_position()
+        fig.legend(handles,labels,loc='lower center',bbox_to_anchor=((box.x0+box.x1)/2,box.y1+.018),
+                   frameon=False,fontsize=24,ncol=2,markerscale=1.6,borderaxespad=0,
+                   handlelength=1.2,columnspacing=.5,handletextpad=.5,labelspacing=.35)
     fig.canvas.draw();bb=axes[0].get_window_extent();xy=axes[0].transData.transform([[0,0],[1,1]])
     angle=float(np.degrees(np.arctan2(*(xy[1]-xy[0])[::-1])));assert abs(angle-45)<1e-8 and abs(bb.width-bb.height)<1e-6
     (SUPPORT/'action_plot_geometry.json').write_text(json.dumps(dict(all_points_visible=True,broken_interval=broken,y_equals_x_angle_degrees=angle,displayed_rounds=[0,1,2,3]),indent=2))

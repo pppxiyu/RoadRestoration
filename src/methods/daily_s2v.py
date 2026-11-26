@@ -8,6 +8,7 @@ This module never inspects Scenario or RoadDamage truth when encoding a state.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import time
@@ -21,6 +22,40 @@ from src.methods.rl_rank import EP_CAP, STOP_PARAMS, RankPlateauStop, _nstep_row
 
 
 POLICY_DELIVERY = "best validation policy; final policy and full resume state preserved"
+
+
+def reward_observations(indices, seeds, trajectories, weights):
+    """Record the actual sampled trajectories without drawing any new randomness."""
+    if not len(indices) == len(seeds) == len(trajectories) or not trajectories:
+        raise ValueError("training rollout records do not match requested worlds")
+    digest = hashlib.sha256()
+    for name, tensor in sorted(weights.items()):
+        array = tensor.detach().cpu().contiguous().numpy()
+        digest.update(name.encode())
+        digest.update(str((array.dtype, array.shape)).encode())
+        digest.update(array.tobytes())
+    worlds = []
+    for world, seed, trajectory in zip(indices, seeds, trajectories):
+        rewards = [float(r) for r in trajectory['rewards']]
+        if not rewards or not np.isfinite(rewards).all():
+            raise FloatingPointError("empty or nonfinite training reward trajectory")
+        if not len(rewards) == len(trajectory['states']) == len(trajectory['picks']):
+            raise ValueError("reward/action trajectory length mismatch")
+        actions = [dict(road=int(s['roads'][pick]), day=int(s['day']), reward=r)
+                   for s, pick, r in zip(trajectory['states'], trajectory['picks'], rewards)]
+        audit = trajectory.get('counterfactual_audit')
+        if audit is not None:
+            if len(audit) != len(actions):
+                raise ValueError("counterfactual reward audit length mismatch")
+            for action, source in zip(actions, audit):
+                if any(action[k] != source[k] for k in ('day', 'road', 'reward')):
+                    raise ValueError("counterfactual reward audit differs from sampled trajectory")
+                action.update(completion=int(source['completion']), horizon=int(source['horizon']))
+        worlds.append(dict(world_index=int(world), rollout_seed=int(seed),
+            scenario_id=trajectory['result'].get('scenario'), actions=actions,
+            cumulative_reward=float(sum(rewards)), system_loss=float(trajectory['result']['objective'])))
+    return dict(policy_sha256=digest.hexdigest(), worlds=worlds,
+                mean_cumulative_reward=float(np.mean([w['cumulative_reward'] for w in worlds])))
 
 
 NODE_INPUTS = (
@@ -265,12 +300,14 @@ def train(encoder, run_batch, *, train_count, validation_count, seed, run_dir,
                     ep_cap=ep_cap, feature_schema=encoder.specification(),
                     delivery=POLICY_DELIVERY,
                     reward=reward_description,
-                    discount="existing gamma per decision, not per calendar day")
+                    discount="existing gamma per decision, not per calendar day",
+                    reward_logging="per-action and per-world cumulative returns, pre-update policy; schema 1")
     if initialization is not None:
         contract["initialization"] = initialization["metadata"]
     # JSON round-trip gives a stable comparison for tuple/list fields on resume.
     contract = json.loads(json.dumps(contract, sort_keys=True))
     replay, priorities, exemplars, records = [], [], {}, []
+    reward_records = []
     best_validation, best_weights = float("inf"), None
     episode = 0
     elapsed_before = 0.0
@@ -285,6 +322,9 @@ def train(encoder, run_batch, *, train_count, validation_count, seed, run_dir,
         torch.set_rng_state(saved["torch_rng"])
         replay, priorities, exemplars = saved["replay"], saved["priorities"], saved["exemplars"]
         records, episode = saved["records"], saved["next_episode"]
+        reward_records = saved['reward_records']
+        if len(reward_records) != episode:
+            raise ValueError("checkpoint reward log does not cover every completed episode")
         best_validation, best_weights = saved["best_validation"], saved["best_weights"]
         stop.__dict__.update(saved["stop_state"])
         elapsed_before = saved["training_seconds"]
@@ -313,6 +353,7 @@ def train(encoder, run_batch, *, train_count, validation_count, seed, run_dir,
         torch.save(dict(contract=contract, online=online.net.state_dict(), target=target.net.state_dict(),
                         optimizer=optimizer.state_dict(), rng=rng.get_state(), torch_rng=torch.get_rng_state(),
                         replay=replay, priorities=priorities, exemplars=exemplars, records=records,
+                        reward_records=reward_records,
                         next_episode=episode, best_validation=best_validation, best_weights=best_weights,
                         stop_state=stop.__dict__,
                         training_seconds=elapsed_before + time.perf_counter() - started), temporary)
@@ -326,6 +367,10 @@ def train(encoder, run_batch, *, train_count, validation_count, seed, run_dir,
                     raise
                 time.sleep(1)
         pd.DataFrame(records).to_csv(root / "log" / "training.csv", index=False)
+        reward_path = root / 'log' / 'episode_rewards.json'
+        temporary_log = reward_path.with_suffix('.tmp')
+        temporary_log.write_text(json.dumps(reward_records, indent=2), encoding='utf-8')
+        temporary_log.replace(reward_path)
 
     while episode < ep_cap and not stop.done() and (pause_after is None or episode < pause_after):
         ep_started = time.perf_counter()
@@ -336,6 +381,9 @@ def train(encoder, run_batch, *, train_count, validation_count, seed, run_dir,
         indices = [int(i) for i in rng.choice(train_count, h["batch_worlds"], replace=False)]
         rollout_seeds = [int(x) for x in rng.randint(0, 2**31 - 1, len(indices))]
         fresh = run_batch("train", indices, online.net.state_dict(), epsilon, rollout_seeds)
+        reward_record = dict(episode=episode, epsilon=float(epsilon),
+            updates_before=episode * h['updates_per_ep'],
+            **reward_observations(indices, rollout_seeds, fresh, online.net.state_dict()))
         for world, trajectory in zip(indices, fresh):
             rows = _nstep_rows(trajectory["states"], trajectory["picks"], trajectory["rewards"],
                                h["n_step"], h["gamma"])
@@ -418,6 +466,7 @@ def train(encoder, run_batch, *, train_count, validation_count, seed, run_dir,
             stop.episode = episode
         metric_names = ("loss", "td_loss", "hinge_loss", "q_mean", "target_mean", "absolute_td_error", "gradient_norm")
         record = dict(episode=episode, epsilon=float(epsilon), hinge_weight=float(lam),
+                      training_reward=reward_record['mean_cumulative_reward'],
                       training_objective=float(np.mean([t["result"]["objective"] for t in fresh])),
                       validation_objective=validation_mean, best_validation_objective=best_validation,
                       seconds=time.perf_counter() - ep_started,
@@ -428,6 +477,7 @@ def train(encoder, run_batch, *, train_count, validation_count, seed, run_dir,
                       worker_seconds=sum(t.get("runtime", {}).get("seconds", 0) for t in fresh + validation),
                       **dict(zip(metric_names, np.mean(metrics, axis=0).tolist())))
         records.append(record)
+        reward_records.append(reward_record)
         print(f"episode={episode} train={record['training_objective']:.5f} "
               f"validation={validation_mean} best_validation={best_validation:.5f} "
               f"seconds={record['seconds']:.1f}", flush=True)

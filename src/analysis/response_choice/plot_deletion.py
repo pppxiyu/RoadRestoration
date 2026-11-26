@@ -10,12 +10,12 @@ import matplotlib.pyplot as plt
 from . import paths
 ROOT=paths.REPO/'outputs/sections/3-decision_mechanisms/support/choice_model_importance_20261118'
 OUT=ROOT/'figures'
-GROUPS=[('static_road','Static road\nattributes and\nnormal traffic'),
-        ('current_traffic','Current traffic\nconditions'),
+GROUPS=[('static_road','Road attributes\nand normal\ntraffic'),
+        ('current_traffic','Current\ntraffic\nconditions'),
         ('response_all','Additional\ndemand\nrestoration'),
-        ('repair','Damage and\nrepair conditions')]
-AGENTS=[('complete','Full-environment agent','#7B5FA3'),
-        ('simplified','Simplified-environment agent','#3775BA')]
+        ('repair','Damage and\nrepair\nconditions')]
+AGENTS=[('complete','endoRL agent','#8064A2'),
+        ('simplified','exoRL agent','#3979B9')]
 
 def main():
     OUT.mkdir(exist_ok=True)
@@ -25,7 +25,7 @@ Compare the change in held-out choice recovery after separately removing four in
 
 # 2 · Design
 
-Existing Python matplotlib workflow. One grouped vertical bar chart, zero baseline near the top, linear common y scale, full frame, no overall title, no bar edges or hatch, large Arial text, shared one-row legend. Purple and blue retain their meanings from the preceding probability-contrast chart. PNG only, 7.14 by 6.1 inches at 240 dpi, a 30 percent width reduction with unchanged height. Dark capped vertical lines show the observed minimum and maximum over five held-out folds, not a confidence interval. User-requested signed mean labels above each bar are offset slightly horizontally to avoid touching. Preserve prior PNG versions.
+One grouped bar chart with a common linear scale and a stacked legend in the lower right. Colors match the probability contrast figure. The vertical axis shows changes in the rate of agreement with policy choices, expressed in percentage points and labeled with the percent symbol. Dark capped lines span the five fold estimates. Signed numbers above the bars report the mean across folds.
 
 # 3 · Data
 
@@ -46,8 +46,8 @@ These are conditional predictive contributions in explanatory choice models, not
     assert (t.fold_count==5).all()
     np.testing.assert_allclose(t.accuracy_change_percentage_points,t.fold_mean,atol=1e-10)
     t.to_csv(OUT/'feature_group_deletion_bars_with_ranges_source.csv',index=False)
-    style={'font.family':'Arial','font.size':17,'axes.labelsize':19,
-           'xtick.labelsize':13,'ytick.labelsize':16,'legend.fontsize':13,
+    style={'font.family':'Arial','font.size':17,'axes.labelsize':16,
+           'xtick.labelsize':16,'ytick.labelsize':16,'legend.fontsize':13,
            'legend.frameon':False,'axes.linewidth':1.1}
     with plt.rc_context(style):
         fig,ax=plt.subplots(figsize=(7.14,6.1))
@@ -70,9 +70,17 @@ These are conditional predictive contributions in explanatory choice models, not
         ax.axhline(0,color='#333333',lw=1.2,zorder=4)
         ax.set_xticks(x,[g[1] for g in GROUPS])
         ax.tick_params(axis='x',length=0,pad=12)
-        ax.set_ylabel('Change in choice recovery accuracy\n(percentage points)')
-        fig.legend(loc='upper center',bbox_to_anchor=(.56,.99),ncol=2,handlelength=1.2,columnspacing=1.1)
-        fig.subplots_adjust(left=.20,right=.99,bottom=.23,top=.86)
+        ax.set_ylabel('Change in repair choice\nagreement rate (%)')
+        legend=ax.legend(loc='lower right',bbox_to_anchor=(.968,.045),ncol=1,fontsize=16,
+                         handlelength=1.25,handletextpad=.5,labelspacing=.4,borderaxespad=0)
+        fig.subplots_adjust(left=.18,right=.98,bottom=.16,top=.943)
+        fig.canvas.draw()
+        renderer=fig.canvas.get_renderer()
+        legend_bounds=legend.get_window_extent(renderer)
+        assert ax.bbox.contains(*legend_bounds.p0) and ax.bbox.contains(*legend_bounds.p1)
+        assert legend_bounds.x0>ax.transData.transform((.6,0))[0]
+        label_bounds=[label.get_window_extent(renderer) for label in ax.get_xticklabels()]
+        assert all(a.x1 < b.x0 for a,b in zip(label_bounds,label_bounds[1:]))
         fig.savefig(OUT/'feature_group_deletion_bars_with_ranges_labeled.png',dpi=240,facecolor='white')
         plt.close(fig)
     qa=dict(source='importance_summary.csv',sign='ablated accuracy minus original accuracy',

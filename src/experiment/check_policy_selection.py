@@ -9,7 +9,7 @@ import unittest
 import numpy as np
 import torch
 
-from src.methods.daily_s2v import train, POLICY_DELIVERY
+from src.methods.daily_s2v import train, POLICY_DELIVERY, reward_observations
 
 
 class TinyEncoder:
@@ -58,6 +58,18 @@ def make_batch(values):
 
 
 class PolicySelectionChecks(unittest.TestCase):
+    def test_reward_log_averages_trajectory_sums_not_action_rewards(self):
+        trajectories = [dict(states=[STATE, STATE], picks=[0, 1], rewards=[2., 4.],
+                             result=dict(objective=9., scenario='train_001')),
+                        dict(states=[STATE], picks=[1], rewards=[10.],
+                             result=dict(objective=8., scenario='train_002'))]
+        value = reward_observations([1, 2], [42, 43], trajectories, {'p': torch.tensor([1.])})
+        self.assertEqual(value['mean_cumulative_reward'], 8.)
+        self.assertEqual([w['cumulative_reward'] for w in value['worlds']], [6., 10.])
+        self.assertEqual(value['worlds'][0]['actions'][1]['road'], 2)
+        with self.assertRaises(ValueError):
+            reward_observations([1], [42], trajectories, {})
+
     def options(self, root):
         return dict(train_count=1, validation_count=1, seed=42, run_dir=root,
                     identity={"synthetic_check": True},
@@ -107,8 +119,12 @@ class PolicySelectionChecks(unittest.TestCase):
             ca = torch.load(a / "results/training_latest.pt", weights_only=False)
             cb = torch.load(b / "results/training_latest.pt", weights_only=False)
             for key in ("online", "target", "optimizer", "rng", "torch_rng", "replay",
-                        "priorities", "exemplars", "stop_state", "best_weights"):
+                        "priorities", "exemplars", "stop_state", "best_weights", "reward_records"):
                 equal_tree(ca[key], cb[key])
+            self.assertEqual(len(cb['reward_records']), 3)
+            for record, reward in zip(cb['records'], cb['reward_records']):
+                self.assertEqual(record['training_reward'], reward['mean_cumulative_reward'])
+            equal_tree(json.loads((b / 'log/episode_rewards.json').read_text()), cb['reward_records'])
 
     def test_no_validation_fails_instead_of_using_last(self):
         with tempfile.TemporaryDirectory() as tmp:

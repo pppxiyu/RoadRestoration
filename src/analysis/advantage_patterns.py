@@ -1,4 +1,4 @@
-"""Recompute the two retained scenario patterns from frozen roads, paths and losses.
+"""Recompute the retained scenario patterns and the combined topology figure.
 
 No threshold search, simulation, policy fitting or temporary-folder dependency.
 """
@@ -220,6 +220,8 @@ def render(output=None):
             fig.savefig(output / f'{number + 4:02d}_{name}.png', dpi=300)
             plt.close(fig)
     write(support / 'statistics.json', summary)
+    from src.analysis.topology_comparison import render as render_topology_comparison
+    render_topology_comparison(output, frames)
     write(support / 'render_audit.json', dict(source_sha256=digest(Path(__file__)),
           figures={p.name: digest(p) for p in sorted(output.glob('*.png'))},
           all_points_shown=True, ordinary_unweighted_trend=True,

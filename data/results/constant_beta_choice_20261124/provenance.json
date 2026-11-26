@@ -1,0 +1,16 @@
+{
+  "scenarios": 1000,
+  "states": 9996,
+  "candidates": 52690,
+  "parameters_per_agent": 117,
+  "maximum_gradient": 2.9671992090446464e-07,
+  "experiment": "decision_response_linear_history_20261118_v2",
+  "sha256": {
+    "bins10_final.pkl": "c75b35a61bc1fda0413370f4c93d5c326bc901fb81d5465bcaf7b847a3ee1982",
+    "dependency_manifest.json": "10e08da97e2dc1f95a5556e896db7115d6e215fd8b8f6d5fba534e610279c4e4",
+    "constant_beta_wald_inference.csv": "925995433b4e41e8ce2ffa91e6f35a6e752934015d4a2d07d4aae1c70a1d5a1e",
+    "02_choice_regression_table.png": "0d23cea930ea93ec23d3caeafb77922b5d9816e6bc3cd0883cb7ffd0948f0964"
+  },
+  "interval": "Two-sided Wald interval with scenario-clustered standard errors.",
+  "probability_contrast": "Common reference candidates, increase added demand restoration by 1 percentage point."
+}

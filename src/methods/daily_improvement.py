@@ -33,13 +33,16 @@ class ImprovementSettings:
     minimum_learning_rate: float = 0.00001
     # None means every nontrivial decision position in every training world.
     decision_positions: tuple | None = None
+    top_k: int = 3
+    focus_weight: float = 0.0
 
     def __post_init__(self):
         if (self.learning_rate <= 0 or self.batch_states < 1 or self.outer_patience < 1
                 or self.inner_patience < 1 or self.validation_interval < 1
                 or self.tolerance < 0 or self.minimum_learning_rate <= 0
                 or self.minimum_learning_rate > self.learning_rate
-                or not 0 < self.scheduler_factor < 1 or self.scheduler_patience < 0):
+                or not 0 < self.scheduler_factor < 1 or self.scheduler_patience < 0
+                or self.top_k < 1 or not 0 <= self.focus_weight < 1):
             raise ValueError("invalid improvement settings")
         if not self.validation_updates or tuple(sorted(set(self.validation_updates))) != self.validation_updates:
             raise ValueError("validation milestones must be strictly increasing")
@@ -100,12 +103,27 @@ def freeze_json(path, value):
     return normalized
 
 
-def pair_loss(scores, costs):
+def pair_loss(scores, costs, *, top_k=3, focus_weight=0.0):
+    """Keep every pair; optionally emphasize pairs involving rollout-best actions.
+
+    The focus group includes exact ties at the kth cost. Membership uses the
+    original float64 rollout costs, not rounded float32 training targets.
+    Both groups are averaged separately, so state size does not set its weight.
+    """
+    if top_k < 1 or not 0 <= focus_weight < 1:
+        raise ValueError("invalid pair weighting")
     target = torch.as_tensor(costs, dtype=scores.dtype, device=scores.device)
     if len(scores) < 2 or len(scores) != len(target):
         raise ValueError("each training state needs all of its candidate costs")
     i, j = torch.triu_indices(len(scores), len(scores), 1, device=scores.device)
-    return ((scores[i] - scores[j]) - (target[j] - target[i])).square().mean()
+    errors = ((scores[i] - scores[j]) - (target[j] - target[i])).square()
+    if focus_weight == 0:
+        return errors.mean()
+    exact = torch.as_tensor(costs, dtype=torch.float64, device=scores.device)
+    threshold = exact.sort().values[min(top_k, len(exact)) - 1]
+    best = exact <= threshold
+    focused = best[i] | best[j]
+    return (1 - focus_weight) * errors.mean() + focus_weight * errors[focused].mean()
 
 
 def _scheduler(optimizer, settings):
@@ -139,7 +157,9 @@ def fit_round(encoder, hp, initial, rows, evaluate, directory, *, identity,
         start_sha256=weights_digest(initial),
         labels_sha256=hashlib.sha256(pickle.dumps(rows, protocol=5)).hexdigest(),
         incoming_schedule=schedule, initial_validation=initial_validation,
-        loss="all unordered action pairs, equal weight per sampled state",
+        loss=dict(all_pairs_weight=1-settings.focus_weight, focus_weight=settings.focus_weight,
+                  focus="at least one action in rollout top_k, including exact cutoff ties",
+                  top_k=settings.top_k, reduction="mean per group then equal mean over sampled states"),
         candidate="best fitted validation checkpoint, no fallback to starting weights"))
     torch.manual_seed(seed)
     rng = np.random.RandomState(seed)
@@ -179,7 +199,8 @@ def fit_round(encoder, hp, initial, rows, evaluate, directory, *, identity,
         model.net.train()
         optimizer.zero_grad()
         chosen = rng.choice(len(rows), min(settings.batch_states, len(rows)), replace=False)
-        loss = torch.stack([pair_loss(model(rows[i]["state"]), rows[i]["costs"])
+        loss = torch.stack([pair_loss(model(rows[i]["state"]), rows[i]["costs"],
+                                     top_k=settings.top_k, focus_weight=settings.focus_weight)
                             for i in chosen]).mean()
         if not torch.isfinite(loss):
             raise FloatingPointError("nonfinite pairwise loss")

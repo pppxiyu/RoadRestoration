@@ -1,5 +1,6 @@
 """Small regression checks for the standard RL protocol, never full training."""
 import copy
+from dataclasses import replace
 import json
 from pathlib import Path
 import pickle
@@ -36,6 +37,32 @@ class ImprovementChecks(unittest.TestCase):
         scores = torch.tensor([5., 3., -1.], requires_grad=True)
         self.assertEqual(float(pair_loss(scores, [2., 4., 8.]).detach()), 0.)
         self.assertGreater(float(pair_loss(-scores, [2., 4., 8.]).detach()), 0.)
+
+    def test_focus_weight_keeps_every_pair_and_includes_cross_pairs(self):
+        scores = torch.tensor([4., 2., 1., -2., -4.], requires_grad=True)
+        costs = np.array([1., 2., 3., 4., 5.])
+        all_errors, focused = [], []
+        for i in range(5):
+            for j in range(i + 1, 5):
+                e = (scores[i] - scores[j] - (costs[j] - costs[i])) ** 2
+                all_errors.append(e)
+                if i < 3 or j < 3:
+                    focused.append(e)
+        expected = .5 * torch.stack(all_errors).mean() + .5 * torch.stack(focused).mean()
+        actual = pair_loss(scores, costs, focus_weight=.5)
+        torch.testing.assert_close(actual, expected)
+        actual.backward()
+        self.assertTrue(torch.isfinite(scores.grad).all())
+        self.assertNotEqual(float(scores.grad[4]), 0.)
+
+    def test_top_cutoff_ties_and_small_states_are_permutation_invariant(self):
+        costs = np.array([1., 2., 3., 3., 5.])
+        scores = torch.tensor([3., -1., 2., 5., 0.])
+        # Including the tie leaves only one non-top action, so all pairs qualify.
+        torch.testing.assert_close(pair_loss(scores, costs, focus_weight=.5), pair_loss(scores, costs))
+        order = [4, 2, 0, 3, 1]
+        torch.testing.assert_close(pair_loss(scores[order], costs[order], focus_weight=.5), pair_loss(scores, costs))
+        torch.testing.assert_close(pair_loss(scores[:2], costs[:2], focus_weight=.5), pair_loss(scores[:2], costs[:2]))
 
     def test_exact_resume_scheduler_inheritance_and_idempotent_finish(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -254,14 +281,17 @@ class PipelineChecks(unittest.TestCase):
                 atomic_torch(directory / 'results' / name, model.net.state_dict())
             freeze_json(directory / 'results/policy_selection.json', dict(validation_objective=1.))
             freeze_json(directory / 'results/training_summary.json', dict(episodes=1))
-            freeze_json(directory / 'config/training.json', kwargs['identity'])
+            freeze_json(directory / 'config/training.json', dict(identity=kwargs['identity'], hyperparameters=kwargs['hp']))
+            freeze_json(directory / 'log/episode_rewards.json', [])
+            (directory / 'log/training.csv').write_text('episode,training_reward\n0,1.0\n')
             return model, {}
 
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             test_root = folder / 'data/methods/rl_s2v_dual_od16_memory_horizon_paired_train_natural_seed42'
             sim = SimpleNamespace(ctx={}, gamma=.01, close=lambda: None)
-            with patch.object(runner, 'prepare', return_value=({}, splits, sim, None, folder, {'test': True})), \
+            with patch.object(runner, 'prepare', return_value=({}, splits, sim, None, folder,
+                    {'test': True, 'public_roads': (1, 2), 'probabilities': {1: (.6, .4)}})), \
                     patch.object(runner, 'JunctionEncoder', return_value=TinyEncoder()), \
                     patch.object(runner, 'save_problem'), patch.object(runner, 'improvement_splits', return_value=splits), \
                     patch.object(runner, '_source_digest', return_value=('synthetic', {})), \
@@ -269,8 +299,14 @@ class PipelineChecks(unittest.TestCase):
                     patch.object(runner, 'ProcessPoolExecutor', Pool), patch.object(runner, 'train', side_effect=base_train) as train_call:
                 settings = ImprovementSettings(outer_patience=1, inner_patience=1,
                     validation_updates=(1,), validation_interval=1)
-                runner.run(training_behavior='natural', improvement_settings=settings)
-                self.assertIn(('train_000', True), seen)
+                with self.assertRaisesRegex(RuntimeError, 'shared base must finish'):
+                    runner.run(training_behavior='natural', improvement_settings=settings, phase='improvement')
+                seen.clear()
+                runner.run(training_behavior='natural', improvement_settings=settings, phase='base')
+                self.assertFalse(any(item[0].startswith('test_') for item in seen))
+                base_hash = (test_root / 'base/complete.json').read_bytes()
+                seen.clear()
+                runner.run(training_behavior='natural', improvement_settings=settings, phase='improvement')
                 self.assertIn(('test_000', False), seen)
                 self.assertEqual([item for item in seen if item[0] == 'pool'], [('pool', 'natural'), ('pool', 'response7d')])
                 selection = json.loads((test_root / 'results/policy_selection.json').read_text())
@@ -281,6 +317,15 @@ class PipelineChecks(unittest.TestCase):
                 runner.run(training_behavior='natural', improvement_settings=settings)
                 self.assertEqual(train_call.call_count, 1)
                 self.assertEqual(seen, [])
+                original_root = test_root
+                test_root = original_root.with_name(original_root.name + '_top3_focus0.5')
+                runner.run(training_behavior='natural', improvement_settings=replace(settings, focus_weight=.5),
+                           phase='improvement')
+                self.assertEqual(train_call.call_count, 1)
+                self.assertEqual((original_root / 'base/complete.json').read_bytes(), base_hash)
+                self.assertFalse((test_root / 'base').exists())
+                self.assertEqual(json.loads((test_root / 'config/base_reference.json').read_text()),
+                                 json.loads((original_root / 'config/base_reference.json').read_text()))
 
 
 if __name__ == "__main__":

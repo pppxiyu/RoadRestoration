@@ -6,7 +6,7 @@ models remain historical and are never loaded implicitly by this entry point.
 """
 from __future__ import annotations
 
-from concurrent.futures import ProcessPoolExecutor
+from src.experiment.rl_execution import ProcessPoolExecutor, install_solver_budget
 from contextlib import contextmanager
 from dataclasses import asdict
 import hashlib
@@ -31,7 +31,7 @@ from src.problem.daily import improvement_splits, CURRENT_PROBLEM
 
 BASE_REWARD = ("cumulative no-further-repair system loss minus selected-single-repair system loss, "
                "from opening day through disaster day 60; no subsequent counterfactual repairs")
-STANDARD_VERSION = "dual_od_memory_horizon_all_positions_plateau_best_so_far_v1"
+STANDARD_VERSION = "dual_od_memory_horizon_reward_logged_batch8_pair_weighting_v2"
 
 
 @contextmanager
@@ -61,10 +61,15 @@ def runner_lock(path):
 
 
 def run(n=11, training_behavior="response7d", seed=42, workers=4, *, scenario_seed=42,
-        problem_variant=CURRENT_PROBLEM, improvement_settings=ImprovementSettings()):
+        problem_variant=CURRENT_PROBLEM, improvement_settings=ImprovementSettings(), phase="all"):
+    if phase not in ("all", "base", "improvement"):
+        raise ValueError("phase must be all, base, or improvement")
+    if phase == "base" and improvement_settings.focus_weight != 0:
+        raise ValueError("the shared base is trained by the unweighted entry")
     if training_behavior not in ("natural", "response7d", "both"):
         raise ValueError("choose natural, response7d, or both")
     torch.set_num_threads(1)
+    install_solver_budget()
     problem, splits, simulator, _, folder, identity = prepare(
         n, scenario_seed, problem_variant=problem_variant)
     try:
@@ -75,16 +80,23 @@ def run(n=11, training_behavior="response7d", seed=42, workers=4, *, scenario_se
     save_problem(folder, problem, splits, identity, encoder)
     expanded = improvement_splits(problem, splits)
     source_digest, hashes = _source_digest()
-    hp = dict(DailyQ(encoder).hp, lr=0.0005)
+    hp = dict(DailyQ(encoder).hp, lr=0.0005, batch_worlds=8)
     if hp["lam"] != 0 or hp["gamma"] != 1:
         raise ValueError("standard base RL requires no teacher loss and undiscounted returns")
     workers = max(1, int(workers))
     behaviors = ("natural", "response7d") if training_behavior == "both" else (training_behavior,)
     for behavior in behaviors:
         name = f"rl_s2v_dual_od16_memory_horizon_paired_train_{behavior}_seed{seed}"
+        base_dir = folder / "data/methods" / name / "base"
+        if improvement_settings.focus_weight:
+            name += f"_top{improvement_settings.top_k}_focus{improvement_settings.focus_weight:g}"
         root = folder / "data/methods" / name
+        print(f"RL phase={phase} focus_weight={improvement_settings.focus_weight:g} output={root}", flush=True)
         run_identity = dict(experiment=identity, standard=STANDARD_VERSION,
             training_behavior=behavior, input_variant="dual_od16_memory", code_sha256=source_digest)
+        # Problem specifications contain tuples and integer-keyed tables.
+        # Compare the same JSON representation when validating a shared base.
+        run_identity = json.loads(json.dumps(run_identity, sort_keys=True))
         with runner_lock(root / "log/runner.lock"):
             freeze_json(root / "config/source_hashes.json", hashes)
             freeze_json(root / "config/protocol.json", dict(identity=run_identity,
@@ -111,7 +123,9 @@ def run(n=11, training_behavior="response7d", seed=42, workers=4, *, scenario_se
                         bundle.write(path, path.relative_to(Path(__file__).resolve().parents[2]))
             _write_json(root / "log/execution.json", dict(workers=workers,
                 python=platform.python_version(), torch=torch.__version__, numpy=np.__version__,
-                platform=platform.platform(), slurm_job=os.environ.get("SLURM_JOB_ID")))
+                platform=platform.platform(), slurm_job=os.environ.get("SLURM_JOB_ID"),
+                process_start_method="spawn", ue_iteration_cap_retry_factor=3,
+                ue_acceptance_precision_unchanged=True))
             try:
                 with ProcessPoolExecutor(max_workers=workers, initializer=workers_api.initialize,
                         initargs=(problem, hp, behavior, root / "cache/rewards")) as pool:
@@ -130,7 +144,6 @@ def run(n=11, training_behavior="response7d", seed=42, workers=4, *, scenario_se
                             (splits[split][i], weights, epsilon, s, split == "train")
                             for i, s in zip(indices, seeds)]))
 
-                    base_dir = root / "base"
                     _write_json(root / "log/status.json", dict(stage="base_training"))
                     base_selection = base_dir / "results/policy_selection.json"
                     if (base_dir / "complete.json").exists():
@@ -140,7 +153,12 @@ def run(n=11, training_behavior="response7d", seed=42, workers=4, *, scenario_se
                                 raise ValueError("base completion artifact changed")
                         initial = torch.load(base_dir / "results/model_best_validation.pt", weights_only=True)
                         initial_value = json.loads(base_selection.read_text())["validation_objective"]
+                        base_contract = json.loads((base_dir / "config/training.json").read_text())
+                        if (base_contract['identity'] != run_identity or base_contract['hyperparameters'] != hp):
+                            raise ValueError("shared base was trained with a different code/configuration")
                     else:
+                        if phase == "improvement" or improvement_settings.focus_weight:
+                            raise RuntimeError("shared base must finish successfully before either improvement branch")
                         model, _ = train(encoder, batch, train_count=len(splits["train"]),
                             validation_count=len(splits["validation"]), seed=seed, run_dir=base_dir,
                             identity=run_identity, hp=hp, reward_description=BASE_REWARD)
@@ -148,9 +166,18 @@ def run(n=11, training_behavior="response7d", seed=42, workers=4, *, scenario_se
                         initial_value = json.loads(base_selection.read_text())["validation_objective"]
                         files = ("results/model_best_validation.pt", "results/model_final.pt",
                                  "results/training_latest.pt", "results/policy_selection.json",
-                                 "results/training_summary.json", "config/training.json")
+                                 "results/training_summary.json", "config/training.json",
+                                 "log/training.csv", "log/episode_rewards.json")
                         _write_json(base_dir / "complete.json", dict(sha256={
                             rel: hashlib.sha256((base_dir / rel).read_bytes()).hexdigest() for rel in files}))
+
+                    freeze_json(root / "config/base_reference.json", dict(
+                        method_base=str(base_dir.relative_to(folder)).replace('\\', '/'),
+                        model_sha256=weights_digest(initial), validation=initial_value,
+                        complete_sha256=hashlib.sha256((base_dir / 'complete.json').read_bytes()).hexdigest()))
+                    if phase == "base":
+                        _write_json(root / "log/status.json", dict(stage="base_complete"))
+                        continue
 
                     def collect(weights, directory, positions):
                         _write_json(root / "log/status.json", dict(stage="improvement_labels", round=directory.name))

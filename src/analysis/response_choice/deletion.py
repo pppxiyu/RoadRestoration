@@ -30,6 +30,12 @@ def positions(m,kind,name,remove):
         if oldidx in deleted or (name in ['response_all','response_and_congestion'] and isnR):drop.append(offset+j)
     if name in ['response_all','response_and_congestion']:drop+=list(range(10))
     if name in ['congestion_main','response_and_congestion']:drop+=list(range(10,19))
+    if 'revision_keep' in m['fit']:
+        keep=m['fit']['revision_keep']
+        ix=[j for j,old in enumerate(keep) if old not in set(drop)]
+        if m['fit']['linear_history'] and 'global_cumulative_unmet' not in blocked and name not in ['response_all','response_and_congestion']:
+            ix.append(len(keep))
+        return np.array(ix,int)
     return np.array([j for j in range(len(m['complete']['coef'])) if j not in set(drop)],int)
 
 def task(fold):
