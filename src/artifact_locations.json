@@ -40,15 +40,15 @@
     ".codex/paper_figure1_20261024": ".codex/work_sessions/codex/paper_figure1_20261024",
     ".codex/paper_figure_refresh_20261024_1800": ".codex/work_sessions/codex/paper_figure_refresh_20261024_1800",
     ".codex/pdf_update_check": ".codex/work_sessions/codex/pdf_update_check",
-    "ai_work_records/maintenance/core_results_delivery/before.json": "outputs/deliverable/source_records/acceptance_record.json",
-    ".codex/maintenance/core_results_delivery/before.json": "outputs/deliverable/source_records/acceptance_record.json",
-    "outputs/maintenance/core_results_delivery/before.json": "outputs/deliverable/source_records/acceptance_record.json",
-    "ai_work_records/maintenance/core_results_delivery/package_readme.md": "outputs/deliverable/source_records/accepted_data_readme.md",
-    ".codex/maintenance/core_results_delivery/package_readme.md": "outputs/deliverable/source_records/accepted_data_readme.md",
-    "outputs/maintenance/core_results_delivery/package_readme.md": "outputs/deliverable/source_records/accepted_data_readme.md",
-    "ai_work_records/maintenance/core_results_delivery/package_core_results.py": "outputs/deliverable/source_records/original_packaging_script.py",
-    ".codex/maintenance/core_results_delivery/package_core_results.py": "outputs/deliverable/source_records/original_packaging_script.py",
-    "outputs/maintenance/core_results_delivery/package_core_results.py": "outputs/deliverable/source_records/original_packaging_script.py",
+    "ai_work_records/maintenance/core_results_delivery/before.json": "outputs/source_records/acceptance_record.json",
+    ".codex/maintenance/core_results_delivery/before.json": "outputs/source_records/acceptance_record.json",
+    "outputs/maintenance/core_results_delivery/before.json": "outputs/source_records/acceptance_record.json",
+    "ai_work_records/maintenance/core_results_delivery/package_readme.md": "outputs/source_records/accepted_data_readme.md",
+    ".codex/maintenance/core_results_delivery/package_readme.md": "outputs/source_records/accepted_data_readme.md",
+    "outputs/maintenance/core_results_delivery/package_readme.md": "outputs/source_records/accepted_data_readme.md",
+    "ai_work_records/maintenance/core_results_delivery/package_core_results.py": "outputs/source_records/original_packaging_script.py",
+    ".codex/maintenance/core_results_delivery/package_core_results.py": "outputs/source_records/original_packaging_script.py",
+    "outputs/maintenance/core_results_delivery/package_core_results.py": "outputs/source_records/original_packaging_script.py",
     "ai_work_records/document_builds/gamma_latest_daily/destination_poi_counts.csv": "outputs/studies/simulation_validation/reference_data/poi_response/destination_poi_counts.csv",
     ".codex/document_builds/gamma_latest_daily/destination_poi_counts.csv": "outputs/studies/simulation_validation/reference_data/poi_response/destination_poi_counts.csv",
     ".codex-build/gamma_latest_daily/destination_poi_counts.csv": "outputs/studies/simulation_validation/reference_data/poi_response/destination_poi_counts.csv",
@@ -106,13 +106,14 @@
     "outputs/deliverable/result_data/table_2_sensitivity/sensitivity_summary.csv": "outputs/deliverable/tables/2/sensitivity_summary.csv",
     "outputs/deliverable/result_data/table_2_sensitivity/settings.csv": "outputs/deliverable/tables/2/settings.csv",
     "outputs/deliverable/result_data/table_2_sensitivity/table_comparison_values.csv": "outputs/deliverable/tables/2/table_comparison_values.csv",
-    "outputs/deliverable/result_data/core_results.csv": "outputs/deliverable/source_records/key_results.csv",
-    "outputs/deliverable/result_data/README.md": "outputs/deliverable/source_records/accepted_data_readme.md",
-    "outputs/deliverable/result_data/provenance.json": "outputs/deliverable/source_records/accepted_data_manifest.json",
-    "outputs/deliverable/provenance/core_results/acceptance_record.json": "outputs/deliverable/source_records/acceptance_record.json",
-    "outputs/deliverable/provenance/core_results/package_core_results.py": "outputs/deliverable/source_records/original_packaging_script.py",
-    "outputs/deliverable/provenance/core_results/package_readme.md": "outputs/deliverable/source_records/accepted_data_readme.md",
-    "outputs/deliverable/provenance/core_results/README.md": "outputs/deliverable/source_records/README.md"
+    "outputs/deliverable/result_data/core_results.csv": "outputs/source_records/key_results.csv",
+    "outputs/deliverable/result_data/README.md": "outputs/source_records/accepted_data_readme.md",
+    "outputs/deliverable/result_data/provenance.json": "outputs/source_records/accepted_data_manifest.json",
+    "outputs/deliverable/provenance/core_results/acceptance_record.json": "outputs/source_records/acceptance_record.json",
+    "outputs/deliverable/provenance/core_results/package_core_results.py": "outputs/source_records/original_packaging_script.py",
+    "outputs/deliverable/provenance/core_results/package_readme.md": "outputs/source_records/accepted_data_readme.md",
+    "outputs/deliverable/provenance/core_results/README.md": "outputs/source_records/README.md",
+    "outputs/deliverable/source_records": "outputs/source_records"
   },
   "source_versions": {
     "src/analysis/render_behavior_cases.py": {
@@ -123,7 +124,8 @@
     "src/analysis/core_results.py": {
       "e35ef77d608d48b6e7f3318aef9857af889caec9e717c5f6e91b32fd10e59a4e": ".codex/maintenance/flatten_experiments_20261221/before_live/src/analysis/core_results.py",
       "37cccaf9b61c0c66b4fde147e90c8e3064fc789c61f573379285a7b20ed47e37": ".codex/maintenance/consolidate_codex_20261221/before_live/src/analysis/core_results.py",
-      "990f9c28c1110c0891ed0e7d939c48d76e74326c6924dfcb16e0c88f567e533d": ".codex/maintenance/publish_repo_20261222/before_live/src/analysis/core_results.py"
+      "990f9c28c1110c0891ed0e7d939c48d76e74326c6924dfcb16e0c88f567e533d": ".codex/maintenance/publish_repo_20261222/before_live/src/analysis/core_results.py",
+      "98148c4adf2dc57f2c744f195465a324ca99bc55413c4859a232bf72ca214bb5": ".codex/maintenance/github_cleanup_20261222/before_files/src/analysis/core_results.py"
     }
   }
 }

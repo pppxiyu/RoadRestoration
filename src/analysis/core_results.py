@@ -23,7 +23,7 @@ import numpy as np
 from src.artifact_paths import recorded_path
 
 ROOT = Path(__file__).resolve().parents[2]
-PROVENANCE = ROOT / "outputs/deliverable/source_records"
+PROVENANCE = ROOT / "outputs/source_records"
 B = ROOT / "outputs/experiments/behavior_evidence/paper_analysis/support"
 F = ROOT / "outputs/experiments/full_rl/paper_analysis/support"
 C = ROOT / "outputs/experiments/decision_response/paper_analysis/support"
@@ -70,11 +70,16 @@ def data_location(name):
     return "figures/" + group + "/data/" + filename
 
 
-def package_file(output, name, locations):
-    """Resolve a package-local record while keeping every read inside that package."""
+def package_file(output, name, locations, records_dir=None):
+    """Resolve data within the package or its explicitly selected source records."""
     output = Path(output).resolve()
-    path = (output / locations.get(name, name)).resolve()
-    if not path.is_relative_to(output):
+    location = locations.get(name, name)
+    base = output
+    if records_dir is not None and location.startswith("source_records/"):
+        base = Path(records_dir).resolve()
+        location = location.removeprefix("source_records/")
+    path = (base / location).resolve()
+    if not path.is_relative_to(base):
         raise ValueError("Package path is outside its directory: " + name)
     return path
 
@@ -437,13 +442,22 @@ def build(output, record_dir):
 def verify(output, before=None, record_dir=None, data_only=False):
     output = Path(output).resolve()
     legacy = (output / "provenance.json").is_file()
-    manifest_path = output / ("provenance.json" if legacy else "source_records/accepted_data_manifest.json")
+    records_dir = output / "source_records"
+    if not legacy and not (records_dir / "accepted_data_manifest.json").is_file():
+        if output == (ROOT / "outputs/deliverable").resolve():
+            records_dir = PROVENANCE
+        if not (records_dir / "accepted_data_manifest.json").is_file():
+            raise FileNotFoundError(
+                "Verification requires the retained source records, which are not "
+                "included in the public repository."
+            )
+    manifest_path = output / "provenance.json" if legacy else records_dir / "accepted_data_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     locations = {} if legacy else manifest.get("locations") or json.loads(
-        (output / "source_records/data_locations.json").read_text(encoding="utf-8"))
+        (records_dir / "data_locations.json").read_text(encoding="utf-8"))
     if not legacy:
         assert set(locations) == set(manifest["files"]), "Incomplete data location map"
-    resolve = lambda name: package_file(output, name, locations)
+    resolve = lambda name: package_file(output, name, locations, None if legacy else records_dir)
     for name, info in manifest["files"].items():
         assert digest(resolve(name)) == info["sha256"], f"Package changed: {name}"
         for source in info["sources"]:
@@ -455,7 +469,7 @@ def verify(output, before=None, record_dir=None, data_only=False):
             assert digest(resolve(name)) == digest(recorded_path(info["sources"][0])), name
     if data_only:
         report = {"passed": True, "checked_package_files": len(manifest["files"]),
-                  "scope": "Included data integrity only; external experiment sources, manuscript artifacts and training are not checked"}
+                  "scope": "Recorded numerical-file integrity only; external experiment sources, manuscript artifacts and training are not checked"}
         if record_dir is not None:
             write_json(record_dir / "package_data_verification.json", report)
         print(json.dumps(report))
@@ -482,7 +496,7 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--output", type=Path)
     group.add_argument("--verify", type=Path)
-    group.add_argument("--verify-data", type=Path, help="Check included data hashes without unpublished experiment or manuscript files")
+    group.add_argument("--verify-data", type=Path, help="Check numerical file hashes using the retained source records")
     args = parser.parse_args()
     record_dir = ROOT / ".codex/verification/core_results" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     record_dir.mkdir(parents=True, exist_ok=False)
