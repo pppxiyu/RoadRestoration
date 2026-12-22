@@ -1,0 +1,49 @@
+{
+  "states": 467,
+  "positive_states": 152,
+  "zero_states": 315,
+  "undefined_relative_states": 0,
+  "sankey_states": 112,
+  "sankey_tie_excluded": 355,
+  "numerical_exclusions": {
+    "original_states": 468,
+    "included_states": 467,
+    "excluded_states": [
+      "w062_rl_d03"
+    ],
+    "excluded_branches": [
+      {
+        "state_id": "w062_rl_d03",
+        "setting": "response",
+        "road": 22,
+        "status": "excluded_nonconvergence",
+        "error": "seven-day fixed point did not converge on day 41: 55.8133",
+        "traceback": "Traceback (most recent call last):\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/run_anchor.py\", line 15, in task\n    a.branch_task(request)\n    ~~~~~~~~~~~~~^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/anchor_runtime.py\", line 88, in branch_task\n    ep,days,completion,records,arrays=simulation(sid,setting,road)\n                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/anchor_runtime.py\", line 66, in simulation\n    before=previous;previous=advance(sim,d,current,before,active)\n                             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/anchor_runtime.py\", line 42, in advance\n    s=sim.solve_setting(day,damage,'response' if active else 'fixed',previous)\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/runtime.py\", line 73, in solve_setting\n    return self.solve(day,damage,'response7d' if setting=='response' and response_enabled else 'natural',previous)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/runtime.py::<controlled_solve>\", line 91, in solve\n    for a, b in zip(path, path[1:]):\n    \n        incidence[i, context[\"edge_row\"][graph[a][b][\"edge\"]]] = 1.0\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/legacy/src/environment/daily.py\", line 257, in _nested_response\n    raise RuntimeError(f\"seven-day fixed point did not converge on day {day}: {residual:g}\")\nRuntimeError: seven-day fixed point did not converge on day 41: 55.8133\n",
+        "job_id": "21787600"
+      }
+    ]
+  },
+  "box_statistics": {
+    "whislo": 0.034683090436807715,
+    "q1": 4.107562964588306,
+    "med": 9.396026355357499,
+    "q3": 19.130732482116468,
+    "whishi": 37.23088571692476
+  },
+  "data_sha256": "a9cc921ffee6ce25e0c16b9e52f73139ed14e02ba45f30378366938792d708e5",
+  "sankey_sha256": "102e94f20a6af3867b016b9afd2e27837db363cce3b2dfdf0be78914b9b427f8",
+  "axis_limits": [
+    [
+      -2,
+      80.0
+    ],
+    [
+      470.0,
+      480.0
+    ]
+  ],
+  "value_axis": "y",
+  "broken_axis": true,
+  "maximum_positive_percent": 473.52353879266707,
+  "note": "Positive values only; all outliers retained; optimistic resolution within simplified near-best actions; 1.5 IQR whiskers"
+}

@@ -1,0 +1,2143 @@
+{
+  "schema": 1,
+  "purpose": "Numerical data underlying the current accepted Results figures and tables",
+  "manuscript": "paper/main.tex",
+  "manuscript_sha256": "a790bdca6d0d1e3290360c89487404953fcd95c2abd4582310a432d9e6708ee4",
+  "paper_artifact_manifest": "doc/slides/paper_artifact_manifest.json",
+  "coverage": {
+    "figure_directories": {
+      "1": "Fig. 3",
+      "2": "Fig. 4",
+      "3": "Fig. 5",
+      "4": "Fig. 6",
+      "5": "Fig. 7",
+      "6": "Fig. 8",
+      "7": "Fig. 9",
+      "8": "Fig. 10",
+      "9": "Fig. 11"
+    },
+    "tables": {
+      "1": "7",
+      "2": "table_2_sensitivity",
+      "3": "9"
+    }
+  },
+  "packaging_script": "outputs/maintenance/core_results_delivery/package_core_results.py",
+  "packaging_script_sha256": "9fc7f5d6c9009d37461670b0420cc435316aa92a4949743c7f3104c76b035625",
+  "previous_result_data_archive": "outputs/maintenance/core_results_delivery/previous_result_data",
+  "sources": {
+    "data/siouxfalls_toy/network/edges.csv": {
+      "sha256": "12c58fbb69bce5ed24c2e9d73ecd043d7f2f254b077b99ed11ae398bf35ab4a2",
+      "bytes": 1762
+    },
+    "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_flow.json": {
+      "sha256": "12e240cf366da3aad59f9dd31b08fcc1c54efa184df7f2f62165727a059b6748",
+      "bytes": 803567
+    },
+    "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_congestion.json": {
+      "sha256": "89941d9214ea373689b7a193ab99e919daf0ba11c5de4042b1111a10b5260b86",
+      "bytes": 797609
+    },
+    "src/analysis/render_behavior_cases.py": {
+      "sha256": "405648ef6d8361e033e7c9eb1a7c75fefe0d4a70e91a05d2fd01457aa0167b85",
+      "bytes": 8939
+    },
+    "outputs/experiments/current/behavior_ranking/returned/result/report/sankey.csv": {
+      "sha256": "102e94f20a6af3867b016b9afd2e27837db363cce3b2dfdf0be78914b9b427f8",
+      "bytes": 278
+    },
+    "outputs/experiments/current/behavior_ranking/returned/result/report/decision_cost.csv": {
+      "sha256": "817ab670e2d8cdab6b064c65915445fbfc16c15c5a89a6a4991887c1181fa357",
+      "bytes": 31588
+    },
+    "outputs/experiments/current/behavior_ranking/returned/result/report/state_results.json": {
+      "sha256": "a9cc921ffee6ce25e0c16b9e52f73139ed14e02ba45f30378366938792d708e5",
+      "bytes": 721854
+    },
+    "outputs/experiments/current/behavior_ranking/returned/result/report/summary.json": {
+      "sha256": "449947f6c58e801180ba3c5f6cb623ba4ca4fcd7a3b5897660f5bbf7a4c7c9cc",
+      "bytes": 4282
+    },
+    "outputs/experiments/current/behavior_ranking/returned/result/report/excluded.json": {
+      "sha256": "f1ebc84200f09c80f71aea6af9d1ca996360bb09ddf0cc8b87ddabb549e8b7c3",
+      "bytes": 2289
+    },
+    "outputs/archive/figure_sources_20261220/1-behavior_effects/support/ranking_figure_audit.json": {
+      "sha256": "5748b3738ae1bd067d5f22b4a70d904fe5db4d622c7e699a85215d2da00c77d5",
+      "bytes": 3233
+    },
+    "outputs/experiments/current/behavior_evidence/figure_registry.json": {
+      "sha256": "ccfbb1d43cf253d9a6ddc47543d256d1f6172cbbaa2d486e8bf33ddbd72fd1e3",
+      "bytes": 3076
+    },
+    "outputs/archive/figure_sources_20261220/1-behavior_effects/support/comparison_round4_both_environments.json": {
+      "sha256": "544cbdf3e8a7f01705447daf8a2086b9ebb43e795c140a4cb0f959461fb6638c",
+      "bytes": 3253
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_000.json": {
+      "sha256": "c9bc6b73686e9c228c75581e97ce0f6decae4788ee64b9f39105086944cb4ce0",
+      "bytes": 71970
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_001.json": {
+      "sha256": "a60e54a3ad2f478c706790c27e0fd4fe148f603fb03e6fccf70be35d99a36698",
+      "bytes": 72542
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_002.json": {
+      "sha256": "820896519a659424c766afc07e549117e6a236279f7dfbbf9972e62ba77f2159",
+      "bytes": 72892
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_003.json": {
+      "sha256": "6f8b8fcab5d0813f19f5f861b5d14a3f0dc9b85f960b536256748dc482619986",
+      "bytes": 72825
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_004.json": {
+      "sha256": "9ea90f696ad7cad5fa9086125ef3f56803223273efdad160a2a41a03bd575e76",
+      "bytes": 72972
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_005.json": {
+      "sha256": "95041b6129079b0d72be97920e7cc4953434228a60e6d57f383e157bc949fa98",
+      "bytes": 72936
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_006.json": {
+      "sha256": "c33594d14a9eff9e88214a05f2504977a5aef1989d63da7c5d3cdd9ec7d02585",
+      "bytes": 72720
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_007.json": {
+      "sha256": "12abd29c3fadd4d54ccfeff3d3811dae7e884c2e78c4e7d42d2f930964488409",
+      "bytes": 72171
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_008.json": {
+      "sha256": "e24d6b11a45a2c80a6fd9cbd7cbf176519781d5e304c1e597d64ff647e84ee36",
+      "bytes": 72706
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_009.json": {
+      "sha256": "bd2a61747fbc885487f0ec34e14397cc820c90f3bd9cbe6cdaec6bee2dfd30dc",
+      "bytes": 73056
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_010.json": {
+      "sha256": "366b5cf0aa24ef405989ee2380438439c4600c6010c8a6e56cfff83e203e56a6",
+      "bytes": 72342
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_011.json": {
+      "sha256": "1ee6749cd12efbbb71e3971341deebb57310eee9595ed16fc5827b4151eabf04",
+      "bytes": 73032
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_012.json": {
+      "sha256": "0c57c3fd22362722845f4e00733bfcd6d5b9d258dd11a8e8d0009a25cb19015f",
+      "bytes": 72736
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_013.json": {
+      "sha256": "17d43599f5533959aa493617442baca007072c33557d5f24f1636f637ffc8d89",
+      "bytes": 72550
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_014.json": {
+      "sha256": "aefa9fff3747154be4d8bd3e9d14f60ee70808f5a4a3ddca7de938692899534e",
+      "bytes": 72919
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_015.json": {
+      "sha256": "be30a0808e2f5814d932c2a037b19fc78755845da66d1841e89e60ee85aeb57b",
+      "bytes": 72756
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_016.json": {
+      "sha256": "6c2b7169a20ded8f714fdcea6a478cdf5457cd97cf89c00bc442e87b81a0402f",
+      "bytes": 72747
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_017.json": {
+      "sha256": "411b7223a4a391560ecefd955488020bc5bafa3abdbda4f0000590da0f5f0743",
+      "bytes": 72958
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_018.json": {
+      "sha256": "e9811457b237f7dd15635af776b99e8bcc00a55028aad9673233e1320c75d30a",
+      "bytes": 72674
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_019.json": {
+      "sha256": "c96aaefef9cb21bb6926bbda1cd6419c3e105fbfbc1c781911264de37288cb5d",
+      "bytes": 72443
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_020.json": {
+      "sha256": "7c9bcb2303b3263da775b4fd8bda5446e8a89f195f0272688c6e078e7370f041",
+      "bytes": 72830
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_021.json": {
+      "sha256": "f30f1c262e828b02bc39550df4cb467d89801ac0696c2fbf3e3c5af98ade67f1",
+      "bytes": 73119
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_022.json": {
+      "sha256": "d334a4beddf7548ac453b223ab4c68c079a79c9402bf8f1a8c895bec290945ea",
+      "bytes": 73037
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_023.json": {
+      "sha256": "ee119b958c930e91c8a3c09e25cd420c64e30156282068e973e236b712b76661",
+      "bytes": 72764
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_024.json": {
+      "sha256": "339992361066200e533b8906bfbeca15d5bdbf87f915725f987bd6526e73f029",
+      "bytes": 72609
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_025.json": {
+      "sha256": "fbddea46b4ec44b963baeed95045db43353005eda930c105adc6e63a661515de",
+      "bytes": 72694
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_026.json": {
+      "sha256": "9fedbcea392b2fd776441c6ae97c73db45de5296c80e8787bf0d5ae1e409176b",
+      "bytes": 72677
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_027.json": {
+      "sha256": "0d33f759fde6c3d8feb693af36b158190f5e3fa6c8c8dc956a779eb95a63f5fc",
+      "bytes": 72635
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_028.json": {
+      "sha256": "6d14db02d87e6b256a909791daa02931c08a516e5ee586bb3549ec180761d863",
+      "bytes": 72734
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_029.json": {
+      "sha256": "4c02c0da4b3e9dfd24e4783dedb1ea3c1415e8336d13a195a45ed809465a3ea3",
+      "bytes": 72326
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_030.json": {
+      "sha256": "891a7438e7f9732a443735456501f314b4aeb1c3afcdd147265595ed6432a161",
+      "bytes": 85244
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_031.json": {
+      "sha256": "6603b79489d26a1f1f6d31ae9182ba407ea6af3260a7291e37de570d82c47d5a",
+      "bytes": 72470
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_032.json": {
+      "sha256": "17cf0b9d059e709a65da8624c2b27be046a6908d0df547b32bbf646d55ec6c1e",
+      "bytes": 71721
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_033.json": {
+      "sha256": "436ea32a8e22749de4b27b53ad0119dae41fbbc2356f8f77206608216478473e",
+      "bytes": 72915
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_034.json": {
+      "sha256": "01e726b975db316840428f329a18e9cdb216f605bfad9887ae101b7106cea643",
+      "bytes": 72197
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_035.json": {
+      "sha256": "c5230b6e2846e9735c3220d7062666a23ec665c05428691ef9ee918542bf6fa3",
+      "bytes": 72502
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_036.json": {
+      "sha256": "4b9e76d543d2adcdf3edc781b1c1ebe069311ea076343c2e64b98e818dfe4a57",
+      "bytes": 72486
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_037.json": {
+      "sha256": "e5560152f4a9eb5c96eb3f5a1c84c7b8b6230ac41ffeefeef22a81b38078160b",
+      "bytes": 71841
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_038.json": {
+      "sha256": "fb1fe084f069ce94af75bc858234dd2a70463caa6aedc43467ba68f3a1017677",
+      "bytes": 72029
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_039.json": {
+      "sha256": "256a365e241729e00d81af3d016f70599db09f90c289ca39c36e88425c44c3bb",
+      "bytes": 73140
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_040.json": {
+      "sha256": "6143d9cebd7e25960248114c22e6c35bb8e1e95a328c474063f7e215e1584b0b",
+      "bytes": 72869
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_041.json": {
+      "sha256": "06d5f70767a574709efcc9c52663ae72f71791c78ed7e2a3b2b4b677a6a58fdd",
+      "bytes": 72392
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_042.json": {
+      "sha256": "4792415e1852b9749129d7471b2067c11213f4eeb392a8a34419c6bcb70d5148",
+      "bytes": 72938
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_043.json": {
+      "sha256": "80466664784e176b94d1117b9345ff90ca8954a23f146ac072658f996bb5b4c0",
+      "bytes": 72262
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_044.json": {
+      "sha256": "9e141e3b74e164e88adfd2e20fb5e830fac39df4195714c9197f6b4a9f76f0e1",
+      "bytes": 72001
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_045.json": {
+      "sha256": "de9440a7c9889ce2165b949792e0a18a3366b8cac549b48700295c89f1762cb3",
+      "bytes": 72859
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_046.json": {
+      "sha256": "4335de37aa5b284469f48688f005901257d5abd035a1bd87775be38d8acf0157",
+      "bytes": 72836
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_047.json": {
+      "sha256": "09eacbe613da1cd24ee1fff1c8370a6b4202b41710b2b17a31128e961637d934",
+      "bytes": 75502
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_048.json": {
+      "sha256": "3ddc839090771a5cef1b76a36a7ba421baf5d83238c6fb608a39e8d575ac5fc2",
+      "bytes": 71973
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_049.json": {
+      "sha256": "47e33125aaed7319f7f8929696ff24bba9751c57f2209b2b6b7792c8ba11806b",
+      "bytes": 73241
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/inputs/existing_full/static/test_results.csv": {
+      "sha256": "c2dc6df629ea37e2829aa930108b9314b638d52e88890217145117547069daac",
+      "bytes": 3325
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_000.json": {
+      "sha256": "df1193adec261b0f2f7f4fa6c2870619dd0db4cade5a5b59ead433b4e59ddeed",
+      "bytes": 71889
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_001.json": {
+      "sha256": "9986924ed4bfdf9351d5a8e8cf12a27307563af9110ef88a30f7f86b2ce95c2c",
+      "bytes": 72247
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_002.json": {
+      "sha256": "9857f3f342eded003e9cbdffc1703ddbf36d789fcaf7b88234bf692474a00522",
+      "bytes": 72760
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_003.json": {
+      "sha256": "bdc108508adca095f20afe3d3614b9743491584f3d214ec529e1a6188259ef49",
+      "bytes": 72817
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_004.json": {
+      "sha256": "3a742787917da114ab163047b2fc60bcaa6972fc08bec12e1b59ed726b40671c",
+      "bytes": 72920
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_005.json": {
+      "sha256": "2ad617705987bad5f8717ccaf4ada4e7ce7d2c417586da00e34557aa6aaa6488",
+      "bytes": 72852
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_006.json": {
+      "sha256": "f488d94341f04d7b73e75abdf5955723aa38d9346c257798c8b6b4e3ecdfb318",
+      "bytes": 72682
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_007.json": {
+      "sha256": "006b4f6989dbe35fac0c27313d2d49e0f58f23352cf3b47048251bdd5916ac49",
+      "bytes": 71845
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_008.json": {
+      "sha256": "2398f638feccf07dbe8cfeb4330823086af363ce9bf22fb881733ee9424eba47",
+      "bytes": 72731
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_009.json": {
+      "sha256": "92a39320ca53b55d9f530738b1751b4a82b0c699ed6dad038df23403866b1f27",
+      "bytes": 73000
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_010.json": {
+      "sha256": "41c8adc9f723218076ed9d10531aefab73a2e6e44ed09f48f0a0e8ce6d14df7c",
+      "bytes": 72348
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_011.json": {
+      "sha256": "361a2df80358fe9ff2238bdade37bc1eedc2efc3105e91dcde4a5d64a536cb71",
+      "bytes": 72965
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_012.json": {
+      "sha256": "fda8e0dbe9fb72da6613528e71aac6e902b8f3f71c2c08cca7cedc315ad85356",
+      "bytes": 72671
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_013.json": {
+      "sha256": "de12e8350785d16271e374d30e3db15b096b8fd3bd6f5bce3537bba067f1b5f3",
+      "bytes": 72494
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_014.json": {
+      "sha256": "00f6758bc58a47fe46fe6e1fbf12ac8c90c70fd18987843b4584c0a624aa86dd",
+      "bytes": 72795
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_015.json": {
+      "sha256": "7684241acc021c951a67e706fec2a28898fd12c22b8bcdcbb9e35831450d178c",
+      "bytes": 72718
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_016.json": {
+      "sha256": "8eeeb593aee0f2ba9afe21c4edf416b8593ef5b1ab909f7ac1810a6cedef7b32",
+      "bytes": 72743
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_017.json": {
+      "sha256": "b68191a42dc1af9865548a8ddfb54cb5fc598593fe80379ef579d7cbf53374b5",
+      "bytes": 72809
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_018.json": {
+      "sha256": "14e86af1eb9e4d7eb33eee57217e2f9251425f042a200b51d7ae20e13732e2fd",
+      "bytes": 72639
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_019.json": {
+      "sha256": "1270a10936afd59a0dfe1424dfbdeda82abfc883b5e00cc423155cfa6e69a22d",
+      "bytes": 72146
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_020.json": {
+      "sha256": "fcd7d8aa369e72e89f5cc6d881df03fc995cf2da848854ca69fcfe8bc730cfc5",
+      "bytes": 72817
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_021.json": {
+      "sha256": "db517ea81ec578a223c2080b1c595f19192f11fb1e5739fbb286654ce8a505e6",
+      "bytes": 72967
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_022.json": {
+      "sha256": "896b2bc667493f26f8b895416577a9f8ec4724ceac9d06102e7285180850de01",
+      "bytes": 73111
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_023.json": {
+      "sha256": "69b0c42790b2f2e17f69ba3ce1be31196c1c7e37489be165100b568e8b87901f",
+      "bytes": 72779
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_024.json": {
+      "sha256": "6be731bdde7e72a27b113aa6cea40618e1f5d8ae3a64b390a3912d020dba990b",
+      "bytes": 72651
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_025.json": {
+      "sha256": "359c81a1e2b6a5e65d7bc5b260ba55b4b454f1822a18f52c37950159ac7efab7",
+      "bytes": 72720
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_026.json": {
+      "sha256": "596b3bb79a3a49cd5ef139fd2092597e5b0d2b55b1a3d3c19b109e056870a93c",
+      "bytes": 72638
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_027.json": {
+      "sha256": "cb115f17eb59ad1ca5863e72525e6252f59ea1569e1e19dfda378a895c211d07",
+      "bytes": 72511
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_028.json": {
+      "sha256": "104780111d6716fe1e0861f24ca993fe33f8dab2265d288de1fe751eed3ccbe8",
+      "bytes": 72339
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_029.json": {
+      "sha256": "45427372e84956c6e07188b73bbd3521913eb4703fb7a706aac0fe5376385111",
+      "bytes": 72185
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_030.json": {
+      "sha256": "6a93326de492d5be1e1e0613aad305dea8359d16171a3a7e3d633a7ecfa87eab",
+      "bytes": 85283
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_031.json": {
+      "sha256": "1670a9a2f42a7949c6031e22553e5609cb9e164383e20add5b02bb6a2c2aaa68",
+      "bytes": 72428
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_032.json": {
+      "sha256": "6fc1d8fcb791aa6a24ceade28925c73e1870e80c26e35eb717595dbf3252f467",
+      "bytes": 71535
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_033.json": {
+      "sha256": "6cfab7a1542fc1688335943bbc0c28c17bf7b95025260dda8108be58a39396fa",
+      "bytes": 72788
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_034.json": {
+      "sha256": "a5d7430e4b0b2dbdca3b1814855e95f22a8ff2afbe619c50c00242bd43ef9c50",
+      "bytes": 72053
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_035.json": {
+      "sha256": "6adf7707376d38e377f33888611808bf12ab06dafb9b792874248b0bd8eb3e07",
+      "bytes": 72121
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_036.json": {
+      "sha256": "1b2db8fbecbd2ce030cba2614d7c47e63ff72c419175349ab4e8f3aa572d8cfb",
+      "bytes": 72014
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_037.json": {
+      "sha256": "d05baabd409126d89d7f1de9396fa8331f251edfe04007ef70aed9236e022d6a",
+      "bytes": 72031
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_038.json": {
+      "sha256": "d6e8cbf4f675f3cd14f5238e867dbe5a17c79982965d33364b2f4dcb47d31ca1",
+      "bytes": 71987
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_039.json": {
+      "sha256": "d987d111be001966a94c2cffca4c7d9c6cca98ec03d511086f6bb791a9a2d393",
+      "bytes": 73041
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_040.json": {
+      "sha256": "e27f5b8d6f97380bee900824655ddcf74ecf01242d0f3b0e4013a9d480e61e8b",
+      "bytes": 72796
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_041.json": {
+      "sha256": "cbd7370f6bcb99c30bde0efd59439ea2e266ced13891616b41b1eb84e6fb2f4c",
+      "bytes": 72299
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_042.json": {
+      "sha256": "fe32945539d3bfc5b978372d72209f10815d3715ba47b3e545cdac7fd9ade7cc",
+      "bytes": 72819
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_043.json": {
+      "sha256": "cc6acf585f09dde3918e57e09cda5476b5112ea0c904c5229c8919c7f7762661",
+      "bytes": 72282
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_044.json": {
+      "sha256": "db3390c479df40ba0d3c061dd008525c391c383136873ac9cd76c95a1f451e1b",
+      "bytes": 72249
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_045.json": {
+      "sha256": "6c4b25e670b2868f4fcfbd11a2150849dd3e729f63e3623b5a76d14fd01c2459",
+      "bytes": 72882
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_046.json": {
+      "sha256": "e7ca14eeaf408c1b41e7c9b40323289184414fb0f7c4a7a364b0fd3f8caf3b79",
+      "bytes": 72719
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_047.json": {
+      "sha256": "ef87c41d108e9559f225d95d1ce3d8a6c1b558c05ee83f61f8c4a48eebf695b5",
+      "bytes": 75477
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_048.json": {
+      "sha256": "1af7deac63b35db9c8c8f03b13cb77e84e7cc4a8dc24f57cfebb67744bfc1b0f",
+      "bytes": 72127
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_049.json": {
+      "sha256": "01f478b11d3408a98fc03a8715acb59c18bc35d8d49ccc1533686de8c8063947",
+      "bytes": 73211
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/inputs/existing_full/dynamic/test_results.csv": {
+      "sha256": "344334b5f7f6b71a09223f064c1dd2aae6ef894e88799150f4600408f9822fbc",
+      "bytes": 3638
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_000.json": {
+      "sha256": "395b23d900d8fa16a1f0fdd25afce6b22dd1b64471ecbb455b18914d6258c539",
+      "bytes": 72021
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_001.json": {
+      "sha256": "5216f5e24a00d2dcc2f5ff5008efa7721e313e215b8fd7eaa07224955dc50554",
+      "bytes": 72502
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_002.json": {
+      "sha256": "5971280b3fa4e9177d6f92199d5e36f77fab8eb21ca2073f8347980a7baff943",
+      "bytes": 72639
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_003.json": {
+      "sha256": "33303699dcfd89612e07dd9629df653ffe753629053fbaeeb28769555c6bea20",
+      "bytes": 72770
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_004.json": {
+      "sha256": "e2ab9bd40152693c01b0a770caa19ae734d8dace6372bcef8afc43280d830813",
+      "bytes": 72863
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_005.json": {
+      "sha256": "f174a7a5477b6b527eed0cbe3b0cc38fbd5a97ed9480a40053f5a9833815c1f6",
+      "bytes": 72932
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_006.json": {
+      "sha256": "2d7b64edacaf7480f2d092ef1667c9f3651fb9f92b5988a0a3d255f62bd18cb4",
+      "bytes": 72645
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_007.json": {
+      "sha256": "594cb44447799d8e271202059499392c5886d7579d8b9d92e6e12062a9cef345",
+      "bytes": 72222
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_008.json": {
+      "sha256": "0e967addd02739405c1516f70833c5113c06a11fe4a934a5858324599119112f",
+      "bytes": 72615
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_009.json": {
+      "sha256": "50eafb2e99a5b06ca4cfc56a14a871353f6de48063264b0ad088f1e02cb70ebf",
+      "bytes": 73070
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_010.json": {
+      "sha256": "b3bcb777e867933c83c505e0179da947545cd260eb2b274a0b722152a226bdce",
+      "bytes": 72342
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_011.json": {
+      "sha256": "4fa572ad7f4992a2725e51cd7ef752c87f0ce09674735d08c55e0f6f6f47b919",
+      "bytes": 72903
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_012.json": {
+      "sha256": "4ada58366ccd561dfcc964136aa7ce0f07b262bfb02918656fb8ec2dc72c39e0",
+      "bytes": 72679
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_013.json": {
+      "sha256": "46232312333b57e7842f850446611103d3e13e67a62ba0df60b6b0d34c877f3d",
+      "bytes": 72364
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_014.json": {
+      "sha256": "8f189df156fe76ba4f01d9fd4e4d8aaf5e67e1c4b2f59db137642dd21d693bfb",
+      "bytes": 72712
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_015.json": {
+      "sha256": "5011e8fe8731f255b5a81021748985051d54de361b8cb8a3fc12d6c0899086d5",
+      "bytes": 72782
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_016.json": {
+      "sha256": "113d36ddb3f5d026038f94ad7d7b0b41866151b92839ae6cba874e3a38a79dc8",
+      "bytes": 72767
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_017.json": {
+      "sha256": "da670ac792a9191a161435272436575620406d69004068bd3c2912409503cd67",
+      "bytes": 72926
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_018.json": {
+      "sha256": "1a4eb1bd43af76310ad1bdf2df019e92e42e7e50bd46b7fe8ba338f460b0484c",
+      "bytes": 72598
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_019.json": {
+      "sha256": "ceb44a09726f09111ddf86e3f65d128bd2363aaf60f128b0d4c30f550264ac13",
+      "bytes": 72653
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_020.json": {
+      "sha256": "53aa2a375d0c0903d0a707caf25a1065a036e9af842f788e45c3c192a6c42144",
+      "bytes": 72744
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_021.json": {
+      "sha256": "50be8d07516c787677123f17227c35121de7bc6c922864d969b8587caace4771",
+      "bytes": 72977
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_022.json": {
+      "sha256": "9f1fad3ffc825c56e28959c8d89ebf8bc665920ef2530874bc59ffab49fd1011",
+      "bytes": 72979
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_023.json": {
+      "sha256": "b04342a8224002fb7a95a51950b0b7b2b9f9a3f5169637ca6b5795c9a595c258",
+      "bytes": 72741
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_024.json": {
+      "sha256": "3848979e80e05674a39dd181a942b589d8bbfaa67fa370c8b1053c88257bf543",
+      "bytes": 72632
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_025.json": {
+      "sha256": "62d38827be607dd6b1f408a0f471cf9d7c4e747fce9181cf7beccc5f347945a4",
+      "bytes": 72731
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_026.json": {
+      "sha256": "cfabecf2092b57666283a80b5516399fb3497b2929930b924e546885b6a2be54",
+      "bytes": 72600
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_027.json": {
+      "sha256": "297aa4d67f95cee6828d4ae2f54415a750a51cf3cdd59a7b74e7f7f0b1291d83",
+      "bytes": 72479
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_028.json": {
+      "sha256": "e5e7d5b4557828f9ab07ab9f84b37c7824e4bc44d9f22c9b9b605a8a077a0889",
+      "bytes": 72808
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_029.json": {
+      "sha256": "f011e168b5ce67f35474037d49e3c6cc65eadddeedae0e37e7552712c3670c40",
+      "bytes": 72310
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_030.json": {
+      "sha256": "7cb47c728f780d1c15e6d565c3e519e4c70aea81b1dec0a80aeb6e5d72f4c8d6",
+      "bytes": 85263
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_031.json": {
+      "sha256": "48f77dba0dc20a92b5e6b090c263bd81d16f610e2094f16513588a1ffd06a65a",
+      "bytes": 72477
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_032.json": {
+      "sha256": "479fb1ae114feaed49dea0c405ab02e8a947b1bf3e03b48dbfe1741e8a463d12",
+      "bytes": 71935
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_033.json": {
+      "sha256": "6fb97673997d14af03825c3387da4cad2c4559725ad32fb062d4fcaea1e358b5",
+      "bytes": 72877
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_034.json": {
+      "sha256": "e5bd4362c1d4e25ac4615010c4aafc594d3b7942bbfc17c802cbdacb6c3b2732",
+      "bytes": 72290
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_035.json": {
+      "sha256": "45d086e8c03315a7476ab7318cb6a0ad5fc868257491131cbd318ff54dbccd0a",
+      "bytes": 72514
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_036.json": {
+      "sha256": "ea8734667ee1ec3e2b00b8cc90cefe04e51b94b245226007de3ff49bbdba45af",
+      "bytes": 72367
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_037.json": {
+      "sha256": "d0b262144edbf5ad5cdbc6062f530380d8652566d71d0eaf7d71fa70787e9fc3",
+      "bytes": 71975
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_038.json": {
+      "sha256": "e2535e82475862940c9dd74aa2d2eb97ee83afb99022118663f92f1b6be153db",
+      "bytes": 72409
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_039.json": {
+      "sha256": "2a16f60d57d07408a5801613b46aab5a09f40671cefa2dd2f06994f0cc64dbf1",
+      "bytes": 73059
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_040.json": {
+      "sha256": "9dd0288cd6ae9bfdae7038a66539d421a12b7bfbbdbe770d3ab3b704652d55c9",
+      "bytes": 72821
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_041.json": {
+      "sha256": "e505b8cebcd008d3c2e8fec017d473f474ad94416ac03288cc391858d14ae175",
+      "bytes": 72309
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_042.json": {
+      "sha256": "e4dd6d36e2f7556ea6611d214b242ead48426d7e64ecf999a12d14c551ec71bc",
+      "bytes": 72812
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_043.json": {
+      "sha256": "a001f1c284cfe433c55e4369f5fa4303a66a0cd5ebd93302fe189ba6a95debdb",
+      "bytes": 72299
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_044.json": {
+      "sha256": "4103f8f2a33fedcd64446d314d84d475f906a6b821b2b0d00aa096551623b0b6",
+      "bytes": 72269
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_045.json": {
+      "sha256": "363182773a1af7de0952d15b3086b85d33edbc731eacfe7355d31b1ff9fcf623",
+      "bytes": 72837
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_046.json": {
+      "sha256": "3a38116df058f4b174b54944ca10e8c6a1b6c4688ac48235e0b700cd349967d8",
+      "bytes": 72779
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_047.json": {
+      "sha256": "840123be8f9f1ab2cc47734236f4864e961e595f03c8b00c8a1634616adf5394",
+      "bytes": 75436
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_048.json": {
+      "sha256": "6747e0d81d8ffe4fa5a300045abc97e331a9723524e2efb6443c3234f451f846",
+      "bytes": 72386
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_049.json": {
+      "sha256": "68d993580e9bda4d7878ba653d22b4828538005fcc95086e6252f1311318d8c1",
+      "bytes": 73180
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_000.json": {
+      "sha256": "147be01126f7e82eccc3d1a87ccc0227e954240d9ee51fda76eb4058412bcd05",
+      "bytes": 71610
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_001.json": {
+      "sha256": "8edcdc43a92a6599f6a925c7924a94dc8166e989043dbedf60e7cedb6de5e66a",
+      "bytes": 87167
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_002.json": {
+      "sha256": "fe0dde41ab5017b1428c79a49c20ffa8bdca21de4863ac24b81110a1271e8b61",
+      "bytes": 95950
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_003.json": {
+      "sha256": "92db58319862c1cae1c426e471c71a928302c8137cd908a821535f9692d01a46",
+      "bytes": 97165
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_004.json": {
+      "sha256": "2772ef218f3d6ce53a608ac520a91f84859c3baee1de5453f1ff115fa331064f",
+      "bytes": 101555
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_005.json": {
+      "sha256": "3ce9550e8dcfce9db4f02379133a74a82bb92417ea39114b29fb97a8e2156f93",
+      "bytes": 97243
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_006.json": {
+      "sha256": "58e3ad55e38891329109d0fcf86e7a53d39c675462c2a90d750b3ec69e8c96a9",
+      "bytes": 93738
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_007.json": {
+      "sha256": "2f2322895ec0b3f1d991d308be456e6ed6e21900fa4ab509f940e3dd236f6728",
+      "bytes": 80403
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_008.json": {
+      "sha256": "a8f3e374ff7471e094cd768cb977d86ef680f25c7b11b3f18c21157a21f68504",
+      "bytes": 92688
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_009.json": {
+      "sha256": "08139824fd6c374c3aa1a6bd2a0f209b9be458fc8f3132539518c55103e8f09d",
+      "bytes": 106550
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_010.json": {
+      "sha256": "335eab564b494e1a804534fb3bd73efa3b72bd4b78317ee321ad077cd85b3951",
+      "bytes": 80545
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_011.json": {
+      "sha256": "d259086341a074643730089963a45f5a7d17b9f957f6588c70f7f1852a5c9c2a",
+      "bytes": 106408
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_012.json": {
+      "sha256": "3e7426f822cfbabe4e7cfe667c927440584ff315e7c4d1dc6ee18b74bcc820dc",
+      "bytes": 92683
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_013.json": {
+      "sha256": "3e48eb2868fd27e8720f19733823cc0817b63a7e913e86d288daa7900d51c227",
+      "bytes": 87013
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_014.json": {
+      "sha256": "56c844a699ab5d16affd6b4fad409ddf6d3ed508c6a2a05812cfad97c4930cbd",
+      "bytes": 98195
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_015.json": {
+      "sha256": "f0aa6be4a084136a59dda434a9dc1496157c655d6f85b81545ba5ccb1b4deb45",
+      "bytes": 97588
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_016.json": {
+      "sha256": "cf5e0477d5ed3d29f3a2f4311199c353da8748abd696f1ae446cfb429c8b2d24",
+      "bytes": 93871
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_017.json": {
+      "sha256": "e4e70212f7ec310bff0586a15ea786c8afa52fca40753f4d4a570170597cb97d",
+      "bytes": 100501
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_018.json": {
+      "sha256": "96bc01d6bba8b57f85b7c9929435903adb2e24c1b3d2b90374cf6de76ba7abbd",
+      "bytes": 92623
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_019.json": {
+      "sha256": "3f3430f7033dbf250cc606143e229ee09087dd31859dc7a6caceede5de716cff",
+      "bytes": 107897
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_020.json": {
+      "sha256": "cc216338b87a5518261f3cda243b0f165412161bd0f743c640c22cc621cd69f4",
+      "bytes": 95073
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_021.json": {
+      "sha256": "3c800a94b5ed69bc835e439ae8b03f365e5e78b872861496b4f8eac3252935c4",
+      "bytes": 110318
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_022.json": {
+      "sha256": "ad36afc73e0e005cd52bc09deaabdc7c292b5dd928f25e11a5c1b2d84736a823",
+      "bytes": 103804
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_023.json": {
+      "sha256": "478f1097ea1383826d60b40dead4ae53f1adaa2c8a33484508ee740f4e2a68d8",
+      "bytes": 93993
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_024.json": {
+      "sha256": "dd2193610b59d4d0cba1a8aa7705ee29899ddb843bd6b20110140ac2b9646319",
+      "bytes": 90568
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_025.json": {
+      "sha256": "ece5ba89c8d51ecb1180f063b2cb54a519aadc8a78641ede76c0ef6d6cab1494",
+      "bytes": 92182
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_026.json": {
+      "sha256": "db486297ce99772474384b193f03d5d9eb8ba2435ec24fd81baa12b65215b61c",
+      "bytes": 92688
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_027.json": {
+      "sha256": "2132e2c6a061190a21ef84a2d0ffd493dac74bc3cd7b0aeab00a597547b69803",
+      "bytes": 86102
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_028.json": {
+      "sha256": "bd12a74faf44d73ad19b5d6cb769bc9e646fca568f3a3f85e3625e7443ce886a",
+      "bytes": 88419
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_029.json": {
+      "sha256": "6fc667b19b0f8c40394d7109acda875ccd6528dca2d7816c611123522ab82ef6",
+      "bytes": 82597
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_030.json": {
+      "sha256": "654b864b42fed46c88d0d37fae1f9fa7f9cf4df792970a549a86234766c20d0a",
+      "bytes": 133735
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_031.json": {
+      "sha256": "81b67940832313af11deba850849d5ef35fb50f2b84aae88e6e497564c672087",
+      "bytes": 86157
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_032.json": {
+      "sha256": "051bee506b0a66fabaee7693c0abaa179b34b0942408fcf7f0c6735f11e91081",
+      "bytes": 72639
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_033.json": {
+      "sha256": "3049094186172b8899ffcbeff26f4e2cde6a6b5c1da8fba7b593b3c0ec0a45b9",
+      "bytes": 99396
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_034.json": {
+      "sha256": "76ee2d6eb667a55b12f326216ed7c3847186cdb325155687918886f88a3a7296",
+      "bytes": 81585
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_035.json": {
+      "sha256": "f82958662ba0308dbc5008aad3f1910e284e1776bf256776b66a40821fcb1399",
+      "bytes": 88259
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_036.json": {
+      "sha256": "e81d72cdb167f30b3dff68d1310560452821eea254f76e018f773de2ae2a1386",
+      "bytes": 83822
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_037.json": {
+      "sha256": "b27d6cbb4e85cf5d9e1655935e85949e394f8b07c00144d28043cd196ee6bc26",
+      "bytes": 67199
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_038.json": {
+      "sha256": "c83d960d757144a1c00f56d22a6ec459b12599e3899ed715dda0fe9a19d5f2d2",
+      "bytes": 78495
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_039.json": {
+      "sha256": "e8668dabaa76be0b3ea2eff8bd92bbf0bc496e2951c825f6cec2e0820404c77c",
+      "bytes": 110394
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_040.json": {
+      "sha256": "36d83e4f32ad184586cf5297990a6f813794f7722fb17c01b773938abc9158e1",
+      "bytes": 100447
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_041.json": {
+      "sha256": "58aaba10ade83f749c89d46ea02705909225a3bd7e4d40c078ef845cc7be092b",
+      "bytes": 82642
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_042.json": {
+      "sha256": "02dbc19ac0f1cf91ff39ab68fe5c1d16cef5988c4d6baa3dbddc0e6eeb271f3f",
+      "bytes": 98258
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_043.json": {
+      "sha256": "68fbf2d51736b2d076c76e0b81fcaf1101b6192c344c4a1a709c62163986ca4c",
+      "bytes": 80540
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_044.json": {
+      "sha256": "bb35a23d48f269340b90df20cdf486f6ac620da32dcf9eb803af9ecefde7da13",
+      "bytes": 79324
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_045.json": {
+      "sha256": "ca06e27d77a2c6ceae73c459eb78ce691025f0426d337abbc1df2f75a6fb2ed2",
+      "bytes": 98391
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_046.json": {
+      "sha256": "69b7b834e7d51aea331d0a2ca8aeaaaf0ce02c74b92fb3270393059f84230e00",
+      "bytes": 93849
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_047.json": {
+      "sha256": "87f893bdcd4bacaec280982cd24d384ee5c9823f265e0c5c0794a11bdcd594c4",
+      "bytes": 120351
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_048.json": {
+      "sha256": "df99473b5623727389b97af15535e35bde88277d7f823ef5284e9bc3bd48e57e",
+      "bytes": 80552
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_049.json": {
+      "sha256": "69172425b08e678a85f734bca77ca8f73451ec57ba3ca08141e517a887a0b491",
+      "bytes": 109858
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_000.json": {
+      "sha256": "12d63ac7c0d4342b4a6ae58a2a1ecb953def9f85c0a5e3ddeb17d39776306c37",
+      "bytes": 72206
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_001.json": {
+      "sha256": "013c15d8dcc1b294916dc48da6357fb8705784216ed7f99315fa8f6aec5c41b1",
+      "bytes": 72566
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_002.json": {
+      "sha256": "2efd5975b4122422c190abcfc9f50d58845aff07b68c75019836b52b98f5e442",
+      "bytes": 72771
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_003.json": {
+      "sha256": "2366fbcdc1ced7deb028f09071215b1b3eb7eefb854f40fde88931fc9dc37160",
+      "bytes": 72820
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_004.json": {
+      "sha256": "0e10d51f99bd892ff665daae0c79633c656b2ae43bce043fb60116e185b0ae54",
+      "bytes": 72933
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_005.json": {
+      "sha256": "653171694280ce55b5c65568ba7def04791d7ea0ae79c5c3708071ce00b60d65",
+      "bytes": 72956
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_006.json": {
+      "sha256": "37260e8b9914d339eba0abac52217de7062440e15637ed60d14a3576fd137f32",
+      "bytes": 72763
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_007.json": {
+      "sha256": "f545a5f65675b63fce971b4b6591af45fa153a8af803597e139c40506635d9f8",
+      "bytes": 72336
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_008.json": {
+      "sha256": "5b35556b928f35b48de1d8cead435c69589aa87fcf139a01ebdb81132452a756",
+      "bytes": 72742
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_009.json": {
+      "sha256": "cefe0e9ea2f91d8478d74ff77531a2d34124fa3b1deaa7eeb8a51957a60bc2e3",
+      "bytes": 73014
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_010.json": {
+      "sha256": "58c70701b23dd4ceeac13d74d574c92d66b0892d6a4d283e3cf3f8da7acc1561",
+      "bytes": 72477
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_011.json": {
+      "sha256": "44443785409fe47c88ca052243f7bff2fcae4936e162f94f3a236365356dbfdc",
+      "bytes": 73160
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_012.json": {
+      "sha256": "d31f90c82de2c3691bca6f51bb7c9288f7a0fcaf80d6ba9752c86d42c36b1a3d",
+      "bytes": 72767
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_013.json": {
+      "sha256": "fdbbfc64259a79078dc2dbb37055091fad3104d3c5d3972f8df508bc3317836e",
+      "bytes": 72497
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_014.json": {
+      "sha256": "bbdcda3bb0d643a5663dcdf79133df67be321d9d6d537bd07ec8fc857c876dda",
+      "bytes": 72783
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_015.json": {
+      "sha256": "ffc993a0f6a7d3fb7f5c1174e5c3c5f790e17ede9042c8701b033c1b1c531dd9",
+      "bytes": 72766
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_016.json": {
+      "sha256": "773aaedb7cb1234073a1587f49bbf347bcc55d95246f3c65e61bba8be098b2fb",
+      "bytes": 72814
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_017.json": {
+      "sha256": "bb3aaf5c6cb974454c6eac0e9363f15cef23c93dcb70749f8449a6a4f2824bbc",
+      "bytes": 72951
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_018.json": {
+      "sha256": "b47c8dbff11cc1272c978748fd1a08cee33bca4db7421dd079cc59ebaeb12502",
+      "bytes": 72654
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_019.json": {
+      "sha256": "034a13080c5ad32afe42e6390840d82485e1c15dd5062f328262850bacfcc028",
+      "bytes": 72547
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_020.json": {
+      "sha256": "44a4be143da7b1b758ad3c7e7393aaab63cd007977838227bd9896119c1ee417",
+      "bytes": 72742
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_021.json": {
+      "sha256": "62d2f338e5b14d10de7ba95e46edfc36fabe94fd12f955a0a2331636ac727dcc",
+      "bytes": 73088
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_022.json": {
+      "sha256": "bb8915067713321edeb1bbc1d3db512f7e070015927853e6b55bc8132ccf94a0",
+      "bytes": 72975
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_023.json": {
+      "sha256": "8e3eca5ebe3309176c40450806a8be875994dee2a54ddd7d10e8729a80b8e6ed",
+      "bytes": 72711
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_024.json": {
+      "sha256": "2a40942d5ae283288b9872b613d9d5c09c6c81b410cb7feabb226975f6d5ca7b",
+      "bytes": 72580
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_025.json": {
+      "sha256": "8aab0bbc94d41073a615c95f9c933127ea6656396794db7d0c1201cba5f0f457",
+      "bytes": 72752
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_026.json": {
+      "sha256": "524c001478fb8cc147c58c671983cf6b00fd88ccd3001ec1d96d56a6c9a6a570",
+      "bytes": 72660
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_027.json": {
+      "sha256": "31becc46fd94b71ad2827be1e572bad2f2fd34f7c6c22b4025da781d9b599092",
+      "bytes": 72652
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_028.json": {
+      "sha256": "6279560cbde36e0999fc1d415a0b91cca60e04a163cb73068d51ac52b49d72a5",
+      "bytes": 72723
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_029.json": {
+      "sha256": "85dcff423bf33dc7426703fc3ff9b1493c09df99cd899bdbc291f74c3eafd35b",
+      "bytes": 72389
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_030.json": {
+      "sha256": "ca055f42548b74af1e425b82e1adcee6315ba4579d577c79a9d304a58e24b3a9",
+      "bytes": 85180
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_031.json": {
+      "sha256": "eb3440a2c6f4ba6a1449d0790542de35c936b66e1cb34780880f6da48e602132",
+      "bytes": 72505
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_032.json": {
+      "sha256": "91c0900743f5cfedf9c9e1534128777d316b284059acad45f63e585a18dc85cc",
+      "bytes": 71919
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_033.json": {
+      "sha256": "3c66d7c10141293f6f8c4b6ab0970996c059714783b2f0cb0afc71f2c83df811",
+      "bytes": 72916
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_034.json": {
+      "sha256": "3f673dfc18c1b2617313f19c62cd7213bedf8a85071ab1ee8a4f73a7085bd7d5",
+      "bytes": 72303
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_035.json": {
+      "sha256": "b28193d36bccebb0e2091c14b5cbed36b19f2d537bc5415eebd761248d5b5f76",
+      "bytes": 72543
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_036.json": {
+      "sha256": "25996727e7745e789da6cecb0a81e8af471d75a75482ea62cbada7be9a46b022",
+      "bytes": 72457
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_037.json": {
+      "sha256": "d3513ea45995db61171e917a96442d4515b491098e1b6c501bc48cedf197decc",
+      "bytes": 71987
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_038.json": {
+      "sha256": "114eba21e19291e710d27dea416face4c45a472cf7e455dbccdef47adc693849",
+      "bytes": 72446
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_039.json": {
+      "sha256": "f3ae8db877d7de1bfe3d80cc80c58d2fbd3755635bfc5c4513b29e01fa51bdb8",
+      "bytes": 73156
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_040.json": {
+      "sha256": "4c596666b2b776c287110f42978a56eb2638d9e356672cc23f413fb7fd43c6c3",
+      "bytes": 72954
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_041.json": {
+      "sha256": "81b6a1c1315399aeaf624203e752a7c3c7fcbe33b79e2e5e56e0f00936db930d",
+      "bytes": 72394
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_042.json": {
+      "sha256": "f6703739b14b39e06ec2c07747c41fbb2e2be575533e25b8ec5d7de095a8099c",
+      "bytes": 72922
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_043.json": {
+      "sha256": "0882a80c91719d29d54ea104e357c4a0ebb6ee23e7a4bdda20da9f2481180833",
+      "bytes": 72504
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_044.json": {
+      "sha256": "ce3c6878273e7b2d9deb30306ae8de81258e3ceabbace2a724beea2eb87bcd7d",
+      "bytes": 72417
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_045.json": {
+      "sha256": "15f720e4f46a3e7c9cde0e21208e1cddda758d8fd3d59bf716fd2de6574175b4",
+      "bytes": 72869
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_046.json": {
+      "sha256": "66a5096aa7c948cccc8dd86ebce165c9969f8e99115f5f2a39197dd7be7af017",
+      "bytes": 72835
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_047.json": {
+      "sha256": "011b0dc0ab0cd5f7840ba3143ab523ea0aa2d4e2cc1cd089d09e4e38d23d2355",
+      "bytes": 75542
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_048.json": {
+      "sha256": "7d3670dea96b3a642c995da10b9254d605c2727e55c85798aa2c2d58cbe60955",
+      "bytes": 72425
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_049.json": {
+      "sha256": "55531e0da4bd8311122eb6ac01589ba2c701f3b781f303c809f1b186533d4cb4",
+      "bytes": 73256
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_000.json": {
+      "sha256": "12d81582d6bd6c0aea383ca9c25de9325a68a1788878275964ecaad3a2bbe6bf",
+      "bytes": 72867
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_001.json": {
+      "sha256": "2ad7e2f9d7ec20c0586660ad37f7986adc088662268e5c055d13e9666a9a51ec",
+      "bytes": 87112
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_002.json": {
+      "sha256": "8c3be8ee05848abbd467c004b6aaa7fed6637ed014ec6df95e350bca72058579",
+      "bytes": 94343
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_003.json": {
+      "sha256": "5ab27efa47654ff025877b325977fe4a6665e2f5f0bd405a02e4b1d87fa30842",
+      "bytes": 95515
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_004.json": {
+      "sha256": "4b6f68c12bae649e84a93247f3318bc665bbc1e83eee3e59738ae5103bb9f5d0",
+      "bytes": 99429
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_005.json": {
+      "sha256": "70e17b0b08488b2ca6fef53bba4de36ab30d20b26446fd6aac3b29e3da0e3a4c",
+      "bytes": 98394
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_006.json": {
+      "sha256": "ab5928f601db5c92e62492fbfde6f70a012b30ffcdb787fff4732c2f2268edab",
+      "bytes": 94351
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_007.json": {
+      "sha256": "6c5f2e469837e45e3a724ed7e57c3c1e924a4551c6cd753eb5a32c711807356b",
+      "bytes": 78300
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_008.json": {
+      "sha256": "1ae4ccc742b51c071152a306501b729368242fd61f45106791e4150652655dd8",
+      "bytes": 91142
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_009.json": {
+      "sha256": "45c77caae4909c38262eabb7c91df712fe41e86ca664be626f49687a73eebf01",
+      "bytes": 103902
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_010.json": {
+      "sha256": "1e0f37a7990c208104558a89d9c4e92a5e36bd11cba36406a965a464ca368f03",
+      "bytes": 80506
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_011.json": {
+      "sha256": "085006c5faf2645571e091e82085bd2b0d82b07860493e136a435a6988fecbd3",
+      "bytes": 103925
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_012.json": {
+      "sha256": "004578a6c79400ebff4f31fbdf6d985140edae08aaf2f4cb2bd9b5bac104d221",
+      "bytes": 90661
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_013.json": {
+      "sha256": "582269ede7a72b50cac93a2dc657c4daac4b68998407f204f4ad59e9c1c0a650",
+      "bytes": 88736
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_014.json": {
+      "sha256": "f7e9e469e39b09a1cbd0a29d8a8a6ca8f0cf114a40793ad80d7ffe851da96c47",
+      "bytes": 97704
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_015.json": {
+      "sha256": "c154b139c5d9ff68db60619a7cef6bc161dc1a17270bf1659a3f85d964fdab7b",
+      "bytes": 96129
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_016.json": {
+      "sha256": "334aa4a9a9f88b6620913fdf3533076e54c11f6540867583dbca16238e72ef26",
+      "bytes": 93304
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_017.json": {
+      "sha256": "121e6baed6d9afb32dff9e3a78f0247cf0c72aa5463bce8fb3d9c7c57472db27",
+      "bytes": 101068
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_018.json": {
+      "sha256": "4d1ff42d0baa7f72aaaa90ed9792dc25cef7771e2638e9ee47ccdadd297f9d2e",
+      "bytes": 92741
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_019.json": {
+      "sha256": "1c9420dfcf77837c03041835600f54b47a4756ca058caf1d2f004c21c5bbd2eb",
+      "bytes": 106707
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_020.json": {
+      "sha256": "1d4c80895925a483183e18ba3bf68c5cfd895a807a2e151fd6c448bec6e3d2bd",
+      "bytes": 93462
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_021.json": {
+      "sha256": "9f311df61da2d548e26ac5a0d8ce5753fd8204465fc681e065d8317b3f2df44b",
+      "bytes": 105089
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_022.json": {
+      "sha256": "a3dedeb829c3b160e1c5ca9f2ada732711c9e4688eb0779f5f31d033b77af460",
+      "bytes": 104951
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_023.json": {
+      "sha256": "719ed2816090e8d776aa29434f1ece0f83a85051b1100925e1edc732c8eee8c9",
+      "bytes": 94422
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_024.json": {
+      "sha256": "774ad0bb514ae542640bc8ad8355adcfa343bf79023ca124dbb09e554fc1a5b0",
+      "bytes": 89987
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_025.json": {
+      "sha256": "2055f50121a9ac5ebb5d01a7e360e687fe652fea68147ed05159eb7dd19f0fd5",
+      "bytes": 92814
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_026.json": {
+      "sha256": "01f99bbf36a27405f99a1bc05cf36aaa54e74e86daceb1453b4be4a346a5bb91",
+      "bytes": 91688
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_027.json": {
+      "sha256": "780ab4e5bca00bbe7bfcd9cbb018a262fc2858bea092e50b0776aa58808edc85",
+      "bytes": 87740
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_028.json": {
+      "sha256": "e3ed416108d9fe52fe6b2683a41ae10bc9931ee9f1672d2f86f2cf2fff60749a",
+      "bytes": 88430
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_029.json": {
+      "sha256": "2f600773b7f1c2c0b5c87b7ba3ef72cf3b2192e2267b5de271db0367e21a897a",
+      "bytes": 80604
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_030.json": {
+      "sha256": "81230070c70620d1e5de81d3e9119f464938f7fddddfe70afdbccb402b20162c",
+      "bytes": 132706
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_031.json": {
+      "sha256": "366c09463686b78dd4f53a6639bb4afcf35a06f2b5054d8c893308ae6b350e1f",
+      "bytes": 83942
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_032.json": {
+      "sha256": "db5c1c04f7cde3d3e2b57a7d12f02add8fbec162219e82c5b1930b69f0fe9117",
+      "bytes": 71059
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_033.json": {
+      "sha256": "f37c8fc79a986fadf539d000e6176387cbec87b3a5697fbb0e85ec13697bfb5f",
+      "bytes": 97342
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_034.json": {
+      "sha256": "e7c9775f26ed2148fb28a46deaa61b3336bb8cc3d6595137b4e2dded16470524",
+      "bytes": 78827
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_035.json": {
+      "sha256": "30b98f3c9a1b550029f97eed2ada239968174654a1c055589fc2c2a046481569",
+      "bytes": 85034
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_036.json": {
+      "sha256": "3a1cac05e5176cbee53c8c437d5fd200abf2f5f03f0fbc563c7a65e5730f88d3",
+      "bytes": 81754
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_037.json": {
+      "sha256": "015396e9d9fe647f301febadf14559f38967923b2127ea9469912290068c67ed",
+      "bytes": 64008
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_038.json": {
+      "sha256": "6fbc298ac512a5e4a51bba7a7c0567f522deca68a9aa5166e49be5b8e728e5af",
+      "bytes": 78577
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_039.json": {
+      "sha256": "730d68d729feeb6b98617a9e5f52b881da7e7b03ca28b8733b22b1a5c0545b71",
+      "bytes": 107718
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_040.json": {
+      "sha256": "1d3bdf05d4e67cada08cc21bab2dd18dca46e411032891027f70a756a83403bb",
+      "bytes": 98334
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_041.json": {
+      "sha256": "5eb8303b48988565f73b3292c5ecf6ddd2cd6d0bfa58ca835141767b1f8f07db",
+      "bytes": 82757
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_042.json": {
+      "sha256": "563de41437f0d74cfedf2bb4edb4223af120468948df54603732d3dd23517bfa",
+      "bytes": 97263
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_043.json": {
+      "sha256": "24a1f8b8bd25971ef6d82af3fc17953ad7d7103576b8c57849142c2a78423f4e",
+      "bytes": 78499
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_044.json": {
+      "sha256": "ce60785bf0fab83788f266214ff35a9b272e153db37eaa7bdb1b1cefbf5569ef",
+      "bytes": 80494
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_045.json": {
+      "sha256": "2821476e9583d38e158863e301b4174d72f828adcac9e23b64654262f30ff20d",
+      "bytes": 96693
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_046.json": {
+      "sha256": "6807284e441dbb663729a55dad14811c73037d8e9557c11e611cc1e968b72d2a",
+      "bytes": 92824
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_047.json": {
+      "sha256": "7b460a5ebaeb913c955e44eed0e9459b7079dba62337a4cd49fd3c1e6f61066b",
+      "bytes": 116071
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_048.json": {
+      "sha256": "fa03e3507110c0e7244c9f4325ab01679cb5227134b776160c0fd0dafca341c8",
+      "bytes": 79549
+    },
+    "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_049.json": {
+      "sha256": "2e16374e7f59df6d56593d0bebfe192f6133aff947d41a8c4955060b3f642c62",
+      "bytes": 110593
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/training_log.csv": {
+      "sha256": "e89cd2cc659c366fdac61dedc2a50694ad947ca9029fa87ea23ace2ca4aaa98b",
+      "bytes": 124650
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/outer_rounds.csv": {
+      "sha256": "8d5e4c812ec16a114e10275b50421a2a19eac2708c32e5c11274ed38c0e02231",
+      "bytes": 220
+    },
+    "outputs/experiments/current/full_rl/support/adopted_A/base/results/policy_selection.json": {
+      "sha256": "ab27d74d3c7a9bdf9587453995916e761eecab1ba2ce135ef90db58ac6f57498",
+      "bytes": 463
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/training_plot_audit.json": {
+      "sha256": "5d8848e7ce4392700ce8e54d6bb1ee2c2ff4df9dff845b487b7352564fb0e982",
+      "bytes": 2520
+    },
+    "outputs/experiments/current/full_rl/support/adopted_A/base/log/episode_rewards.json": {
+      "sha256": "663095b7c4799f3577c2e7a42e8b9f75dff1773ae898decbf89cba1b428a4325",
+      "bytes": 7165235
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/heldout_action_pairs.csv": {
+      "sha256": "b9507b280c95f03c4b4ea7de90550fb59a44e90520d5bacc2db463ad5fc1839e",
+      "bytes": 896861
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/topx_pair_state_accuracy.csv": {
+      "sha256": "7f102ce1cfebe9045b9400fc36769af317f6b100d9e0f5019d68e88eed31e893",
+      "bytes": 62492
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/topx_pair_summary.csv": {
+      "sha256": "4c3f26d650daec854e038b5ac6d5fce301bd7bc577e5abe60fd8118972d01eaf",
+      "bytes": 2085
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/action_trend_lines.json": {
+      "sha256": "2c1281e4a931a7313fa94152c0effc165477615f1d8337e09861fae8bdd8dc3a",
+      "bytes": 452
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/action_plot_audit.json": {
+      "sha256": "580e91a6fd713986877c75fb1b3e08be1292d12acc743c2644a6af55da209667",
+      "bytes": 21190
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/recovery_mechanism_means.csv": {
+      "sha256": "06253b1d85797d5aa798c75b9e07532b65aaeb2f5110c7b0dd6c30681e45a6b9",
+      "bytes": 17190
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/recovery_mechanism_percentiles.csv": {
+      "sha256": "d64677038ecafde4d7306dcddd648958cd4e1ed37070becc023c7fd8177417e9",
+      "bytes": 19404
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/recovery_mechanism_scenarios.csv": {
+      "sha256": "52145f1545261f3df85116014b27278f609c487e4025c634e6eb999949d03ed5",
+      "bytes": 876082
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/recovery_trajectory_audit.json": {
+      "sha256": "50fbb26dc20522ae48d705451ff393dcbdce67bb2684b50d167f85be771f2181",
+      "bytes": 4272
+    },
+    "outputs/deliverable/tables/1/scenario_cumulative_losses.csv": {
+      "sha256": "f07cf65d43c3f74848c8f766b9d99101ccfe2fa4d32dfc5d857582dbb4121699",
+      "bytes": 20538
+    },
+    "outputs/deliverable/tables/1/summary.csv": {
+      "sha256": "97540ce2d96944bac524b363977b4228da36d799a980e9a491ca368a28c4b72f",
+      "bytes": 1359
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/baseline_comparison_audit.json": {
+      "sha256": "bacd749ee0b8d56921e080a173b7ac54aac76cbb734f8ccd1463c2d5e49b40fd",
+      "bytes": 191327
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/baseline_system_loss_scenarios.csv": {
+      "sha256": "14ac25db3d92e69dd85722c2919750f90c4b91ad055cc97450c645a126819620",
+      "bytes": 1141526
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/topology_comparison/selected_points.csv": {
+      "sha256": "d37532fc96382738dbad1e2f18916d2b96b6a210c7ffbeec653099d348467597",
+      "bytes": 20354
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/topology_comparison/excluded_scenarios.csv": {
+      "sha256": "498eb19253bd5ab37c2112e7316607671ffd23156f06283ff29362426848c493",
+      "bytes": 24545
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/topology_comparison/trend_band.csv": {
+      "sha256": "2f6ea6d491193a8f64825fe881f85903fe50cd9f9e1d8ec24709cd8eb111187b",
+      "bytes": 15002
+    },
+    "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/topology_comparison/statistics.json": {
+      "sha256": "84b348390316757599de4ab9f440769e59005203a8bb84e97b8fa0f6deb0090e",
+      "bytes": 1118
+    },
+    "outputs/archive/figure_sources_20261220/3-decision_mechanisms/support/two_panel_probability/congestion_summary.csv": {
+      "sha256": "aa2784218af7c28a157aeb52c0341ce41836ceadf9ead2f83edfb2c2476ae0b8",
+      "bytes": 3432
+    },
+    "outputs/archive/figure_sources_20261220/3-decision_mechanisms/support/two_panel_probability/history_summary.csv": {
+      "sha256": "d28ec182f3b845c902cdd7fda4c799c37d02abcde2faabc6e758bee21910e74b",
+      "bytes": 2862
+    },
+    "outputs/archive/figure_sources_20261220/3-decision_mechanisms/support/two_panel_probability/provenance.json": {
+      "sha256": "758a52bd19f6154afb040f93aff4a08224f991fe0672603b3654c2c2ae472ef8",
+      "bytes": 766
+    },
+    "outputs/deliverable/tables/3/constant_beta_wald_inference.csv": {
+      "sha256": "925995433b4e41e8ce2ffa91e6f35a6e752934015d4a2d07d4aae1c70a1d5a1e",
+      "bytes": 1469
+    },
+    "outputs/deliverable/tables/2/sensitivity_scenario_losses.csv": {
+      "sha256": "0961af9d070e3e4423d4b1254b67d435ba73f4ca844cd7c75ff1b8242975db80",
+      "bytes": 352412
+    },
+    "outputs/deliverable/tables/2/sensitivity_summary.csv": {
+      "sha256": "b4a011465ed29191008d67c13e7c6f1ffc08f98f376ae00768c910821222f25d",
+      "bytes": 20907
+    },
+    "outputs/maintenance/core_results_delivery/package_readme.md": {
+      "sha256": "14d992830ab1dae977833cdd34a0de47b49a2f1751cc22082e17742c276a1f8e",
+      "bytes": 9317
+    }
+  },
+  "files": {
+    "1/road_network.csv": {
+      "sha256": "12c58fbb69bce5ed24c2e9d73ecd043d7f2f254b077b99ed11ae398bf35ab4a2",
+      "bytes": 1762,
+      "sources": [
+        "data/siouxfalls_toy/network/edges.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 38
+    },
+    "1/lower_congestion_case.json": {
+      "sha256": "12e240cf366da3aad59f9dd31b08fcc1c54efa184df7f2f62165727a059b6748",
+      "bytes": 803567,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_flow.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "1/higher_congestion_case.json": {
+      "sha256": "89941d9214ea373689b7a193ab99e919daf0ba11c5de4042b1111a10b5260b86",
+      "bytes": 797609,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_congestion.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "1/displayed_panels.csv": {
+      "sha256": "9252abfaeffce0a8438e9527e1a1050d0516f380a4f8d430b18f30599793d73e",
+      "bytes": 556,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_flow.json",
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_congestion.json",
+        "data/siouxfalls_toy/network/edges.csv",
+        "src/analysis/render_behavior_cases.py"
+      ],
+      "operation": "Same action a and post-completion maximum-difference day as render_behavior_cases.select; speed is flow-weighted",
+      "rows": 4
+    },
+    "1/displayed_road_values.csv": {
+      "sha256": "9842cf443b5bd866e407c1cefce74f000029378fdf3c22f9bc382d706e5360b8",
+      "bytes": 12453,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_flow.json",
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_congestion.json",
+        "data/siouxfalls_toy/network/edges.csv",
+        "src/analysis/render_behavior_cases.py"
+      ],
+      "operation": "Aggregate the two directed links of each displayed undirected road; no simulation",
+      "rows": 152
+    },
+    "1/case_daily_totals.csv": {
+      "sha256": "4d4415b7a5a1f968e3f7d0baaba69315f721b3db42a23b63f5fe346ccdbbf38a",
+      "bytes": 25864,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_flow.json",
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/static_networks/additional_congestion.json",
+        "data/siouxfalls_toy/network/edges.csv",
+        "src/analysis/render_behavior_cases.py"
+      ],
+      "operation": "Extract demand and flow-weighted link metrics from cached action-a trajectories",
+      "rows": 244
+    },
+    "2/sankey.csv": {
+      "sha256": "102e94f20a6af3867b016b9afd2e27837db363cce3b2dfdf0be78914b9b427f8",
+      "bytes": 278,
+      "sources": [
+        "outputs/experiments/current/behavior_ranking/returned/result/report/sankey.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 30
+    },
+    "2/decision_cost.csv": {
+      "sha256": "817ab670e2d8cdab6b064c65915445fbfc16c15c5a89a6a4991887c1181fa357",
+      "bytes": 31588,
+      "sources": [
+        "outputs/experiments/current/behavior_ranking/returned/result/report/decision_cost.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 467
+    },
+    "2/state_results.json": {
+      "sha256": "a9cc921ffee6ce25e0c16b9e52f73139ed14e02ba45f30378366938792d708e5",
+      "bytes": 721854,
+      "sources": [
+        "outputs/experiments/current/behavior_ranking/returned/result/report/state_results.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "2/summary.json": {
+      "sha256": "449947f6c58e801180ba3c5f6cb623ba4ca4fcd7a3b5897660f5bbf7a4c7c9cc",
+      "bytes": 4282,
+      "sources": [
+        "outputs/experiments/current/behavior_ranking/returned/result/report/summary.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "2/excluded.json": {
+      "sha256": "f1ebc84200f09c80f71aea6af9d1ca996360bb09ddf0cc8b87ddabb549e8b7c3",
+      "bytes": 2289,
+      "sources": [
+        "outputs/experiments/current/behavior_ranking/returned/result/report/excluded.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "2/figure_statistics.json": {
+      "sha256": "5748b3738ae1bd067d5f22b4a70d904fe5db4d622c7e699a85215d2da00c77d5",
+      "bytes": 3233,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/ranking_figure_audit.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "3/comparison_metadata.json": {
+      "sha256": "544cbdf3e8a7f01705447daf8a2086b9ebb43e795c140a4cb0f959461fb6638c",
+      "bytes": 3253,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/comparison_round4_both_environments.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "3/scenario_losses.csv": {
+      "sha256": "36d51bb278d1e4e5fc3a9b7593b1b512ac8487b32842949cc44ecb68c5ac35c6",
+      "bytes": 43476,
+      "sources": [
+        "outputs/experiments/current/behavior_evidence/figure_registry.json",
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/comparison_round4_both_environments.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_000.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_001.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_002.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_003.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_004.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_005.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_006.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_007.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_008.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_009.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_010.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_011.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_012.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_013.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_014.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_015.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_016.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_017.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_018.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_019.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_020.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_021.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_022.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_023.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_024.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_025.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_026.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_027.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_028.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_029.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_030.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_031.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_032.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_033.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_034.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_035.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_036.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_037.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_038.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_039.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_040.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_041.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_042.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_043.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_044.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_045.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_046.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_047.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_048.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/static/matched/test_049.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/inputs/existing_full/static/test_results.csv",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_000.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_001.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_002.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_003.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_004.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_005.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_006.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_007.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_008.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_009.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_010.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_011.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_012.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_013.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_014.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_015.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_016.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_017.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_018.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_019.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_020.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_021.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_022.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_023.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_024.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_025.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_026.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_027.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_028.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_029.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_030.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_031.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_032.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_033.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_034.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_035.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_036.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_037.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_038.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_039.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_040.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_041.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_042.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_043.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_044.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_045.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_046.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_047.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_048.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/dynamic/matched/test_049.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/inputs/existing_full/dynamic/test_results.csv",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_000.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_001.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_002.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_003.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_004.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_005.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_006.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_007.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_008.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_009.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_010.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_011.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_012.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_013.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_014.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_015.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_016.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_017.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_018.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_019.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_020.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_021.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_022.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_023.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_024.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_025.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_026.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_027.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_028.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_029.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_030.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_031.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_032.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_033.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_034.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_035.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_036.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_037.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_038.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_039.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_040.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_041.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_042.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_043.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_044.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_045.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_046.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_047.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_048.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/evaluation/ga/matched/test_049.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_000.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_001.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_002.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_003.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_004.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_005.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_006.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_007.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_008.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_009.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_010.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_011.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_012.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_013.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_014.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_015.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_016.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_017.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_018.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_019.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_020.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_021.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_022.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_023.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_024.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_025.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_026.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_027.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_028.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_029.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_030.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_031.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_032.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_033.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_034.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_035.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_036.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_037.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_038.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_039.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_040.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_041.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_042.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_043.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_044.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_045.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_046.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_047.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_048.json",
+        "outputs/experiments/current/behavior_evidence/frozen/reused_ga_response/test_049.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_000.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_001.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_002.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_003.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_004.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_005.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_006.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_007.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_008.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_009.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_010.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_011.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_012.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_013.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_014.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_015.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_016.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_017.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_018.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_019.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_020.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_021.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_022.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_023.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_024.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_025.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_026.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_027.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_028.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_029.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_030.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_031.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_032.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_033.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_034.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_035.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_036.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_037.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_038.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_039.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_040.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_041.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_042.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_043.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_044.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_045.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_046.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_047.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_048.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_user_stop/result/user_stop_matched/rl/test_049.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_000.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_001.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_002.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_003.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_004.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_005.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_006.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_007.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_008.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_009.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_010.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_011.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_012.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_013.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_014.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_015.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_016.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_017.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_018.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_019.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_020.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_021.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_022.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_023.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_024.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_025.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_026.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_027.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_028.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_029.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_030.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_031.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_032.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_033.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_034.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_035.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_036.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_037.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_038.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_039.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_040.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_041.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_042.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_043.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_044.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_045.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_046.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_047.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_048.json",
+        "outputs/experiments/current/behavior_evidence/frozen/policy/returned_round4_full/result/round4_full_evaluation/rl/test_049.json"
+      ],
+      "operation": "Extract original result totals; retain all eight method/environment groups; no fitting",
+      "rows": 400
+    },
+    "3/method_environment_summary.csv": {
+      "sha256": "24a97012bc3751eca87e241972cc7c7a9d1f4fe0ab5c64bcb58f823094d42d68",
+      "bytes": 1065,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/1-behavior_effects/support/comparison_round4_both_environments.json"
+      ],
+      "operation": "Flatten the eight stored summary groups without recomputing their values",
+      "rows": 8
+    },
+    "4/training_log.csv": {
+      "sha256": "e89cd2cc659c366fdac61dedc2a50694ad947ca9029fa87ea23ace2ca4aaa98b",
+      "bytes": 124650,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/training_log.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 426
+    },
+    "4/outer_rounds.csv": {
+      "sha256": "8d5e4c812ec16a114e10275b50421a2a19eac2708c32e5c11274ed38c0e02231",
+      "bytes": 220,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/outer_rounds.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 9
+    },
+    "4/base_model_selection.json": {
+      "sha256": "ab27d74d3c7a9bdf9587453995916e761eecab1ba2ce135ef90db58ac6f57498",
+      "bytes": 463,
+      "sources": [
+        "outputs/experiments/current/full_rl/support/adopted_A/base/results/policy_selection.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "4/training_metadata.json": {
+      "sha256": "5d8848e7ce4392700ce8e54d6bb1ee2c2ff4df9dff845b487b7352564fb0e982",
+      "bytes": 2520,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/training_plot_audit.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "4/training_world_observations.csv": {
+      "sha256": "e1269521916fdd912d3c17617183e6cf1320154d0ba4298761da22578f9ce1f3",
+      "bytes": 212959,
+      "sources": [
+        "outputs/experiments/current/full_rl/support/adopted_A/base/log/episode_rewards.json"
+      ],
+      "operation": "Extract per-world rewards and losses; retain every episode and all eight worlds; no action logs or weights",
+      "rows": 3408
+    },
+    "5/action_pair_values.csv": {
+      "sha256": "d86aa9b9a0dbea58cf5ab1b859554f04c4f4d2af91cc5fe151bb67a3b78a2db8",
+      "bytes": 405566,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/heldout_action_pairs.csv"
+      ],
+      "operation": "Keep rounds 0, 1, 2 and 3 shown in the paper; preserve each retained CSV field verbatim",
+      "rows": 4552
+    },
+    "5/scenario_ranking_accuracy.csv": {
+      "sha256": "1e095b0a26bbc5bbe543d3ebcd9d9785b2b790b6986fe2ff36d8b1661f386724",
+      "bytes": 28865,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/topx_pair_state_accuracy.csv"
+      ],
+      "operation": "Keep rounds 0, 1, 2 and 3 shown in the paper; preserve each retained CSV field verbatim",
+      "rows": 600
+    },
+    "5/ranking_accuracy_summary.csv": {
+      "sha256": "d13f129956fce5a22b8f53f5c507754905902f142cfc09f514b2a4d956248d37",
+      "bytes": 987,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/topx_pair_summary.csv"
+      ],
+      "operation": "Keep rounds 0, 1, 2 and 3 shown in the paper; preserve each retained CSV field verbatim",
+      "rows": 12
+    },
+    "5/action_value_trend_lines.json": {
+      "sha256": "2c1281e4a931a7313fa94152c0effc165477615f1d8337e09861fae8bdd8dc3a",
+      "bytes": 452,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/action_trend_lines.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "5/action_analysis_metadata.json": {
+      "sha256": "580e91a6fd713986877c75fb1b3e08be1292d12acc743c2644a6af55da209667",
+      "bytes": 21190,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/action_plot_audit.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "6/recovery_means.csv": {
+      "sha256": "06253b1d85797d5aa798c75b9e07532b65aaeb2f5110c7b0dd6c30681e45a6b9",
+      "bytes": 17190,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/recovery_mechanism_means.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 118
+    },
+    "6/recovery_percentiles.csv": {
+      "sha256": "d64677038ecafde4d7306dcddd648958cd4e1ed37070becc023c7fd8177417e9",
+      "bytes": 19404,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/recovery_mechanism_percentiles.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 118
+    },
+    "6/scenario_recovery_trajectories.csv": {
+      "sha256": "52145f1545261f3df85116014b27278f609c487e4025c634e6eb999949d03ed5",
+      "bytes": 876082,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/recovery_mechanism_scenarios.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 5900
+    },
+    "6/recovery_metadata.json": {
+      "sha256": "50fbb26dc20522ae48d705451ff393dcbdce67bb2684b50d167f85be771f2181",
+      "bytes": 4272,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/recovery_trajectory_audit.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "7/scenario_cumulative_losses.csv": {
+      "sha256": "f07cf65d43c3f74848c8f766b9d99101ccfe2fa4d32dfc5d857582dbb4121699",
+      "bytes": 20538,
+      "sources": [
+        "outputs/deliverable/tables/1/scenario_cumulative_losses.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 250
+    },
+    "7/summary.csv": {
+      "sha256": "97540ce2d96944bac524b363977b4228da36d799a980e9a491ca368a28c4b72f",
+      "bytes": 1359,
+      "sources": [
+        "outputs/deliverable/tables/1/summary.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 5
+    },
+    "7/daily_loss_curves.csv": {
+      "sha256": "c4a2774b034be51ddf0cef7803fafd5ce344b6cc5a5244a0dd3928cd27ab12c5",
+      "bytes": 144566,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/baseline_comparison_audit.json"
+      ],
+      "operation": "Flatten all five methods' three stored daily curves; flag the two methods displayed in Fig. 9",
+      "rows": 1770
+    },
+    "7/scenario_daily_system_loss.csv": {
+      "sha256": "14ac25db3d92e69dd85722c2919750f90c4b91ad055cc97450c645a126819620",
+      "bytes": 1141526,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/source_data/baseline_system_loss_scenarios.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 29500
+    },
+    "7/comparison_metadata.json": {
+      "sha256": "b0deb32e4dfc7a4fecc5741915c6cc1505390afcc044ae19187fd7a8a494a08c",
+      "bytes": 14935,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/baseline_comparison_audit.json"
+      ],
+      "operation": "Keep original aggregation, weights and source provenance; daily curves exported separately"
+    },
+    "8/selected_points.csv": {
+      "sha256": "d37532fc96382738dbad1e2f18916d2b96b6a210c7ffbeec653099d348467597",
+      "bytes": 20354,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/topology_comparison/selected_points.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 361
+    },
+    "8/excluded_scenarios.csv": {
+      "sha256": "498eb19253bd5ab37c2112e7316607671ffd23156f06283ff29362426848c493",
+      "bytes": 24545,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/topology_comparison/excluded_scenarios.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 728
+    },
+    "8/trend_band.csv": {
+      "sha256": "2f6ea6d491193a8f64825fe881f85903fe50cd9f9e1d8ec24709cd8eb111187b",
+      "bytes": 15002,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/topology_comparison/trend_band.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 200
+    },
+    "8/statistics.json": {
+      "sha256": "84b348390316757599de4ab9f440769e59005203a8bb84e97b8fa0f6deb0090e",
+      "bytes": 1118,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/2-full_rl_performance/support/topology_comparison/statistics.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "9/congestion_preference.csv": {
+      "sha256": "aa2784218af7c28a157aeb52c0341ce41836ceadf9ead2f83edfb2c2476ae0b8",
+      "bytes": 3432,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/3-decision_mechanisms/support/two_panel_probability/congestion_summary.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 20
+    },
+    "9/unmet_demand_preference.csv": {
+      "sha256": "d28ec182f3b845c902cdd7fda4c799c37d02abcde2faabc6e758bee21910e74b",
+      "bytes": 2862,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/3-decision_mechanisms/support/two_panel_probability/history_summary.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 20
+    },
+    "9/probability_metadata.json": {
+      "sha256": "758a52bd19f6154afb040f93aff4a08224f991fe0672603b3654c2c2ae472ef8",
+      "bytes": 766,
+      "sources": [
+        "outputs/archive/figure_sources_20261220/3-decision_mechanisms/support/two_panel_probability/provenance.json"
+      ],
+      "operation": "Byte-for-byte copy"
+    },
+    "9/constant_beta_wald_inference.csv": {
+      "sha256": "925995433b4e41e8ce2ffa91e6f35a6e752934015d4a2d07d4aae1c70a1d5a1e",
+      "bytes": 1469,
+      "sources": [
+        "outputs/deliverable/tables/3/constant_beta_wald_inference.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 10
+    },
+    "table_2_sensitivity/sensitivity_scenario_losses.csv": {
+      "sha256": "0961af9d070e3e4423d4b1254b67d435ba73f4ca844cd7c75ff1b8242975db80",
+      "bytes": 352412,
+      "sources": [
+        "outputs/deliverable/tables/2/sensitivity_scenario_losses.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 2750
+    },
+    "table_2_sensitivity/sensitivity_summary.csv": {
+      "sha256": "b4a011465ed29191008d67c13e7c6f1ffc08f98f376ae00768c910821222f25d",
+      "bytes": 20907,
+      "sources": [
+        "outputs/deliverable/tables/2/sensitivity_summary.csv"
+      ],
+      "operation": "Byte-for-byte copy",
+      "rows": 165
+    },
+    "table_2_sensitivity/settings.csv": {
+      "sha256": "9e0beb082e6aea2258e4022ca68ac79f20ec683a1930f52ff70a1808f27a9461",
+      "bytes": 367,
+      "sources": [
+        "outputs/deliverable/tables/2/sensitivity_summary.csv"
+      ],
+      "operation": "Extract unique setting, parameter and value; reference has no single varied parameter",
+      "rows": 11
+    },
+    "table_2_sensitivity/table_comparison_values.csv": {
+      "sha256": "d33e875b3c24c6c21df8d6d70167956f10a55f5a55aee8da9981289f72868c90",
+      "bytes": 3541,
+      "sources": [
+        "outputs/deliverable/tables/2/sensitivity_summary.csv"
+      ],
+      "operation": "Compute Table 2's excess relative to endoRL, which uses a different denominator from the legacy reduction_percent column",
+      "rows": 55
+    },
+    "core_results.csv": {
+      "sha256": "9710b203076d13560353695d5bedc1ecc98cf19d561f5b1dcc79a19057f2b3ae",
+      "bytes": 7140,
+      "sources": [
+        "package:1/displayed_panels.csv",
+        "package:2/decision_cost.csv",
+        "package:2/figure_statistics.json",
+        "package:3/method_environment_summary.csv",
+        "package:4/base_model_selection.json",
+        "package:4/training_metadata.json",
+        "package:5/ranking_accuracy_summary.csv",
+        "package:6/recovery_means.csv",
+        "package:7/summary.csv",
+        "package:8/statistics.json",
+        "package:9/constant_beta_wald_inference.csv"
+      ],
+      "operation": "Selected exact headline statistics; population and unit retained for every row",
+      "rows": 56
+    },
+    "README.md": {
+      "sha256": "14d992830ab1dae977833cdd34a0de47b49a2f1751cc22082e17742c276a1f8e",
+      "bytes": 9317,
+      "sources": [
+        "outputs/maintenance/core_results_delivery/package_readme.md"
+      ],
+      "operation": "Byte-for-byte copy"
+    }
+  },
+  "scope": "Copies and deterministic extraction of preserved observations; no new experiments, training, fitting or paper edits"
+}

@@ -389,7 +389,7 @@ def preflight_checks():
     report = dict(simulator_fingerprint=simulator.fingerprint, held_out_test_used=False,
                   checked_worlds=len(rows), elapsed_seconds=time.perf_counter()-started,
                   fallback_days=sum(r["fallback_days"] for r in rows), rows=rows)
-    path = root / ".cache" / "daily_preflight" / (simulator.fingerprint[:16]+".json")
+    path = root / "outputs" / "studies" / "simulation_validation" / "daily_preflight" / (simulator.fingerprint[:16]+".json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report,indent=2),encoding="utf8")
     print("preflight passed",path,"fallback days",report["fallback_days"],flush=True)
@@ -413,7 +413,7 @@ def equivalence_checks():
               "recovery day",results[solver]["recovery_day"],
               "repair completion day",results[solver]["repair_completion_day"],
               "seconds",round(time.perf_counter()-started,2),flush=True)
-    report = Path(__file__).resolve().parents[2] / ".cache" / "daily_preflight" / "solver_equivalence.json"
+    report = Path(__file__).resolve().parents[2] / "outputs" / "studies" / "simulation_validation" / "daily_preflight" / "solver_equivalence.json"
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(results,indent=2),encoding="utf8")
     assert results["joint"]["order"] == results["nested"]["order"]

@@ -10,7 +10,7 @@ from scipy.stats import linregress, pearsonr
 from src.analysis.advantage_patterns import ROOT, digest, experiment, read, write
 
 FIGURE = "07_topology_comparison.png"
-SNAPSHOT = ROOT / "data/results/topology_comparison_20261124"
+SNAPSHOT = ROOT / "outputs/deliverable/result_data/8"
 BOOTSTRAP_SEED = 20261119
 BOOTSTRAP_REPLICATES = 5000
 CIRCLE_FLOW_RATIO = .50
@@ -120,14 +120,15 @@ def draw(selected, excluded, band, stats, destination):
 
     with plt.rc_context({
         "font.family": "Arial", "font.size": 14, "axes.labelsize": 15,
-        "xtick.labelsize": 12, "ytick.labelsize": 12, "legend.fontsize": 11,
+        "xtick.labelsize": 12, "ytick.labelsize": 12, "legend.fontsize": 15,
         "legend.frameon": False, "axes.edgecolor": "#333333", "axes.linewidth": 1.0,
         "axes.axisbelow": True,
     }):
 
-        fig = plt.figure(figsize=(7.25, 6.0))
-        left = fig.add_axes([.126, .12, .635, .713])
-        right = fig.add_axes([.785, .12, .188, .713], sharey=left)
+        fig = plt.figure(figsize=(7.25, 6.2))
+        # Keep the data panels' physical size while making room for larger text.
+        left = fig.add_axes([.126, .72 / 6.2, .635, 4.278 / 6.2])
+        right = fig.add_axes([.785, .72 / 6.2, .188, 4.278 / 6.2], sharey=left)
 
         shapes = [
             ("Star", "#17649A", "o", 26, .78),
@@ -176,7 +177,7 @@ def draw(selected, excluded, band, stats, destination):
                 ax.axhline(tick, color="#B9BEC4", ls=":", lw=.85, zorder=0)
             ax.axhline(0, color="#333333", lw=1.0, zorder=1.6)
             mean_lines.append(ax.axhline(mean, color="#626C77", ls=(0, (4, 3)), lw=1.6, zorder=6))
-            ax.set_title(f"{title} (n = {len(values)})", fontsize=11.5, pad=8)
+            ax.set_title(f"{title} (n = {len(values)})", fontsize=13, pad=8)
             ax.text(
                 .97, mean + .7, f"{mean:.2f}%", transform=ax.get_yaxis_transform(),
                 ha="right", va="bottom", fontsize=10.5, color="#4E5964",
@@ -185,11 +186,11 @@ def draw(selected, excluded, band, stats, destination):
 
         fig.legend(
             [*point_handles, trend, mean_lines[0]],
-            ["Star", "Line", "Circle", "Combined trend", "Group mean"],
-            loc="upper center", bbox_to_anchor=(.5495, .969), ncol=5,
-            handlelength=1.6, handletextpad=.4, columnspacing=1.0,
+            ["Star", "Line", "Circle", "Combined\ntrend", "Group\nmean"],
+            loc="upper center", bbox_to_anchor=(.5495, .995), ncol=5,
+            markerscale=1.9, handlelength=1.25, handletextpad=.35, columnspacing=.8,
         )
-        fig.savefig(destination, dpi=300)
+        fig.savefig(destination, dpi=300, bbox_inches="tight", pad_inches=.12)
         plt.close(fig)
 
 

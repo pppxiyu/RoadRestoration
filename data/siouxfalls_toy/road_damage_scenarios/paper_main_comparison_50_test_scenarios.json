@@ -1,0 +1,4652 @@
+[
+  {
+    "scenario_id": "test_000",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 16,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 2
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_001",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 5,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 8,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 15,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 7
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_002",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 19,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 6
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_003",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 12,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 14,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 11,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 10
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_004",
+    "roads": [
+      {
+        "edge_id": 6,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 24,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 11
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_005",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 8,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 16,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 13,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 8
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_006",
+    "roads": [
+      {
+        "edge_id": 8,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 16,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 16,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_007",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 26,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 16,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 4
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_008",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 12,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 8,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 8
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_009",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 11,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 13,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 15,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_010",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 4,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_011",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 24,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 5,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 2,
+        "discovery_day": 1
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_012",
+    "roads": [
+      {
+        "edge_id": 6,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 14,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 10
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_013",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 5,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 16,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 18,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 1
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_014",
+    "roads": [
+      {
+        "edge_id": 8,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 16,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 11,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 1
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_015",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 11,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 10,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 10
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_016",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 12,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 11,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 24,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_017",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 12,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 13,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_018",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 15,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 14,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 13
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_019",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 18,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 11,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 14,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 11,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_020",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 13,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_021",
+    "roads": [
+      {
+        "edge_id": 6,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 14,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 11
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_022",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 19,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 9
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_023",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 16,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 14,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_024",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 16,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_025",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 16,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 10,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 2
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_026",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 16,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 13,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 4,
+        "discovery_day": 7
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_027",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 4,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 10,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 13
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_028",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 14,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 12
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_029",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 8
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_030",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 34,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 14,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 15,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_031",
+    "roads": [
+      {
+        "edge_id": 8,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 15,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 1
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_032",
+    "roads": [
+      {
+        "edge_id": 6,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 10,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 14
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_033",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 14,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 13,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 12,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 6
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_034",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 26,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 20,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_035",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 12,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 6,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 2,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 8
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_036",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 16,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 4,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_037",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 3
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_038",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 15,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 3,
+        "discovery_day": 1
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_039",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 16,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 5,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 16,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 12,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 11,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 1,
+        "true_duration": 7,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 13,
+        "discovery_day": 11
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_040",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 3
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 26,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 5
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_041",
+    "roads": [
+      {
+        "edge_id": 6,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 3
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_042",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 13,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 3,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 13,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 10
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_043",
+    "roads": [
+      {
+        "edge_id": 4,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 13,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 8,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 12,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 8,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 7
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_044",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 15,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 16,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 11
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_045",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 11,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 14
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 12,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 18,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 5
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 19,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 6
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 0
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_046",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 24,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 27,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 3,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 7
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_047",
+    "roads": [
+      {
+        "edge_id": 5,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 15,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 9,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 14,
+        "discovery_day": 8
+      },
+      {
+        "edge_id": 10,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 12,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 14,
+        "discovery_day": 9
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 3,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 28,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 10
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 11,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 36,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 3,
+        "discovery_day": 5
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_048",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 1,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 17,
+        "estimated_severity": 3,
+        "estimated_duration": 14,
+        "true_severity": 3,
+        "true_duration": 11,
+        "discovery_day": 1
+      },
+      {
+        "edge_id": 20,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 3,
+        "true_duration": 9,
+        "discovery_day": 12
+      },
+      {
+        "edge_id": 21,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 2,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 1,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 30,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 2,
+        "true_duration": 8,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 2,
+        "estimated_duration": 4,
+        "true_severity": 2,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 1,
+        "estimated_duration": 4,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 3
+      }
+    ]
+  },
+  {
+    "scenario_id": "test_049",
+    "roads": [
+      {
+        "edge_id": 10,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 14,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 7,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 15,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 2,
+        "true_duration": 10,
+        "discovery_day": 11
+      },
+      {
+        "edge_id": 22,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 13,
+        "discovery_day": 13
+      },
+      {
+        "edge_id": 23,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 6,
+        "discovery_day": 2
+      },
+      {
+        "edge_id": 25,
+        "estimated_severity": 1,
+        "estimated_duration": 2,
+        "true_severity": 1,
+        "true_duration": 4,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 29,
+        "estimated_severity": 2,
+        "estimated_duration": 10,
+        "true_severity": 3,
+        "true_duration": 19,
+        "discovery_day": 7
+      },
+      {
+        "edge_id": 31,
+        "estimated_severity": 1,
+        "estimated_duration": 6,
+        "true_severity": 1,
+        "true_duration": 6,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 32,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 5,
+        "discovery_day": 0
+      },
+      {
+        "edge_id": 35,
+        "estimated_severity": 2,
+        "estimated_duration": 7,
+        "true_severity": 2,
+        "true_duration": 5,
+        "discovery_day": 4
+      },
+      {
+        "edge_id": 37,
+        "estimated_severity": 3,
+        "estimated_duration": 6,
+        "true_severity": 3,
+        "true_duration": 6,
+        "discovery_day": 8
+      }
+    ]
+  }
+]

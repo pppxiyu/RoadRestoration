@@ -49,7 +49,7 @@ def audit_and_freeze():
         assert spec == public_spec(baseline_problem)
         assert all([s.record() for s in splits[k]] == [s.record() for s in baseline_splits[k]]
                    for k in splits)
-        old = ROOT / ".legacy/experiments/n11_discovery_response7d_1day_lhs50_s42_d35c7028"
+        old = ROOT / "outputs/studies/discovery_allocation/reference_experiments/public_share_60"
         for split in splits:
             assert [s.record() for s in splits[split]] == json.loads(
                 (old / f"data/scenarios/{split}.json").read_text(encoding="utf-8"))
@@ -61,7 +61,7 @@ def audit_and_freeze():
         indices, _ = training_subset(splits["train"], 42)
         assert indices == old_ga["selected_training_indices"]
         assert GA_PARAMS == old_ga["hyperparameters"] and BUDGET_CAP == old_ga["budget"]
-        counts = pd.read_csv(ROOT / ".codex-build/gamma_latest_daily/destination_poi_counts.csv")
+        counts = pd.read_csv(ROOT / "outputs/studies/simulation_validation/reference_data/poi_response/destination_poi_counts.csv")
         np.testing.assert_array_equal(counts.iloc[:, 1:], problem["human_response"]["counts"])
         # The scalar and constant-vector branches must solve the same equations.
         forecast, _, reference = sim.reference(1)
@@ -90,7 +90,7 @@ def audit_and_freeze():
         np.testing.assert_array_equal(packed.gamma_od, first.gamma_od)
         # Reproduce the saved sandbox schedule and cumulative loss within the
         # existing numerical tolerances. Never relax a solver tolerance here.
-        reference_meta = json.loads((ROOT / ".codex-build/gamma_latest_daily/run_meta.json").read_text())
+        reference_meta = json.loads((ROOT / "outputs/studies/simulation_validation/reference_data/poi_response/run_meta.json").read_text())
         assert splits["test"][0].record() == reference_meta["scenario"]
         result, states = flow_rollout(sim, splits["test"][0])
         prior = reference_meta["result"]
@@ -98,7 +98,7 @@ def audit_and_freeze():
         assert result["recovery_day"] == prior["recovery_day"]
         assert result["repair_completion_day"] == prior["repair_completion_day"]
         assert abs(result["objective"]-prior["objective"]) < 1e-4
-        arrays = np.load(ROOT / ".codex-build/gamma_latest_daily/od_gamma_data.npz")
+        arrays = np.load(ROOT / "outputs/studies/simulation_validation/reference_data/poi_response/od_gamma_data.npz")
         for state in states:
             i = state.day-1
             np.testing.assert_allclose(state.gamma_od, arrays["gamma_od"][i], atol=1e-7, rtol=0)

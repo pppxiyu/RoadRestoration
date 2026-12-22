@@ -1,0 +1,14 @@
+{
+  "source_preview": "congestion_and_unmet_demand_20261207",
+  "renderer": "src/analysis/response_choice/probability_two_panels.py",
+  "bootstrap_replicates": 300,
+  "panel_a": "congestion term, congestion bins",
+  "panel_b": "history term, zero history and nine positive-history quantile bins",
+  "model_refitted": false,
+  "legacy_component_summary": "retained as diagnostic reference and unchanged panel(a) data",
+  "sha256": {
+    "02_demand_response_probability_by_congestion.png": "f99ea13bce73f9df7da8ad469f5d2c4e80fc12bdfd1c2c03e066274d7fb32fac",
+    "congestion_summary.csv": "aa2784218af7c28a157aeb52c0341ce41836ceadf9ead2f83edfb2c2476ae0b8",
+    "history_summary.csv": "d28ec182f3b845c902cdd7fda4c799c37d02abcde2faabc6e758bee21910e74b"
+  }
+}

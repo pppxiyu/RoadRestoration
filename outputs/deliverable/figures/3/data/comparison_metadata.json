@@ -1,0 +1,83 @@
+{
+  "complete": true,
+  "summaries": {
+    "static_matched": {
+      "n": 50,
+      "mean_time_loss": 2107.050797916773,
+      "mean_flow_loss": 16.9375293547815,
+      "mean_system_loss": 1061.994163635777,
+      "median_system_loss": 32.04780110268531,
+      "provenance": "source job 21639388, same frozen test set and environment"
+    },
+    "static_response7d": {
+      "n": 50,
+      "mean_time_loss": 15.799992292331984,
+      "mean_flow_loss": 17.466440522771155,
+      "mean_system_loss": 16.63321640755157,
+      "median_system_loss": 16.287589613285245,
+      "provenance": "source job 21639388, same frozen test set and environment"
+    },
+    "dynamic_matched": {
+      "n": 50,
+      "mean_time_loss": 303.35215370398527,
+      "mean_flow_loss": 16.963513014727802,
+      "mean_system_loss": 160.15783335935654,
+      "median_system_loss": 16.304879574746284,
+      "provenance": "source job 21639388, same frozen test set and environment"
+    },
+    "dynamic_response7d": {
+      "n": 50,
+      "mean_time_loss": 10.701272627596902,
+      "mean_flow_loss": 15.667145482752291,
+      "mean_system_loss": 13.184209055174595,
+      "median_system_loss": 12.461804834548873,
+      "provenance": "source job 21639388, same frozen test set and environment"
+    },
+    "ga_matched": {
+      "n": 50,
+      "mean_time_loss": 121.13269683231837,
+      "mean_flow_loss": 16.913005240420517,
+      "mean_system_loss": 69.02285103636942,
+      "median_system_loss": 23.47999794492967,
+      "provenance": "source job 21639388, same frozen test set and environment"
+    },
+    "ga_response7d": {
+      "n": 50,
+      "mean_time_loss": 14.921842582919478,
+      "mean_flow_loss": 17.087990666719246,
+      "mean_system_loss": 16.00491662481936,
+      "median_system_loss": 14.832725663482258,
+      "provenance": "source job 21639388, same frozen test set and environment"
+    },
+    "rl_matched": {
+      "n": 50,
+      "mean_time_loss": 113.4279398928337,
+      "mean_flow_loss": 16.920445024170345,
+      "mean_system_loss": 65.17419245850203,
+      "median_system_loss": 33.190667189979415
+    },
+    "rl_response7d": {
+      "n": 50,
+      "mean_time_loss": 17.04208405268922,
+      "mean_flow_loss": 17.947951197842638,
+      "mean_system_loss": 17.49501762526593,
+      "median_system_loss": 16.043778571572094
+    }
+  },
+  "selection": {
+    "validation_objective": 57.541056901551705,
+    "best_round": 4,
+    "selected_update": 4000,
+    "weight_file": "/scratch/xp2239/road_od_matched_rl_sample8_lr001_group3_20261102/result/rl_chain_group3/round_4/fit/weights_4000.pt",
+    "weights_sha256": "5175a4fccad9e38a45ff5effbb24e4b64e143792639fa5d9f274a6fd12757cb0",
+    "stop_reason": "explicit_user_stop",
+    "training_job_id": "21660688",
+    "test_used_for_selection": false,
+    "includes_completed_validations_of_partial_round": true
+  },
+  "same_rl_weights_in_both_environments": true,
+  "simplified_test_job": "21669269",
+  "full_test_job": "21695608",
+  "model_version_requested_by_user": true,
+  "note": "The round-4 checkpoint was originally selected on validation. This cross-experiment version was subsequently requested after viewing test results."
+}

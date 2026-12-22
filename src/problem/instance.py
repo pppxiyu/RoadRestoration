@@ -6,7 +6,7 @@ import pandas as pd
 
 from src import config as P
 from src.experiment.retired import retired_problem
-from src.problem.io import load_toy_network, od_to_matrix
+from src.problem.io import historical_flow_damage_path, load_toy_network, od_to_matrix
 from src.environment.ue import solve_ue
 
 def _baseline_twoway_flow(toy_dir, cores=None):
@@ -52,7 +52,8 @@ def select_oracle_instance(toy_dir, n=None):
     The choice is deterministic, and it is NOT tailored to the
     crew-accessibility constraint: that constraint is part of the scheduling model
     (src.environment.evaluate), and whether it binds on a given instance is an empirical property, not a
-    design input. Writes disrupted_segments_oracle{n}.csv and returns the resulting DataFrame."""
+    design input. Writes traffic_flow_selection_{n}_damaged_roads.csv under
+    road_damage_scenarios/historical_examples and returns the resulting DataFrame."""
     n = P.N_DISRUPTED_ORACLE if n is None else int(n)
     toy = Path(toy_dir)
     edges = pd.read_csv(toy / "network" / "edges.csv")
@@ -100,9 +101,9 @@ def select_oracle_instance(toy_dir, n=None):
     sub["level_id"] = sub["road_class"] + "-S" + sub["severity"].astype(str)
     out = (sub[["edge_id", "u", "v", "road_class", "severity", "level_id"]]
            .sort_values("edge_id").reset_index(drop=True))
-    instance_dir = toy / "instances"
-    instance_dir.mkdir(parents=True, exist_ok=True)
-    out.to_csv(instance_dir / f"disrupted_segments_oracle{n}.csv", index=False)
+    output_path = historical_flow_damage_path(toy, n)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(output_path, index=False)
     return out
 
 

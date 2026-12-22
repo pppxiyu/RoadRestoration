@@ -1,0 +1,5 @@
+case,environment,state_id,restored_road,day,total_demand_trips,flow_weighted_link_time_minutes,flow_weighted_speed_percent_free_flow
+lower_congestion_case,exogenous,w093_rl_d04,23,24,203757.133042024,7.206889292499182,69.799289836986
+lower_congestion_case,endogenous,w093_rl_d04,23,24,227118.4739361799,8.517958027108063,63.24947959223161
+higher_congestion_case,exogenous,w008_rl_d04,10,47,292651.151667484,7.903309108687871,61.28737999186216
+higher_congestion_case,endogenous,w008_rl_d04,10,47,320522.21021052334,10.150784105265801,53.78758514370582

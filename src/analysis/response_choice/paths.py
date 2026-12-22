@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 REPO=Path(__file__).resolve().parents[3]
-EXPERIMENT=Path(os.environ.get('ROAD_RESPONSE_EXPERIMENT',REPO/'outputs/experiments/decision_response_linear_history_20261118_v2')).resolve()
+EXPERIMENT=Path(os.environ.get('ROAD_RESPONSE_EXPERIMENT',REPO/'outputs/experiments/decision_response')).resolve()
 INPUTS=EXPERIMENT/'inputs'
 EXPANDED=INPUTS/'expanded'
 SELECTED=INPUTS/'selected'

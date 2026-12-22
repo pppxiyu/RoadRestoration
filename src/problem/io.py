@@ -14,6 +14,12 @@ import numpy as np
 import pandas as pd
 
 
+def historical_flow_damage_path(toy_dir, n: int) -> Path:
+    """Locate a preserved traffic-flow-selected example, not a paper test sample."""
+    return (Path(toy_dir) / "road_damage_scenarios" / "historical_examples"
+            / f"traffic_flow_selection_{int(n)}_damaged_roads.csv")
+
+
 def load_toy_network(toy_dir):
     """Read the three CSV files that define the toy instance.
 

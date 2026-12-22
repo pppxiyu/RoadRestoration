@@ -92,9 +92,9 @@ def draw(summary, destination):
         ("simplified", "exoRL agent", "#3979B9", .42),
     ]
     titles = [
-        ("combined", r"$\beta_{b(C_a)} + \gamma H$"),
-        ("congestion", r"$\beta_{b(C_a)}$"),
-        ("history", r"$\gamma H$"),
+        ("combined", r"$\eta_{b_a} + \xi\bar U$"),
+        ("congestion", r"$\eta_{b_a}$"),
+        ("history", r"$\xi\bar U$"),
     ]
     with plt.rc_context({
         "font.family": "Arial", "font.size": 16, "axes.labelsize": 17,
@@ -156,28 +156,10 @@ def draw(summary, destination):
 
 
 def render(output, summary_path=None):
-    import pandas as pd
-
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
+    from .probability_two_panels import render as render_two_panels
     if summary_path is not None:
-        draw(pd.read_csv(summary_path), output / FIGURE)
-        return
-    summary, maximum_error = calculate()
-    support = output / "support" / SUPPORT
-    support.mkdir(parents=True, exist_ok=True)
-    table = support / "component_summary.csv"
-    summary.to_csv(table, index=False)
-    # Reuse the serialized values so this render and the public redraw agree.
-    draw(pd.read_csv(table), output / FIGURE)
-    artifacts = [table, output / FIGURE, paths.EXPERIMENT / "archive_manifest.json"]
-    metadata = dict(
-        archive=paths.EXPERIMENT.name, bootstrap_replicates=len(SEEDS),
-        first_bootstrap_seed=SEEDS.start, last_bootstrap_seed=SEEDS.stop - 1,
-        combined_reconstruction_max_error=maximum_error,
-        sha256={path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in artifacts},
-    )
-    (support / "provenance.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+        raise ValueError("The legacy congestion-only summary cannot reproduce history bins. Omit --summary to use the frozen fits.")
+    render_two_panels(output)
 
 
 def main():

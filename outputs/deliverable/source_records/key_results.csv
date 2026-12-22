@@ -1,0 +1,57 @@
+paper_item,metric,value,unit,population,package_source
+Fig. 3,total_demand_trips,203757.133042024,trips/day,lower_congestion_case; exogenous; day 24,1/displayed_panels.csv
+Fig. 3,total_demand_trips,227118.4739361799,trips/day,lower_congestion_case; endogenous; day 24,1/displayed_panels.csv
+Fig. 3,flow_weighted_speed_percent_free_flow,61.28737999186216,% free-flow speed,higher_congestion_case; exogenous; day 47,1/displayed_panels.csv
+Fig. 3,flow_weighted_speed_percent_free_flow,53.78758514370582,% free-flow speed,higher_congestion_case; endogenous; day 47,1/displayed_panels.csv
+Fig. 4,valid_decision_states,467,states,1 nonconvergent state excluded from 468,2/decision_cost.csv; 2/figure_statistics.json
+Fig. 4,positive_decision_cost_states,152,states,467 valid states,2/decision_cost.csv; 2/figure_statistics.json
+Fig. 4,median_positive_relative_cost,9.396026355357499,%,152 positive-cost states only,2/decision_cost.csv; 2/figure_statistics.json
+Fig. 4,maximum_relative_cost,473.52353879266707,%,467 valid states,2/decision_cost.csv; 2/figure_statistics.json
+Fig. 4,untied_states_in_ranking_flow,112,states,355 tied states excluded from 467,2/decision_cost.csv; 2/figure_statistics.json
+Fig. 5,mean_cumulative_system_loss,1061.994163635777,cumulative normalized loss,normal_flow_rule; exogenous; 50 scenarios,3/method_environment_summary.csv
+Fig. 5,mean_cumulative_system_loss,16.63321640755157,cumulative normalized loss,normal_flow_rule; endogenous; 50 scenarios,3/method_environment_summary.csv
+Fig. 5,mean_cumulative_system_loss,160.15783335935654,cumulative normalized loss,accessibility_rule; exogenous; 50 scenarios,3/method_environment_summary.csv
+Fig. 5,mean_cumulative_system_loss,13.184209055174595,cumulative normalized loss,accessibility_rule; endogenous; 50 scenarios,3/method_environment_summary.csv
+Fig. 5,mean_cumulative_system_loss,69.02285103636942,cumulative normalized loss,exogenous_genetic_algorithm; exogenous; 50 scenarios,3/method_environment_summary.csv
+Fig. 5,mean_cumulative_system_loss,16.00491662481936,cumulative normalized loss,exogenous_genetic_algorithm; endogenous; 50 scenarios,3/method_environment_summary.csv
+Fig. 5,mean_cumulative_system_loss,65.17419245850203,cumulative normalized loss,exoRL; exogenous; 50 scenarios,3/method_environment_summary.csv
+Fig. 5,mean_cumulative_system_loss,17.49501762526593,cumulative normalized loss,exoRL; endogenous; 50 scenarios,3/method_environment_summary.csv
+Fig. 6,selected_base_episode,175,zero-based episode,validation-selected checkpoint,4/base_model_selection.json
+Fig. 6,selected_improvement_round,3,round,validation-selected adopted A,4/training_metadata.json
+Fig. 7,mean_scenario_pairwise_accuracy,67.66666666666666,%,round 0; top 6 candidate pairs; 50 states,5/ranking_accuracy_summary.csv
+Fig. 7,mean_scenario_pairwise_accuracy,72.06666666666666,%,round 3; top 6 candidate pairs; 50 states,5/ranking_accuracy_summary.csv
+Fig. 7,mean_scenario_pairwise_accuracy,70.68095238095236,%,round 0; all candidate pairs; 50 states,5/ranking_accuracy_summary.csv
+Fig. 7,mean_scenario_pairwise_accuracy,77.25079365079365,%,round 3; all candidate pairs; 50 states,5/ranking_accuracy_summary.csv
+Fig. 8,peak_demand_gap_percent_normal,14.347379572553304,% normal demand,mean across 50 scenarios; day 21,6/recovery_means.csv
+Fig. 8,peak_additional_congestion,8.975790677813649,minutes,mean across 50 scenarios; day 15,6/recovery_means.csv
+Table 1,time_loss_mean,15.799992292331984,cumulative normalized loss,Rule-based: normal flow; 50 test scenarios,7/summary.csv
+Table 1,flow_loss_mean,17.46644052277115,cumulative normalized loss,Rule-based: normal flow; 50 test scenarios,7/summary.csv
+Table 1,cost_mean,16.633216407551565,cumulative normalized loss,Rule-based: normal flow; 50 test scenarios,7/summary.csv
+Table 1,time_loss_mean,10.7012726275969,cumulative normalized loss,Rule-based: accessibility; 50 test scenarios,7/summary.csv
+Table 1,flow_loss_mean,15.667145482752288,cumulative normalized loss,Rule-based: accessibility; 50 test scenarios,7/summary.csv
+Table 1,cost_mean,13.18420905517459,cumulative normalized loss,Rule-based: accessibility; 50 test scenarios,7/summary.csv
+Table 1,time_loss_mean,10.435122669031603,cumulative normalized loss,Genetic algorithm; 50 test scenarios,7/summary.csv
+Table 1,flow_loss_mean,15.702283292761374,cumulative normalized loss,Genetic algorithm; 50 test scenarios,7/summary.csv
+Table 1,cost_mean,13.06870298089649,cumulative normalized loss,Genetic algorithm; 50 test scenarios,7/summary.csv
+Table 1,time_loss_mean,17.042084052689223,cumulative normalized loss,exoRL; 50 test scenarios,7/summary.csv
+Table 1,flow_loss_mean,17.947951197842638,cumulative normalized loss,exoRL; 50 test scenarios,7/summary.csv
+Table 1,cost_mean,17.49501762526593,cumulative normalized loss,exoRL; 50 test scenarios,7/summary.csv
+Table 1,time_loss_mean,9.836776931488552,cumulative normalized loss,endoRL; 50 test scenarios,7/summary.csv
+Table 1,flow_loss_mean,15.42330058926766,cumulative normalized loss,endoRL; 50 test scenarios,7/summary.csv
+Table 1,cost_mean,12.630038760378104,cumulative normalized loss,endoRL; 50 test scenarios,7/summary.csv
+Table 1,endoRL_system_loss_reduction,27.807796305743228,% baseline mean,relative to exoRL,7/summary.csv
+Table 1,endoRL_system_loss_reduction,3.3566010426559827,% baseline mean,relative to Genetic algorithm,7/summary.csv
+Fig. 10,pearson,0.3320918735385402,dimensionless,"current Star, Line and Circle comparison",8/statistics.json
+Fig. 10,slope,0.8755821736227561,percentage points/day,"current Star, Line and Circle comparison",8/statistics.json
+Fig. 10,selected_mean,3.1531115879560287,% GA loss,"current Star, Line and Circle comparison",8/statistics.json
+Fig. 10,excluded_mean,2.5449230311040054,% GA loss,"current Star, Line and Circle comparison",8/statistics.json
+Table 3,beta,0.3217768324981084,coefficient,endoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv
+Table 3,gamma,0.06432638781972397,coefficient,endoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv
+Table 3,combined_pp,7.898965579611427,percentage points,endoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv
+Table 3,beta_only_pp,2.7266289147153353,percentage points,endoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv
+Table 3,history_only_pp,4.910188847652572,percentage points,endoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv
+Table 3,beta,0.035279529750650525,coefficient,exoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv
+Table 3,gamma,-7.245154253540751e-05,coefficient,exoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv
+Table 3,combined_pp,0.05273144643234022,percentage points,exoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv
+Table 3,beta_only_pp,0.05391461499962118,percentage points,exoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv
+Table 3,history_only_pp,-0.001180630827004648,percentage points,exoRL; scenario-clustered inference,9/constant_beta_wald_inference.csv

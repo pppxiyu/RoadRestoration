@@ -1,0 +1,3 @@
+# Frozen research inputs and deliverables must retain their recorded bytes.
+/data/** -text
+/outputs/deliverable/** -text

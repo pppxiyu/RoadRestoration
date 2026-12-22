@@ -142,7 +142,7 @@ def verify(name):
 
 def render(name,output=None):
     p=config.results_profile(name);verify(name)
-    output=Path(output).resolve() if output else ROOT/p.get('output_directory', 'outputs/sections/'+p['section'])
+    output=Path(output).resolve() if output else ROOT/p.get('output_directory', '.codex/reproductions/'+name)
     output.mkdir(parents=True,exist_ok=True)
     env=dict(os.environ,PYTHONUTF8='1',RESULTS_OUTPUT=str(output))
     kind=p['renderer']
@@ -160,6 +160,16 @@ def render(name,output=None):
     if kind=='transfer':command += [str(ROOT/p['source_comparison']),str(output/'system_loss_dual_axis_round4_both.png')]
     subprocess.run(command,cwd=ROOT,env=env,check=True)
 
+def inherited_source(folder,remote_root,relative):
+    """Resolve a historical input locally, including the verified server archive."""
+    local=child(folder/'runtime',relative)
+    if local.is_file():return local
+    original=child(Path(remote_root),relative)
+    if original.is_file():return original
+    from src.experiment.remote_archive import source
+    return source(remote_root.rstrip('/')+'/'+str(relative).replace('\\','/'))
+
+
 def prepare(name,destination,workers=32):
     """Prepare a NEW isolated directory. Never mutate or submit the original run."""
     p=config.results_profile(name);verify(name)
@@ -171,14 +181,20 @@ def prepare(name,destination,workers=32):
     folder=ROOT/p['experiment'];kind=p.get('compute');copies={}
     if kind=='adopted_actions' or (kind=='baseline_replay' and p.get('rl_profile')):
         if kind=='baseline_replay':p=config.results_profile(p['rl_profile'])
-        dest.mkdir(parents=True)
+        from src.experiment.remote_archive import available,extract
+        remote=p['remote']['root']
+        if not available(remote):
+            raise FileNotFoundError('This replay requires the verified local server archive: '+remote)
+        restored=extract(remote,dest/'frozen_run')
         script=ROOT/'src/experiment/full_rl_diagnostics.py'
         shutil.copy2(script,dest/script.name)
-        remote=p['remote']['root']
+        local_root=dest/'frozen_run'
+        local_output=dest/'diagnostics'
+        command='python full_rl_diagnostics.py frozen_run diagnostics'
         write(dest/'prepared_profile.json',dict(profile=name,definition=p,source_sha256=sha(script),
-            remote_inputs=remote,training=False,command=f'python full_rl_diagnostics.py {remote}'))
-        (dest/'README.md').write_text('Run this local-source diagnostic against the frozen HPC input root recorded in prepared_profile.json. It verifies original inputs, selected A tensor digest and saved test states. No training occurs. Outputs are in the experiment analysis/full_rl_performance_A directory. Archive existing diagnostics before a deliberate rerun.\n',encoding='utf8')
-        return dict(directory=str(dest),command=f'python full_rl_diagnostics.py {remote}',submitted=False)
+            remote_inputs=remote,local_inputs=str(local_root),local_outputs=str(local_output),restored_input_files=restored['files'],training=False,command=command))
+        (dest/'README.md').write_text('The frozen server run has been restored under frozen_run. Run the recorded command from this directory using the original compatible Linux scientific environment. Archived native dependencies are not Windows packages. It checks original inputs, the selected A tensor digest and saved test states. No training is started by preparation. New diagnostic outputs go into the separate diagnostics directory. Existing historical diagnostic outputs are not reused or replaced. The original server run and local archive remain unchanged.\n',encoding='utf8')
+        return dict(directory=str(dest),files=restored['files'],command=command,submitted=False)
     if kind in ('anchor','transfer','animation'):
         case_folder=folder
         if kind=='animation':folder=ROOT/config.results_profile(p['parent'])['experiment']
@@ -186,11 +202,11 @@ def prepare(name,destination,workers=32):
         if kind in ('anchor','animation'):
             remote=read(folder/'remote_inputs.json');missing=[]
             for rel,h in remote['files'].items():
-                local=folder/'runtime'/rel;source=local if local.exists() else child(Path(remote['root']),rel)
-                if not source.is_file():missing.append(rel)
-                elif sha(source)!=h:raise ValueError('Changed inherited input: '+str(source))
-                else:copies[rel]=source
-            if missing:raise FileNotFoundError(f'{len(missing)} inherited inputs are on HPC. Run prepare on torch, or fetch-inputs behavior_ranking first. No rerun directory created.')
+                try:source=inherited_source(folder,remote['root'],rel)
+                except FileNotFoundError:missing.append(rel);continue
+                if sha(source)!=h:raise ValueError('Changed inherited input: '+str(source))
+                copies[rel]=source
+            if missing:raise FileNotFoundError(f'{len(missing)} inherited inputs are absent from both the runtime and verified local server archive. Restore the archive or fetch-inputs behavior_ranking first. No rerun directory created.')
             command=f'run_anchor.py {workers}'
             if kind=='animation':
                 raw_path=folder/'returned/result/report/raw_artifact_manifest.json'
@@ -200,8 +216,7 @@ def prepare(name,destination,workers=32):
                 names=[f'result/states/{sid}/{n}' for n in ('snapshot.pkl','reference_curve.npz','reference_traffic.pkl')]
                 names += [f'result/states/{sid}/branches/{setting}_{road}.npz' for setting in ('fixed','response') for road in sorted(roads)]
                 for rel in names:
-                    local=folder/'runtime'/rel;source=local if local.exists() else child(Path(remote['root']),rel)
-                    if not source.is_file():raise FileNotFoundError('Case replay needs HPC artifact: '+str(source))
+                    source=inherited_source(folder,remote['root'],rel)
                     if sha(source)!=raw[rel]:raise ValueError('Changed case array: '+rel)
                     copies[rel]=source
                 copies['result/report/raw_artifact_manifest.json']=raw_path
@@ -254,6 +269,16 @@ export ROAD_TRAFFIC_DISK_CACHE=0
 srun --cpu-bind=cores /scratch/xp2239/road_mechanism_env_20261028/bin/python -B -u {command}
 '''
     (dest/'replay.sbatch').write_text(sbatch,encoding='utf8',newline='\n')
+    (dest/'README_REPLAY.md').write_text(
+        '# Prepared historical replay\n\n'
+        'This directory contains copies of the frozen source and hash-checked inputs. Preparation does not execute simulations or train a model.\n\n'
+        'Run the following command from this directory in the compatible original Linux scientific environment. '
+        'The historical ranking runner uses the Linux fcntl module. Restoring its files on Windows does not make that runner a native Windows program. '
+        'A matching Linux or WSL environment can use these local files without SSH.\n\n'
+        f'```bash\npython -B {command}\n```\n\n'
+        'The supplied replay.sbatch retains the registered HPC environment path and is intended for the original cluster. '
+        'Earlier staging scripts and provenance paths are preserved for reference. Use the prepared command above rather than running those staging steps again.\n\n'
+        'Compare a new simulation with the saved results before claiming numerical reproduction. The original scientific parameters and convergence checks have not been relaxed.\n',encoding='utf8')
     return dict(directory=str(dest),files=len(copies),command=command,submitted=False)
 
 def fetch_inputs(name):

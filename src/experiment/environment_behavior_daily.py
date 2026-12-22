@@ -268,8 +268,8 @@ def _replace_output(staging: Path, output: Path, n: int):
             picture.verify()
     archive = None
     if output.exists():
-        archive_root = ROOT / ".legacy"
-        archive_root.mkdir(exist_ok=True)
+        archive_root = ROOT / "outputs/archive/studies/human_behavior"
+        archive_root.mkdir(parents=True, exist_ok=True)
         archive = archive_root / (
             "04-env_behavior_previous_"
             + datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -360,10 +360,11 @@ def run_environment_behavior_daily(n: int = 11, output: Path | None = None):
         staging, paths[70][0], fast_frame, abc, delayed,
         normal_total=float(context["H0"].sum()),
     )
+    from src.problem.io import historical_flow_damage_path
     source_files = [
         ROOT / "data/siouxfalls_toy/network/edges.csv",
         ROOT / "data/siouxfalls_toy/network/od_pairs.csv",
-        ROOT / f"data/siouxfalls_toy/instances/disrupted_segments_oracle{n}.csv",
+        historical_flow_damage_path(ROOT / "data/siouxfalls_toy", n),
     ]
     source_hashes = {
         str(path.relative_to(ROOT)).replace("\\", "/"):

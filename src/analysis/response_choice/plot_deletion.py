@@ -1,6 +1,6 @@
 """Plot signed changes in held-out choice recovery after refitted deletion."""
 from pathlib import Path
-import json,hashlib
+import json,hashlib,shutil
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -8,7 +8,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 from . import paths
-ROOT=paths.REPO/'outputs/sections/3-decision_mechanisms/support/choice_model_importance_20261118'
+SOURCE=paths.REPO/'outputs/experiments/decision_response/paper_analysis/support/choice_model_importance_20261118'
+ROOT=paths.REPO/'.codex/reproductions/standalone_choice_deletion'
 OUT=ROOT/'figures'
 GROUPS=[('static_road','Road attributes\nand normal\ntraffic'),
         ('current_traffic','Current\ntraffic\nconditions'),
@@ -98,4 +99,8 @@ These are conditional predictive contributions in explanatory choice models, not
         manifest.write_text(json.dumps(m,indent=2),encoding='utf-8')
     print(t[['agent','name','accuracy_change_percentage_points']].to_string(index=False))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    ROOT.mkdir(parents=True,exist_ok=True)
+    for name in ('importance_summary.csv','deletion_folds.csv'):
+        shutil.copy2(SOURCE/name,ROOT/name)
+    main()

@@ -176,7 +176,7 @@ def render(output=None):
     import matplotlib.pyplot as plt
     frames, structures, summary = calculate()
     output = Path(output) if output else ROOT / config.results_profile(PROFILE).get(
-        'output_directory', 'outputs/sections/2-full_rl_performance')
+        'output_directory', '.codex/reproductions/advantage_patterns')
     support = output / 'support' / 'advantage_conditions'
     support.mkdir(parents=True, exist_ok=True)
     structures.to_csv(support / 'qualifying_structures.csv', index=False)

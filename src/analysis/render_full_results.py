@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[2]
 from src.analysis.full_rl_source import source, diagnostics
 HERE=diagnostics()
 INPUTS=HERE/'inputs'
-OUT=Path(__import__('os').environ.get('RESULTS_OUTPUT',ROOT/'outputs/sections/2-full_rl_performance'));OUT.mkdir(parents=True,exist_ok=True)
+OUT=Path(__import__('os').environ.get('RESULTS_OUTPUT',ROOT/'.codex/reproductions/full_rl'));OUT.mkdir(parents=True,exist_ok=True)
 SUPPORT=OUT/'support';SUPPORT.mkdir(exist_ok=True)
 SRC=SUPPORT/'source_data';SRC.mkdir(exist_ok=True)
 from src.analysis.panel_alignment import require_matplotlib_panel_alignment
@@ -90,6 +90,10 @@ def recovery():
         **{m:arrays[m].mean(axis=1) for m in ['A','B','C','net']}})
     np.testing.assert_allclose(means.no_road_damage_demand_percent_normal-means.actual_served_demand_percent_normal,
         means.demand_gap_percent_normal,rtol=0,atol=1e-7)
+    # Preserve diagnostic B (total congestion), and derive the displayed excess per scenario.
+    arrays['additional_congestion'] = arrays['B'] - arrays['C']
+    np.testing.assert_allclose(arrays['A'] + arrays['additional_congestion'], arrays['net'], rtol=0, atol=1e-10)
+    means['additional_congestion'] = arrays['additional_congestion'].mean(axis=1)
     means.to_csv(SRC/'recovery_mechanism_means.csv',index=False)
     rows=[]
     for i,day in enumerate(days):
@@ -97,9 +101,23 @@ def recovery():
             rows.append(dict(scenario=scenario,day=int(day),no_road_damage_demand_fraction=float(forecast[i]),
                 actual_served_demand_fraction=float(served[i,j]),**{m:float(v[i,j]) for m,v in arrays.items()}))
     pd.DataFrame(rows).to_csv(SRC/'recovery_mechanism_scenarios.csv',index=False)
-    fig,panels=plt.subplots(2,1,figsize=(14,9.15),sharex=True,gridspec_kw={'height_ratios':[.55,1]})
-    fig.subplots_adjust(left=.13,right=.87,bottom=.10,top=.90,hspace=.65)
+    fig,panels=plt.subplots(2,1,figsize=(14,8.65),sharex=True,gridspec_kw={'height_ratios':[.55,.8]})
+    fig.subplots_adjust(left=.13,right=.87,bottom=.15,top=.90,hspace=.65)
     demand_ax,ax=panels;right=ax.twinx()
+    # Pointwise scenario percentiles use the same carried-forward trajectories as the means.
+    quantiles = {'day': days}
+    for axis, metric, values, color, scale in [
+        (demand_ax, 'no_road_damage_demand_fraction', np.broadcast_to(forecast[:, None], served.shape), '#F6AB58', 100),
+        (demand_ax, 'actual_served_demand_fraction', served, '#006DB6', 100),
+        (ax, 'demand_gap_normal', arrays['demand_gap_normal'], '#76559A', 100),
+        (right, 'A', arrays['A'], '#D85C45', 1),
+        (right, 'additional_congestion', arrays['additional_congestion'], '#008F72', 1),
+    ]:
+        low, high = np.quantile(values * scale, [.1, .9], axis=1, method='linear')
+        quantiles[metric + '_p10'] = low
+        quantiles[metric + '_p90'] = high
+        axis.fill_between(days, low, high, color=color, alpha=.17, linewidth=0, zorder=1)
+    pd.DataFrame(quantiles).to_csv(SRC/'recovery_mechanism_percentiles.csv', index=False)
     demand_ax.plot(days,means.no_road_damage_demand_percent_normal,color='#F6AB58',ls='-',lw=2.8,label='Hypothetical: no damage')
     demand_ax.plot(days,means.actual_served_demand_percent_normal,color='#006DB6',lw=2.8,label='Actual: under restoration by endoRL')
     demand_ax.set(ylabel='Demand\n(% of normal\ndemand)',xlim=(1,int(days[-1])),
@@ -110,10 +128,9 @@ def recovery():
                      handletextpad=.5,columnspacing=.9,borderaxespad=0)
     lines=ax.plot(days,means.demand_gap_percent_normal,color='#76559A',lw=2.8,label='Unmet demand')
     for metric,color,ls,label in [('A','#D85C45','-','Direct damage-induced delay (min)'),
-                                ('B','#008F72','-','Additional congestion-induced delay (min)'),
-                                ('C','#78B8C9','-','Normal congestion-induced delay (min)')]:
+                                ('additional_congestion','#008F72','-','Additional congestion-induced delay (min)')]:
         lines+=right.plot(days,means[metric],color=color,ls=ls,lw=2.7,label=label)
-    ax.set(xlabel='Days after disaster',ylabel='Unmet demand\n(% of normal demand)',xlim=(1,int(days[-1])),xticks=np.arange(1,int(days[-1])+1,20),yticks=np.arange(0,15.1,2.5))
+    ax.set(xlabel='Days after disaster',ylabel='Unmet demand\n(% of normal demand)',xlim=(1,int(days[-1])),xticks=np.arange(1,int(days[-1])+1,20),yticks=np.arange(0,25.1,5))
     right.set_ylabel('Delay time (min)')
     for axis in (demand_ax,ax,right):
         axis.tick_params(axis='both',labelsize=20,colors='black',width=1.1)
@@ -122,7 +139,7 @@ def recovery():
         for spine in axis.spines.values():
             spine.set_visible(True);spine.set_color('black');spine.set_linewidth(1.2)
     ax.set_ylim(bottom=min(0,float(means.demand_gap_percent_normal.min()))-.1)
-    right.set_ylim(bottom=-.1)
+    right.set_ylim(bottom=min(-.1, min(quantiles[m+'_p10'].min() for m in ['A','additional_congestion'])-.1))
     for axis in panels:
         axis.grid(axis='y',color='#858585',lw=1.1,linestyle=(0,(1,1.8)))
         axis.set_axisbelow(True)
@@ -133,17 +150,36 @@ def recovery():
         for position, line in zip(ticks, axis.get_ygridlines()):
             if position in (visible_positions[0], visible_positions[-1]):
                 line.set_visible(False)
-    ax.legend(lines,[line.get_label() for line in lines],loc='lower center',bbox_to_anchor=(.46,1.035),
-              ncol=2,frameon=False,fontsize=legend_fontsize,handlelength=1.4,
-              handletextpad=.5,columnspacing=.7,labelspacing=.4,borderaxespad=0)
+    legend_options=dict(loc='lower center',frameon=False,fontsize=legend_fontsize,
+                        handlelength=1.4,handletextpad=.5,columnspacing=1.0,borderaxespad=0)
+    long_legend=ax.legend([lines[2]],[lines[2].get_label()],bbox_to_anchor=(.5,1.035),
+                          ncol=1,**legend_options)
+    ax.add_artist(long_legend)
+    fig.canvas.draw()
+    renderer=fig.canvas.get_renderer()
+    row_top=ax.transAxes.inverted().transform((0,long_legend.get_window_extent(renderer).y1+4))[1]
+    short_legend=ax.legend(lines[:2],[line.get_label() for line in lines[:2]],
+                           bbox_to_anchor=(.5,row_top),ncol=2,**legend_options)
+    fig.canvas.draw()
+    for legend in (long_legend,short_legend):
+        box=legend.get_window_extent(fig.canvas.get_renderer())
+        frame_box=ax.get_window_extent()
+        assert box.x0>=frame_box.x0 and box.x1<=frame_box.x1
+        assert abs((box.x0+box.x1)-(frame_box.x0+frame_box.x1))<1e-6
+
+    for axis in (demand_ax, ax, right):
+        for line in axis.lines:
+            line.set_zorder(3)
     STATS['recovery']=dict(scenarios=50,horizon=len(days),method='Final full-environment RL, validation-selected A round 3',
         aggregation='Equal-weight mean over the same 50 test scenarios',
         demand_gap='100 * (external demand minus actually served demand) / normal total OD demand; not 100 minus the original recovery percentage',
-        demand_panel='No-road-damage demand recovery and actual served demand, both as percent of normal total OD. Their vertical difference equals the right-panel demand gap in percentage points.',
+        demand_panel='No-road-damage demand recovery and actual served demand, both as percent of normal total OD. Their vertical difference equals the lower-panel demand gap in percentage points.',
         time_weighting='External demand weights on reachable OD pairs, then equal scenario weights',
-        components=dict(A='Damaged-network free-flow cost minus intact-network free-flow cost',B='Actual traffic cost minus damaged-network free-flow cost',C='Intact reference traffic cost minus intact-network free-flow cost'),
+        components=dict(A='Damaged-network free-flow cost minus intact-network free-flow cost',B='Actual traffic cost minus damaged-network free-flow cost',C='Intact reference traffic cost minus intact-network free-flow cost',additional_congestion='B minus C, computed per scenario before aggregation; A plus additional congestion equals net'),
         after_episode_end='Last observed values carried forward to day 118, not newly simulated',
-        uncertainty='Mean curves only, as requested in the reference image',
+        uncertainty='Pointwise 10th–90th empirical percentiles across the 50 scenarios, with linear interpolation; central curves remain equal-weight means',
+        displayed_delays=['A','additional_congestion'],
+        additional_congestion_peak=dict(day=int(means.loc[means.additional_congestion.idxmax(),'day']),minutes=float(means.additional_congestion.max())),
         removed_baselines=True,adopted_A_trajectory_replayed=True)
     assert_unchanged(sources)
     (SUPPORT/'recovery_trajectory_audit.json').write_text(json.dumps(dict(statistics=STATS['recovery'],source_sha256=sources),indent=2),encoding='utf8')

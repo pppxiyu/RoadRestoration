@@ -1,0 +1,12 @@
+{
+  "rule": "best validation policy; final policy and full resume state preserved",
+  "model_file": "model_best_validation.pt",
+  "validation_objective": 13.56155487928048,
+  "selected_episode": 175,
+  "episode_indexing": "zero-based training log",
+  "validation_scenarios": 11,
+  "tie_rule": "earliest checkpoint unless improvement exceeds 1e-12",
+  "test_used_for_selection": false,
+  "last_model_file": "model_final.pt",
+  "resume_file": "training_latest.pt"
+}

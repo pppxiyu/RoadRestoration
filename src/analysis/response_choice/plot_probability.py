@@ -1,13 +1,14 @@
 """Display paired probability contrasts without smoothing."""
 from pathlib import Path
-import json,hashlib
+import json,hashlib,shutil
 import numpy as np,pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from . import paths
-ROOT=paths.REPO/'outputs/sections/3-decision_mechanisms/support/probability_change_20261118'
+SOURCE=paths.REPO/'outputs/experiments/decision_response/paper_analysis/support/probability_change_20261118'
+ROOT=paths.REPO/'.codex/reproductions/standalone_choice_probability'
 COLORS={'complete':'#7B5FA3','simplified':'#3775BA'}
 
 def main():
@@ -80,4 +81,7 @@ This is a standardized descriptive contrast from the existing regressions, not a
     (ROOT/'manifest.json').write_text(json.dumps(files,indent=2),encoding='utf-8')
     print(table[(table.metric=='change_1')].to_string(index=False))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    ROOT.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(SOURCE/'probability_change_summary.csv',ROOT/'probability_change_summary.csv')
+    main()

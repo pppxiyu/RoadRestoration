@@ -1,5 +1,7 @@
 """Visualizations of CORE-LOGIC results (e.g. UE link flows, recovery dynamics).
 
-Note: the toy-DATA figures (network, physical quantities, OD demand, road class,
-disruption) are produced by data/siouxfalls_toy/make_instance.py and live under that
-folder, not here."""
+The historical data-example builder is
+data/siouxfalls_toy/build_network_and_damage_example.py. It writes network,
+OD-demand, road-class and road-damage figures below an explicit new output
+directory. Preserved source figures are in outputs/studies/problem_setting/source_figures.
+"""

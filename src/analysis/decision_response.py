@@ -7,8 +7,8 @@ import shutil
 import os
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPERIMENT = Path(os.environ.get('ROAD_RESPONSE_EXPERIMENT', ROOT / 'outputs/experiments/decision_response_linear_history_20261118_v2')).resolve()
-OUTPUT = ROOT / 'outputs/sections/3-decision_mechanisms'
+EXPERIMENT = Path(os.environ.get('ROAD_RESPONSE_EXPERIMENT', ROOT / 'outputs/experiments/decision_response')).resolve()
+OUTPUT = ROOT / '.codex/reproductions/decision_response'
 JOBS = [
     ('choice_model_importance_20261118', 'plot_deletion_bars.py',
      'feature_group_deletion_bars_with_ranges_labeled.png', '01_choice_information_deletion.png'),
@@ -50,7 +50,7 @@ def render(output=None):
         if report.exists():
             report.write_text(report.read_text(encoding='utf8').replace(
                 '先运行 python analyze.py，再运行 python plot_and_report.py。模型、原数据与上一版结果均保留。新数据、完整自助系数和复现程序只写入本沙盒目录。',
-                '本目录是登记到Results后的绘图支持目录。重画运行 python -m src.analysis.results render decision_response。原始计算脚本和完整自助记录位于 outputs/experiments/decision_response_linear_history_20261118_v2，统计重拟合的依赖见该实验README。'), encoding='utf8')
+                '本目录是登记到Results后的绘图支持目录。重画运行 python -m src.analysis.results render decision_response。原始计算脚本和完整自助记录位于 outputs/experiments/decision_response，统计重拟合的依赖见该实验README。'), encoding='utf8')
             manifest_path = target / 'manifest.json'
             if manifest_path.exists():
                 manifest = json.loads(manifest_path.read_text(encoding='utf8'))

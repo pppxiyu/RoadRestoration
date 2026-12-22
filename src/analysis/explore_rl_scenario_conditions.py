@@ -23,8 +23,8 @@ from scipy.stats import rankdata, spearmanr
 from src.analysis.full_daily_data import ROOT, ARCHIVE, load, assert_unchanged
 
 
-EXPERIMENT = ROOT / "outputs/experiments/n11_poi_hidden6_discovery_response7d_1day_lhs50_s42_0514ff84"
-VERIFICATION = ROOT / "outputs/experiments/full_rl_verification_20261106"
+EXPERIMENT = ROOT / "outputs/studies/rl_scenario_conditions/references/poi_scenarios"
+VERIFICATION = ROOT / "outputs/studies/rl_scenario_conditions/references/full_rl"
 OUTPUT = ROOT / "outputs/studies/rl_scenario_conditions"
 REPLICATES = 5000
 SEED = 20261108

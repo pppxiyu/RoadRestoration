@@ -1,0 +1,18 @@
+{
+  "original_states": 468,
+  "included_states": 467,
+  "excluded_states": [
+    "w062_rl_d03"
+  ],
+  "excluded_branches": [
+    {
+      "state_id": "w062_rl_d03",
+      "setting": "response",
+      "road": 22,
+      "status": "excluded_nonconvergence",
+      "error": "seven-day fixed point did not converge on day 41: 55.8133",
+      "traceback": "Traceback (most recent call last):\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/run_anchor.py\", line 15, in task\n    a.branch_task(request)\n    ~~~~~~~~~~~~~^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/anchor_runtime.py\", line 88, in branch_task\n    ep,days,completion,records,arrays=simulation(sid,setting,road)\n                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/anchor_runtime.py\", line 66, in simulation\n    before=previous;previous=advance(sim,d,current,before,active)\n                             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/anchor_runtime.py\", line 42, in advance\n    s=sim.solve_setting(day,damage,'response' if active else 'fixed',previous)\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/runtime.py\", line 73, in solve_setting\n    return self.solve(day,damage,'response7d' if setting=='response' and response_enabled else 'natural',previous)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/runtime.py::<controlled_solve>\", line 91, in solve\n    for a, b in zip(path, path[1:]):\n    \n        incidence[i, context[\"edge_row\"][graph[a][b][\"edge\"]]] = 1.0\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/legacy/src/environment/daily.py\", line 257, in _nested_response\n    raise RuntimeError(f\"seven-day fixed point did not converge on day {day}: {residual:g}\")\nRuntimeError: seven-day fixed point did not converge on day 41: 55.8133\n",
+      "job_id": "21787600"
+    }
+  ]
+}

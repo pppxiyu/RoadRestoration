@@ -39,7 +39,7 @@
   "profiles": {
     "behavior_transfer": {
       "section": "behavior_effects",
-      "experiment": "outputs/experiments/simplified_rl_transfer_20261102",
+      "experiment": "outputs/experiments/behavior_transfer",
       "renderer": "transfer",
       "protocol": {
         "problem": "historical n11 poi_hidden6, public 5 hidden 6",
@@ -54,8 +54,8 @@
         "ga": "same frozen solution, no retraining",
         "objective": "0.5 * time_loss + 0.5 * flow_loss"
       },
-      "source_archive": "outputs/experiments/behavior_results_archive_20261102",
-      "source_comparison": "outputs/sections/1-behavior_effects/support/comparison_round4_both_environments.json",
+      "source_archive": "outputs/experiments/behavior_evidence",
+      "source_comparison": "outputs/experiments/behavior_evidence/paper_analysis/support/comparison_round4_both_environments.json",
       "remote": {
         "host": "torch",
         "root": "/scratch/xp2239/road_od_matched_rl_sample8_lr001_group3_20261102",
@@ -70,11 +70,11 @@
         "runtime/formal_manifest.json",
         "runtime/continuation_group3_manifest.json"
       ],
-      "output_directory": "outputs/sections/1-behavior_effects"
+      "output_directory": ".codex/reproductions/behavior_transfer"
     },
     "behavior_ranking": {
       "section": "behavior_effects",
-      "experiment": "outputs/experiments/demand_response_anchor_20261103",
+      "experiment": "outputs/experiments/behavior_ranking",
       "renderer": "ranking",
       "protocol": {
         "experiment": "decision_date_anchor_post_completion_response_v3",
@@ -134,11 +134,11 @@
         ],
         "remote_inherited_files": 394
       },
-      "output_directory": "outputs/sections/1-behavior_effects"
+      "output_directory": ".codex/reproductions/behavior_ranking"
     },
     "behavior_congestion": {
       "section": "behavior_effects",
-      "experiment": "outputs/experiments/demand_response_congestion_20261103",
+      "experiment": "outputs/experiments/behavior_congestion",
       "renderer": "animation",
       "compute": "animation",
       "parent": "behavior_ranking",
@@ -255,7 +255,7 @@
         }
       ],
       "kind": "congestion",
-      "template": "outputs/sections/1-behavior_effects/support/congestion_standalone_template.html",
+      "template": "outputs/experiments/behavior_evidence/paper_analysis/support/congestion_standalone_template.html",
       "remote": {
         "host": "torch",
         "root": "/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/audits/animation_case_v3",
@@ -263,11 +263,11 @@
       },
       "orange": "max(Q_response - Q_fixed, 0) for same action/day/OD, passively labelled on response equilibrium paths; not link net-flow difference",
       "animation_status": "Approved display saved; mechanism narrative remains revisable per Results plan",
-      "output_directory": "outputs/sections/1-behavior_effects"
+      "output_directory": ".codex/reproductions/behavior_congestion"
     },
     "behavior_latent": {
       "section": "behavior_effects",
-      "experiment": "outputs/experiments/demand_response_latent_20261103",
+      "experiment": "outputs/experiments/behavior_latent",
       "renderer": "animation",
       "compute": "animation",
       "parent": "behavior_ranking",
@@ -669,7 +669,7 @@
         }
       ],
       "kind": "latent",
-      "template": "outputs/sections/1-behavior_effects/support/latent_standalone_template.html",
+      "template": "outputs/experiments/behavior_evidence/paper_analysis/support/latent_standalone_template.html",
       "remote": {
         "host": "torch",
         "root": "/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/audits/animation_latent_v3",
@@ -677,11 +677,11 @@
       },
       "orange": "max(Q_response - Q_fixed, 0) for same action/day/OD, passively labelled on response equilibrium paths; not link net-flow difference",
       "animation_status": "Approved display saved; mechanism narrative remains revisable per Results plan",
-      "output_directory": "outputs/sections/1-behavior_effects"
+      "output_directory": ".codex/reproductions/behavior_latent"
     },
     "full_rl": {
       "section": "full_rl_performance",
-      "experiment": "outputs/experiments/full_rl_ab_20261108",
+      "experiment": "outputs/experiments/full_rl",
       "renderer": "full",
       "compute": "adopted_actions",
       "protocol": {
@@ -744,14 +744,14 @@
         "job": "22415704"
       },
       "adoption": "A_20261109",
-      "model_artifacts": "outputs/experiments/full_rl_ab_20261108/support/adopted_A",
-      "diagnostics": "outputs/experiments/full_rl_ab_20261108/support/diagnostics_A",
-      "historical_profile": "outputs/experiments/full_rl_ab_20261108/support/adoption/prior_results_profiles.json",
-      "output_directory": "outputs/sections/2-full_rl_performance"
+      "model_artifacts": "outputs/experiments/full_rl/support/adopted_A",
+      "diagnostics": "outputs/experiments/full_rl/support/diagnostics_A",
+      "historical_profile": "outputs/experiments/full_rl/support/adoption/prior_results_profiles.json",
+      "output_directory": ".codex/reproductions/full_rl"
     },
     "full_baselines": {
       "section": "full_rl_performance",
-      "experiment": "outputs/experiments/full_baseline_comparison_20261021",
+      "experiment": "outputs/experiments/full_baselines",
       "renderer": "baselines",
       "compute": "baseline_replay",
       "protocol": {
@@ -774,11 +774,11 @@
       },
       "recomputation": "Keep three original baselines. Replace RL with adopted full_rl daily results on matched scenarios. Replay new RL schedule for diagnostics.",
       "rl_profile": "full_rl",
-      "output_directory": "outputs/sections/2-full_rl_performance"
+      "output_directory": ".codex/reproductions/full_baselines"
     },
     "advantage_patterns": {
       "section": "full_rl_performance",
-      "experiment": "outputs/experiments/graph_advantage_1000_20261109",
+      "experiment": "outputs/experiments/topology",
       "renderer": "advantage_patterns",
       "compute": "local_retained_patterns",
       "protocol": {
@@ -798,13 +798,13 @@
           "22471652"
         ]
       },
-      "output_directory": "outputs/sections/2-full_rl_performance"
+      "output_directory": ".codex/reproductions/advantage_patterns"
     },
     "decision_response": {
       "section": "decision_mechanisms",
-      "experiment": "outputs/experiments/decision_response_linear_history_20261118_v2",
+      "experiment": "outputs/experiments/decision_response",
       "renderer": "decision_response",
-      "output_directory": "outputs/sections/3-decision_mechanisms",
+      "output_directory": ".codex/reproductions/decision_response",
       "protocol": {
         "scope": "Descriptive explanatory choice models of frozen agents",
         "refit_on_render": false,
@@ -820,7 +820,7 @@
       "implementation": "src.analysis.response_choice.pipeline",
       "remote": {
         "host": "torch",
-        "source_manifest": "outputs/experiments/decision_response_20261118/remote_inputs.json",
+        "source_manifest": "outputs/experiments/decision_response/remote_inputs.json",
         "policy": "Local source authoritative; immutable per-run bundle; original caches read only",
         "frozen_data_directory": "data/experiment",
         "archive_sha256": "2855aec62b65897e82383a5aea1a5772e9fe6a47f29a92c84b1141e160967df6",

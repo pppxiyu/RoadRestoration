@@ -2,6 +2,8 @@
 
 Run this local-source script against the immutable full_rl_ab experiment copy.
 It never trains, edits original evaluations, or changes behavior-effects data.
+The first argument is the frozen run directory. An optional second argument
+selects a new diagnostic output directory and rejects an existing destination.
 """
 import os
 for key in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS'):
@@ -22,7 +24,7 @@ from src.environment.evaluate import build_damaged_edges, od_travel_times
 from src.methods.daily_junction import JunctionEncoder
 from src.methods.daily_s2v import DailyQ
 from src.methods.daily_improvement import read_pickle, weights_digest
-OUT=ROOT/'analysis/full_rl_performance_A'
+OUT=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else ROOT/'analysis/full_rl_performance_A'
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p):return json.loads(p.read_text())
@@ -145,6 +147,8 @@ def main():
     print(json.dumps(read(OUT/'return_package.json')),flush=True)
 
 if __name__=='__main__':
+    if len(sys.argv)>2 and OUT.exists():
+        raise FileExistsError('Diagnostic output directory must be new: '+str(OUT))
     try:main()
     except BaseException:
         save(OUT/'failure.json',dict(traceback=traceback.format_exc()));raise

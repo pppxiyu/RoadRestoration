@@ -1,0 +1,44 @@
+{
+  "statistics": {
+    "scenarios": 50,
+    "horizon": 118,
+    "method": "Final full-environment RL, validation-selected A round 3",
+    "aggregation": "Equal-weight mean over the same 50 test scenarios",
+    "demand_gap": "100 * (external demand minus actually served demand) / normal total OD demand; not 100 minus the original recovery percentage",
+    "demand_panel": "No-road-damage demand recovery and actual served demand, both as percent of normal total OD. Their vertical difference equals the lower-panel demand gap in percentage points.",
+    "time_weighting": "External demand weights on reachable OD pairs, then equal scenario weights",
+    "components": {
+      "A": "Damaged-network free-flow cost minus intact-network free-flow cost",
+      "B": "Actual traffic cost minus damaged-network free-flow cost",
+      "C": "Intact reference traffic cost minus intact-network free-flow cost",
+      "additional_congestion": "B minus C, computed per scenario before aggregation; A plus additional congestion equals net"
+    },
+    "after_episode_end": "Last observed values carried forward to day 118, not newly simulated",
+    "uncertainty": "Pointwise 10th\u201390th empirical percentiles across the 50 scenarios, with linear interpolation; central curves remain equal-weight means",
+    "displayed_delays": [
+      "A",
+      "additional_congestion"
+    ],
+    "additional_congestion_peak": {
+      "day": 15,
+      "minutes": 8.975790677813649
+    },
+    "removed_baselines": true,
+    "adopted_A_trajectory_replayed": true
+  },
+  "source_sha256": {
+    "outputs/experiments/full_baseline_comparison_20261021/combined_losses_delays_audit_dynamic_rules_legend_grouped_distinct_bands_no_texture_lighter2.json": "85b7c2912011ae30298314dcede607b64762d67fef025605b7b0b744b7420cc3",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/outputs/experiments/n11_poi_hidden6_discovery_response7d_1day_lhs50_s42_0514ff84/data/methods/ga_saa10_flow_insert_seed42/results/test_daily.csv": "6494149689b688c51b75f59deb833050e94aa0accb65a238f9f5fc18ad2f9fb9",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/.cache/results_figures_20261021/rule_baselines/flow/test_daily.csv": "2dda99ad871a340068754289d231f0327d599ce83a3ab53ca3922b6cb144975c",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/.cache/results_figures_20261021/rule_baselines/demand/test_daily.csv": "9f6cd0a4071b8f72eeeb1a7a39405f5af6d671d8aa47e39ecb0174ae63bb0761",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/.cache/results_figures_20261021/rule_baselines/ratio/test_daily.csv": "00e04e5d5c367fc83f403cb83a079a2d88175500918481f9079a2df893c75046",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/.cache/results_figures_20261021/dynamic_rules/accessibility/test_daily.csv": "a39d84238f60996a771d38e79f75ee2245e7a406abd740b389edf0a99904b903",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/.cache/results_figures_20261021/dynamic_rules/congestion/test_daily.csv": "67ab368749296f0c073f4c3efffce55171fd3bdc2dd66265f1daf8b2602c6ceb",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/.cache/babaee_base0005_paired_two_rounds/stage2/selected_test/results/test_daily.csv": "c8cce475beb9dd53374a778883e027cb83899767fbe727ec1a54da19edf06814",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/.cache/results_figures_20261021/abc_comparison_reachable/daily_abc.csv": "166b3a0b54829ee192af4dd104ea9e9e7586d06a3a3ff77e1f6444c65510f3a9",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/.cache/results_figures_20261021/rule_abc/daily_abc.csv": "b53cc1d5ac19805c0524dd8e0d94e22f301daa294a964478291ae3a004659443",
+    "outputs/experiments/full_baseline_comparison_20261021/inputs/.cache/results_figures_20261021/dynamic_rules/daily_abc.csv": "db8890e2d268d417a64b130796eab03b6709ddf43900412ae8c9ee0250ba44f0",
+    "outputs/experiments/full_rl_ab_20261108/support/adopted_A/results/test_daily.csv": "b2753f9fb8d831b7389897f28969ba0b9c01c40b3b0230288b4c0691ba86915a",
+    "outputs/experiments/full_rl_ab_20261108/support/diagnostics_A/daily_abc.csv": "f47adb1da94f19e40858b5cc7e7190048ae42561c11f288d4b69e0417cb7546b"
+  }
+}

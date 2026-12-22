@@ -12,10 +12,11 @@ import pandas as pd
 
 def main():
     ROOT = Path(__file__).resolve().parents[2]
-    root = ROOT/'outputs/experiments/full_baseline_comparison_20261021'
+    root = ROOT/'outputs/experiments/full_baselines'
     data, daily, _, days, sources = load()
     assert len(data['scenarios']) == 50
-    archive=root.parent/'behavior_results_archive_20261102/frozen/policy/returned_round4_full'
+    from src import config
+    archive=ROOT/config.results_profile('behavior_transfer')['source_archive']/'frozen/policy/returned_round4_full'
     import hashlib
     rows=[]
     for sid in data['scenarios']:
@@ -25,7 +26,7 @@ def main():
      result=record['result']
      np.testing.assert_allclose(sum(x['cost'] for x in result['daily']),result['objective'],atol=1e-8)
      rows.extend(dict(scenario=sid,**row) for row in result['daily'])
-     sources[path.relative_to(root.parents[2]).as_posix()]=hashlib.sha256(path.read_bytes()).hexdigest()
+     sources[path.relative_to(ROOT).as_posix()]=hashlib.sha256(path.read_bytes()).hexdigest()
     daily['exoRL']=pd.DataFrame(rows)
     assert sorted(daily['exoRL'].scenario.unique()) == data['scenarios']
     assert not daily['exoRL'].duplicated(['scenario','day']).any()
@@ -44,7 +45,7 @@ def main():
         np.asarray(data['no_road_damage_baselines']['time_loss']) +
         np.asarray(data['no_road_damage_baselines']['flow_loss']))).tolist()
 
-    TARGET=Path(os.environ.get('RESULTS_OUTPUT', ROOT/'outputs/sections/2-full_rl_performance'))
+    TARGET=Path(os.environ.get('RESULTS_OUTPUT', ROOT/'.codex/reproductions/full_baselines'))
     TARGET.mkdir(parents=True, exist_ok=True)
     SUPPORT=TARGET/'support'
     SUPPORT.mkdir(exist_ok=True)

@@ -1,18 +1,17 @@
-# Publish source, input data, and the selected root files.
-# Documents, outputs, experiments, archives, and manuscript files stay local.
+# Publish only the requested research code, inputs and deliverables.
 /*
-!/src/
 !/data/
+!/src/
+!/outputs/
+/outputs/*
+!/outputs/deliverable/
 !/main.py
 !/README.md
 !/requirements.txt
 !/.gitignore
+!/.gitattributes
 
-# Never publish local documents or generated/archived results.
-/doc/
-/outputs/
-
-# Generated files inside published directories.
+# Generated local files, including inside published directories.
 __pycache__/
 *.py[cod]
 *.egg-info/

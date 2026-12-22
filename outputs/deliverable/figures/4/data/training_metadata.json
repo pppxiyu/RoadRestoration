@@ -1,0 +1,35 @@
+{
+  "statistics": {
+    "episodes": 426,
+    "reward_recorded": true,
+    "worlds_per_episode": 8,
+    "validation_worlds": 11,
+    "selected_base_episode": 175,
+    "selected_round": 3,
+    "round_losses": [
+      13.297095425812365,
+      13.115922758068505,
+      13.082666748065936,
+      13.099951091623815,
+      13.100543113837476,
+      13.103108998700096,
+      13.103108998700096,
+      13.128219144198725
+    ],
+    "training_timing": "Pre-update policy; validation is post-update; reward is not negative system loss"
+  },
+  "source_sha256": {
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\base\\log\\training.csv": "70664d386e790e5fdab1729ee5098f3680c497b7289a1cfed899ad61c429b9a8",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\base\\log\\episode_rewards.json": "663095b7c4799f3577c2e7a42e8b9f75dff1773ae898decbf89cba1b428a4325",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\improvement\\round_001\\summary.json": "63d9621ed5d0698352583de929151e5ae09f703903a27767b53fb173974005c5",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\improvement\\round_002\\summary.json": "c17a9169d2e03b121f1e49f83ed089736ecccc342583eef5cd847b7e5199219d",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\improvement\\round_003\\summary.json": "6d94ef0e97f66a74b435e22407c054569957ed7abee82fc56faa22848a10df23",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\improvement\\round_004\\summary.json": "badfe4186251f519ed213a4c743dd98da80645e3f0a0fda01c7303a1632681b7",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\improvement\\round_005\\summary.json": "b3f6f1924b4bd9795858fd2f61bf94db6a820c317df4fba620dc8c953a3334fa",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\improvement\\round_006\\summary.json": "b9f407095911467a67cd533317e1d6842bf3b4a359124dda9c5ec1d9c0d2a2c2",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\improvement\\round_007\\summary.json": "0bf3fbb5fcac38cefae6a0c2cfe701226a3c1cac5695a1a49b70f6414ab0c201",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\improvement\\round_008\\summary.json": "acac72fcd35b3d5213cccdb79e18cfadb729228e49f1d517b87aad5d386b1dbd",
+    "outputs\\experiments\\full_rl_ab_20261108\\support\\adopted_A\\base\\results\\policy_selection.json": "ab27d74d3c7a9bdf9587453995916e761eecab1ba2ce135ef90db58ac6f57498"
+  },
+  "png_only": true
+}

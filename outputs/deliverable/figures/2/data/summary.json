@@ -1,0 +1,102 @@
+{
+  "complete": true,
+  "states": 467,
+  "worlds_with_states": 100,
+  "worlds": 100,
+  "categories": {
+    "changed": 142,
+    "unchanged": 107,
+    "uncertain": 218
+  },
+  "statistics": {
+    "changed": 0.30406852248394006,
+    "unchanged": 0.2291220556745182,
+    "uncertain": 0.4668094218415418,
+    "mean_min": 0.8089264470283353,
+    "mean_max": 1.1691751734505433,
+    "relative_mean": 5.122712892463994,
+    "median_min": 0.0,
+    "median_max": 0.38343480879091985,
+    "relative_median": 0.0,
+    "p90_min": 2.176614121316387,
+    "p90_max": 2.87357469914374,
+    "relative_p90": 15.64385340135993
+  },
+  "cluster_bootstrap_95_ci": {
+    "changed": [
+      0.25925736961451246,
+      0.35095137420718814
+    ],
+    "unchanged": [
+      0.18842319607676594,
+      0.2719350346709105
+    ],
+    "uncertain": [
+      0.42450102778330345,
+      0.508476387078082
+    ],
+    "mean_min": [
+      0.4725495446490192,
+      1.3276738270127106
+    ],
+    "mean_max": [
+      0.8237183068370248,
+      1.683820959282608
+    ],
+    "relative_mean": [
+      3.258369632524826,
+      7.999718987189501
+    ],
+    "median_min": [
+      0.0,
+      0.0
+    ],
+    "median_max": [
+      0.31753323214521917,
+      0.4690914547107141
+    ],
+    "relative_median": [
+      0.0,
+      0.0
+    ],
+    "p90_min": [
+      1.5710645614706984,
+      2.781797964486943
+    ],
+    "p90_max": [
+      2.2424095418405816,
+      3.5849326970696667
+    ],
+    "relative_p90": [
+      11.436521905353949,
+      20.609019498460682
+    ]
+  },
+  "sankey_states": 112,
+  "sankey_excluded": 355,
+  "sankey_total_actions": 560,
+  "tie_absolute_tolerance": 0.1,
+  "fixed_rl_sha256": "5175a4fccad9e38a45ff5effbb24e4b64e143792639fa5d9f274a6fd12757cb0",
+  "new_training": false,
+  "sensitivity_experiments": false,
+  "relative_cost_undefined": 0,
+  "interpretation": "single repair over 60 days; B0/C0 fixed at decision date; response begins on repair completion",
+  "numerical_exclusions": {
+    "original_states": 468,
+    "included_states": 467,
+    "excluded_states": [
+      "w062_rl_d03"
+    ],
+    "excluded_branches": [
+      {
+        "state_id": "w062_rl_d03",
+        "setting": "response",
+        "road": 22,
+        "status": "excluded_nonconvergence",
+        "error": "seven-day fixed point did not converge on day 41: 55.8133",
+        "traceback": "Traceback (most recent call last):\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/run_anchor.py\", line 15, in task\n    a.branch_task(request)\n    ~~~~~~~~~~~~~^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/anchor_runtime.py\", line 88, in branch_task\n    ep,days,completion,records,arrays=simulation(sid,setting,road)\n                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/anchor_runtime.py\", line 66, in simulation\n    before=previous;previous=advance(sim,d,current,before,active)\n                             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/anchor_runtime.py\", line 42, in advance\n    s=sim.solve_setting(day,damage,'response' if active else 'fixed',previous)\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/runtime.py\", line 73, in solve_setting\n    return self.solve(day,damage,'response7d' if setting=='response' and response_enabled else 'natural',previous)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/runtime.py::<controlled_solve>\", line 91, in solve\n    for a, b in zip(path, path[1:]):\n    \n        incidence[i, context[\"edge_row\"][graph[a][b][\"edge\"]]] = 1.0\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/xp2239/demand_response_decision_ranking_v3_anchor_20261103/legacy/src/environment/daily.py\", line 257, in _nested_response\n    raise RuntimeError(f\"seven-day fixed point did not converge on day {day}: {residual:g}\")\nRuntimeError: seven-day fixed point did not converge on day 41: 55.8133\n",
+        "job_id": "21787600"
+      }
+    ]
+  }
+}

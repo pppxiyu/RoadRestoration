@@ -10,9 +10,9 @@ from matplotlib.cbook import boxplot_stats
 from src.analysis import sankey_style
 
 REPO=Path(__file__).resolve().parents[2]
-ROOT=REPO/'outputs/experiments/demand_response_anchor_20261103'
+ROOT=REPO/'outputs/experiments/behavior_ranking'
 DATA=ROOT/'returned/result/report'
-OUT=Path(__import__('os').environ.get('RESULTS_OUTPUT',REPO/'outputs/sections/1-behavior_effects'))
+OUT=Path(__import__('os').environ.get('RESULTS_OUTPUT',REPO/'.codex/reproductions/behavior_ranking'))
 SUPPORT=OUT/'support'
 
 def main():
